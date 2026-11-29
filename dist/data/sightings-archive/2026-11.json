@@ -7,16 +7,22 @@
     "status": "partial",
     "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
     "firstObservationDate": "2026-11-02",
-    "lastObservationDate": "2026-11-25",
-    "sourceFeedUpdatedAt": "2026-11-25T15:47:55.414Z"
+    "lastObservationDate": "2026-11-28",
+    "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
   },
   "totals": {
-    "reports": 99,
-    "species": 44,
-    "hotspots": 5,
-    "lastRecorded": "2026-11-25"
+    "reports": 104,
+    "species": 45,
+    "hotspots": 6,
+    "lastRecorded": "2026-11-28"
   },
   "hotspots": [
+    {
+      "locId": "L12105508",
+      "name": "East Acton (LBC District)",
+      "lat": 51.5142239,
+      "lng": -0.248918
+    },
     {
       "locId": "L12105744",
       "name": "Fulham Old Cemetery",
@@ -1463,6 +1469,76 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
+      "howMany": 1
+    },
+    {
+      "species": "Carrion Crow",
+      "latin": "Corvus corone",
+      "speciesCode": "carcro1",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "howMany": 1
+    },
+    {
+      "species": "Common Raven",
+      "latin": "Corvus corax",
+      "speciesCode": "comrav",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "howMany": 1
+    },
+    {
+      "species": "Herring Gull",
+      "latin": "Larus argentatus",
+      "speciesCode": "euhgul1",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "howMany": 2
+    },
+    {
+      "species": "Rock Pigeon",
+      "latin": "Columba livia",
+      "speciesCode": "rocpig",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "howMany": 1
+    },
+    {
+      "species": "Stock Dove",
+      "latin": "Columba oenas",
+      "speciesCode": "stodov1",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
       "howMany": 1
     }
   ]

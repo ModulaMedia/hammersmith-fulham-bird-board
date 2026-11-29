@@ -15,7 +15,7 @@
         "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
         "firstObservationDate": "2026-09-10",
         "lastObservationDate": "2026-09-28",
-        "sourceFeedUpdatedAt": "2026-10-31T10:59:14.353Z"
+        "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
       }
     },
     {
@@ -29,21 +29,21 @@
         "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
         "firstObservationDate": "2026-10-03",
         "lastObservationDate": "2026-10-30",
-        "sourceFeedUpdatedAt": "2026-10-31T10:59:14.353Z"
+        "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
       }
     },
     {
       "month": "2026-11",
-      "reports": 99,
-      "species": 44,
-      "hotspots": 5,
-      "lastRecorded": "2026-11-25",
+      "reports": 104,
+      "species": 45,
+      "hotspots": 6,
+      "lastRecorded": "2026-11-28",
       "coverage": {
         "status": "partial",
         "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
         "firstObservationDate": "2026-11-02",
-        "lastObservationDate": "2026-11-25",
-        "sourceFeedUpdatedAt": "2026-11-25T15:47:55.414Z"
+        "lastObservationDate": "2026-11-28",
+        "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
       }
     }
   ]

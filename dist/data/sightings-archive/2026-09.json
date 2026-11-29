@@ -8,7 +8,7 @@
     "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
     "firstObservationDate": "2026-09-10",
     "lastObservationDate": "2026-09-28",
-    "sourceFeedUpdatedAt": "2026-10-31T10:59:14.353Z"
+    "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
   },
   "totals": {
     "reports": 97,
@@ -17,6 +17,12 @@
     "lastRecorded": "2026-09-28"
   },
   "hotspots": [
+    {
+      "locId": "L12105508",
+      "name": "East Acton (LBC District)",
+      "lat": 51.5142239,
+      "lng": -0.248918
+    },
     {
       "locId": "L12105744",
       "name": "Fulham Old Cemetery",

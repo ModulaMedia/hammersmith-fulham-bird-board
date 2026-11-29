@@ -1,12 +1,18 @@
 {
   "source": "eBird",
-  "updatedAt": "2026-11-28T14:21:14.827Z",
+  "updatedAt": "2026-11-29T14:24:43.929Z",
   "hotspots": [
     {
       "locId": "L939893",
       "name": "Ravenscourt Park",
       "lat": 51.4966678,
       "lng": -0.2383518
+    },
+    {
+      "locId": "L12105508",
+      "name": "East Acton (LBC District)",
+      "lat": 51.5142239,
+      "lng": -0.248918
     },
     {
       "locId": "L12105744",
@@ -37,12 +43,6 @@
       "name": "Hammersmith Cemetery / Magravine Cemetery",
       "lat": 51.4888122,
       "lng": -0.2159876
-    },
-    {
-      "locId": "L8165956",
-      "name": "River Thames at Hammersmith Bridge",
-      "lat": 51.4884612,
-      "lng": -0.2303628
     },
     {
       "locId": "L1973820",
@@ -5852,9 +5852,84 @@
       "checklistId": "S413007912",
       "observer": "John Ter Louw",
       "howMany": 1
+    },
+    {
+      "species": "Carrion Crow",
+      "latin": "Corvus corone",
+      "speciesCode": "carcro1",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "observer": "Dave Jolly/EARTHQUEST Canada",
+      "howMany": 1
+    },
+    {
+      "species": "Common Raven",
+      "latin": "Corvus corax",
+      "speciesCode": "comrav",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "observer": "Dave Jolly/EARTHQUEST Canada",
+      "howMany": 1
+    },
+    {
+      "species": "Herring Gull",
+      "latin": "Larus argentatus",
+      "speciesCode": "euhgul1",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "observer": "Dave Jolly/EARTHQUEST Canada",
+      "howMany": 2
+    },
+    {
+      "species": "Rock Pigeon",
+      "latin": "Columba livia",
+      "speciesCode": "rocpig",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "observer": "Dave Jolly/EARTHQUEST Canada",
+      "howMany": 1
+    },
+    {
+      "species": "Stock Dove",
+      "latin": "Columba oenas",
+      "speciesCode": "stodov1",
+      "year": 2026,
+      "month": 11,
+      "date": "2026-11-28",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "East Acton (LBC District)",
+      "hotspotId": "L12105508",
+      "checklistId": "S413703738",
+      "observer": "Dave Jolly/EARTHQUEST Canada",
+      "howMany": 1
     }
   ],
-  "lastRunNewReports": 116,
+  "lastRunNewReports": 99,
   "lastRunNewNearbyReports": 0,
-  "lastRunNearbyCandidates": 592
+  "lastRunNearbyCandidates": 594
 }
