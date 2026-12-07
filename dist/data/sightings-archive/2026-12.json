@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "source": "eBird",
+  "month": "2026-12",
+  "timeZone": "Europe/London",
+  "coverage": {
+    "status": "partial",
+    "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
+    "firstObservationDate": "2026-12-07",
+    "lastObservationDate": "2026-12-07",
+    "sourceFeedUpdatedAt": "2026-12-07T17:17:30.200Z"
+  },
+  "totals": {
+    "reports": 1,
+    "species": 1,
+    "hotspots": 1,
+    "lastRecorded": "2026-12-07"
+  },
+  "hotspots": [
+    {
+      "locId": "L12105508",
+      "name": "East Acton (LBC District)",
+      "lat": 51.5142239,
+      "lng": -0.248918
+    },
+    {
+      "locId": "L12105744",
+      "name": "Fulham Old Cemetery",
+      "lat": 51.4803986,
+      "lng": -0.215731
+    },
+    {
+      "locId": "L12105747",
+      "name": "Fulham Reach",
+      "lat": 51.4854186,
+      "lng": -0.2267154
+    },
+    {
+      "locId": "L12105749",
+      "name": "Furnival Gardens",
+      "lat": 51.4905965,
+      "lng": -0.2331551
+    },
+    {
+      "locId": "L12106160",
+      "name": "Hammersmith (LBC District)",
+      "lat": 51.4924127,
+      "lng": -0.2251701
+    },
+    {
+      "locId": "L1973820",
+      "name": "Wormwood Scrubs LNR",
+      "lat": 51.5219888,
+      "lng": -0.2379227
+    },
+    {
+      "locId": "L3526185",
+      "name": "Hammersmith Cemetery / Magravine Cemetery",
+      "lat": 51.4888122,
+      "lng": -0.2159876
+    },
+    {
+      "locId": "L939893",
+      "name": "Ravenscourt Park",
+      "lat": 51.4966678,
+      "lng": -0.2383518
+    }
+  ],
+  "records": [
+    {
+      "species": "Pied Wagtail",
+      "latin": "Motacilla alba",
+      "speciesCode": "whiwag",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Hammersmith (LBC District)",
+      "hotspotId": "L12106160",
+      "checklistId": "S415733025",
+      "howMany": 1
+    }
+  ]
+}

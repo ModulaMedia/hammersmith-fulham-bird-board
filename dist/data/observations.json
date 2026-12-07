@@ -1,6 +1,6 @@
 {
   "source": "eBird",
-  "updatedAt": "2026-12-06T14:32:12.042Z",
+  "updatedAt": "2026-12-07T17:17:30.200Z",
   "hotspots": [
     {
       "locId": "L939893",
@@ -5927,9 +5927,24 @@
       "checklistId": "S413703738",
       "observer": "Dave Jolly/EARTHQUEST Canada",
       "howMany": 1
+    },
+    {
+      "species": "Pied Wagtail",
+      "latin": "Motacilla alba",
+      "speciesCode": "whiwag",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Hammersmith (LBC District)",
+      "hotspotId": "L12106160",
+      "checklistId": "S415733025",
+      "observer": "Stephen Younger",
+      "howMany": 1
     }
   ],
-  "lastRunNewReports": 78,
+  "lastRunNewReports": 71,
   "lastRunNewNearbyReports": 0,
-  "lastRunNearbyCandidates": 586
+  "lastRunNearbyCandidates": 576
 }
