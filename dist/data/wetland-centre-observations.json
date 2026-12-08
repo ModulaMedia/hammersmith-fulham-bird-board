@@ -2,7 +2,7 @@
   "source": "eBird",
   "hotspotName": "WWT London Wetland Centre (from 2000)",
   "hotspotId": "L939896",
-  "updatedAt": "2026-12-07T17:17:32.681Z",
+  "updatedAt": "2026-12-08T16:54:49.248Z",
   "records": [
     {
       "species": "Barn Swallow",
@@ -25524,6 +25524,19 @@
       "howMany": 2
     },
     {
+      "species": "Redpoll",
+      "latin": "Acanthis flammea",
+      "speciesCode": "redpol1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-04",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754287",
+      "howMany": 2
+    },
+    {
       "species": "Reed Bunting",
       "latin": "Schoeniclus schoeniclus",
       "speciesCode": "reebun",
@@ -27357,6 +27370,19 @@
       "howMany": 1
     },
     {
+      "species": "Black-headed Gull",
+      "latin": "Chroicocephalus ridibundus",
+      "speciesCode": "bkhgul",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 5
+    },
+    {
       "species": "Blackbird",
       "latin": "Turdus merula",
       "speciesCode": "eurbla",
@@ -27380,6 +27406,19 @@
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
       "checklistId": "S415705546",
+      "howMany": 1
+    },
+    {
+      "species": "Bluethroat",
+      "latin": "Luscinia svecica",
+      "speciesCode": "blueth",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": true,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
       "howMany": 1
     },
     {
@@ -27409,6 +27448,19 @@
       "howMany": 1
     },
     {
+      "species": "Carrion Crow",
+      "latin": "Corvus corone",
+      "speciesCode": "carcro1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 5
+    },
+    {
       "species": "Cetti's Warbler",
       "latin": "Cettia cetti",
       "speciesCode": "cetwar1",
@@ -27420,6 +27472,19 @@
       "hotspotId": "L939896",
       "checklistId": "S415739914",
       "howMany": 3
+    },
+    {
+      "species": "Cetti's Warbler",
+      "latin": "Cettia cetti",
+      "speciesCode": "cetwar1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 1
     },
     {
       "species": "Common Chaffinch",
@@ -27435,6 +27500,19 @@
       "howMany": 1
     },
     {
+      "species": "Common Chaffinch",
+      "latin": "Fringilla coelebs",
+      "speciesCode": "comcha",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 3
+    },
+    {
       "species": "Common Chiffchaff",
       "latin": "Phylloscopus collybita",
       "speciesCode": "comchi1",
@@ -27446,6 +27524,19 @@
       "hotspotId": "L939896",
       "checklistId": "S415739914",
       "howMany": 4
+    },
+    {
+      "species": "Common Chiffchaff",
+      "latin": "Phylloscopus collybita",
+      "speciesCode": "comchi1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 1
     },
     {
       "species": "Common Gull",
@@ -27461,6 +27552,19 @@
       "howMany": 1
     },
     {
+      "species": "Common Gull",
+      "latin": "Larus canus",
+      "speciesCode": "mewgul",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 4
+    },
+    {
       "species": "Common Pochard",
       "latin": "Aythya ferina",
       "speciesCode": "compoc",
@@ -27474,6 +27578,19 @@
       "howMany": 1
     },
     {
+      "species": "Common Shelduck",
+      "latin": "Tadorna tadorna",
+      "speciesCode": "comshe",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
       "species": "Common Snipe",
       "latin": "Gallinago gallinago",
       "speciesCode": "comsni",
@@ -27484,6 +27601,19 @@
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
       "checklistId": "S415739914",
+      "howMany": 2
+    },
+    {
+      "species": "Common Snipe",
+      "latin": "Gallinago gallinago",
+      "speciesCode": "comsni",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
       "howMany": 2
     },
     {
@@ -27500,6 +27630,19 @@
       "howMany": null
     },
     {
+      "species": "Common Wood-Pigeon",
+      "latin": "Columba palumbus",
+      "speciesCode": "cowpig1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
       "species": "Coot",
       "latin": "Fulica atra",
       "speciesCode": "eurcoo",
@@ -27511,6 +27654,19 @@
       "hotspotId": "L939896",
       "checklistId": "S415705546",
       "howMany": 1
+    },
+    {
+      "species": "Coot",
+      "latin": "Fulica atra",
+      "speciesCode": "eurcoo",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
     },
     {
       "species": "Dunnock",
@@ -27539,6 +27695,19 @@
       "howMany": 1
     },
     {
+      "species": "Egyptian Goose",
+      "latin": "Alopochen aegyptiaca",
+      "speciesCode": "egygoo",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
       "species": "Gadwall",
       "latin": "Mareca strepera",
       "speciesCode": "gadwal",
@@ -27550,6 +27719,19 @@
       "hotspotId": "L939896",
       "checklistId": "S415705546",
       "howMany": 1
+    },
+    {
+      "species": "Gadwall",
+      "latin": "Mareca strepera",
+      "speciesCode": "gadwal",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 2
     },
     {
       "species": "Goldfinch",
@@ -27589,6 +27771,19 @@
       "hotspotId": "L939896",
       "checklistId": "S415705546",
       "howMany": 1
+    },
+    {
+      "species": "Great Cormorant",
+      "latin": "Phalacrocorax carbo",
+      "speciesCode": "grecor",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 3
     },
     {
       "species": "Great Crested Grebe",
@@ -27643,9 +27838,48 @@
       "howMany": 1
     },
     {
+      "species": "Green Woodpecker",
+      "latin": "Picus viridis",
+      "speciesCode": "eugwoo2",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 1
+    },
+    {
       "species": "Green-winged Teal",
       "latin": "Anas crecca",
       "speciesCode": "gnwtea",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415705546",
+      "howMany": 1
+    },
+    {
+      "species": "Green-winged Teal",
+      "latin": "Anas crecca",
+      "speciesCode": "gnwtea",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
+      "species": "Greenfinch",
+      "latin": "Chloris chloris",
+      "speciesCode": "eurgre1",
       "year": 2026,
       "month": 12,
       "date": "2026-12-07",
@@ -27665,7 +27899,7 @@
       "notable": false,
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
-      "checklistId": "S415705546",
+      "checklistId": "S415754741",
       "howMany": 1
     },
     {
@@ -27679,6 +27913,19 @@
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
       "checklistId": "S415705546",
+      "howMany": 1
+    },
+    {
+      "species": "Grey Heron",
+      "latin": "Ardea cinerea",
+      "speciesCode": "graher1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
       "howMany": 1
     },
     {
@@ -27731,6 +27978,19 @@
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
       "checklistId": "S415739914",
+      "howMany": 1
+    },
+    {
+      "species": "Jay",
+      "latin": "Garrulus glandarius",
+      "speciesCode": "eurjay1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
       "howMany": 1
     },
     {
@@ -27799,6 +28059,19 @@
       "howMany": 1
     },
     {
+      "species": "Magpie",
+      "latin": "Pica pica",
+      "speciesCode": "eurmag1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 3
+    },
+    {
       "species": "Mallard",
       "latin": "Anas platyrhynchos",
       "speciesCode": "mallar3",
@@ -27812,9 +28085,48 @@
       "howMany": null
     },
     {
+      "species": "Mallard",
+      "latin": "Anas platyrhynchos",
+      "speciesCode": "mallar3",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
       "species": "Moorhen",
       "latin": "Gallinula chloropus",
       "speciesCode": "commoo3",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415705546",
+      "howMany": 1
+    },
+    {
+      "species": "Moorhen",
+      "latin": "Gallinula chloropus",
+      "speciesCode": "commoo3",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
+      "species": "Mute Swan",
+      "latin": "Cygnus olor",
+      "speciesCode": "mutswa",
       "year": 2026,
       "month": 12,
       "date": "2026-12-07",
@@ -27834,6 +28146,19 @@
       "notable": false,
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
+      "species": "Northern Lapwing",
+      "latin": "Vanellus vanellus",
+      "speciesCode": "norlap",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
       "checklistId": "S415705546",
       "howMany": 1
     },
@@ -27841,6 +28166,19 @@
       "species": "Northern Lapwing",
       "latin": "Vanellus vanellus",
       "speciesCode": "norlap",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
+      "species": "Northern Shoveler",
+      "latin": "Spatula clypeata",
+      "speciesCode": "norsho",
       "year": 2026,
       "month": 12,
       "date": "2026-12-07",
@@ -27860,8 +28198,8 @@
       "notable": false,
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
-      "checklistId": "S415705546",
-      "howMany": 1
+      "checklistId": "S415754741",
+      "howMany": null
     },
     {
       "species": "Redwing",
@@ -27903,6 +28241,19 @@
       "howMany": 1
     },
     {
+      "species": "Robin",
+      "latin": "Erithacus rubecula",
+      "speciesCode": "eurrob1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
       "species": "Rock Pigeon",
       "latin": "Columba livia",
       "speciesCode": "rocpig",
@@ -27927,6 +28278,19 @@
       "hotspotId": "L939896",
       "checklistId": "S415705546",
       "howMany": 1
+    },
+    {
+      "species": "Rose-ringed Parakeet",
+      "latin": "Psittacula krameri",
+      "speciesCode": "rorpar",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 3
     },
     {
       "species": "Sparrowhawk",
@@ -27955,9 +28319,48 @@
       "howMany": 1
     },
     {
+      "species": "Starling",
+      "latin": "Sturnus vulgaris",
+      "speciesCode": "eursta",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
+    },
+    {
       "species": "Stonechat",
       "latin": "Saxicola rubicola",
       "speciesCode": "stonec4",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415705546",
+      "howMany": 1
+    },
+    {
+      "species": "Stonechat",
+      "latin": "Saxicola rubicola",
+      "speciesCode": "stonec4",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 2
+    },
+    {
+      "species": "Tufted Duck",
+      "latin": "Aythya fuligula",
+      "speciesCode": "tufduc",
       "year": 2026,
       "month": 12,
       "date": "2026-12-07",
@@ -27977,8 +28380,8 @@
       "notable": false,
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
-      "checklistId": "S415705546",
-      "howMany": 1
+      "checklistId": "S415754741",
+      "howMany": null
     },
     {
       "species": "Water Rail",
@@ -27992,6 +28395,19 @@
       "hotspotId": "L939896",
       "checklistId": "S415734336",
       "howMany": 3
+    },
+    {
+      "species": "Water Rail",
+      "latin": "Rallus aquaticus",
+      "speciesCode": "watrai1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": 1
     },
     {
       "species": "White Wagtail",
@@ -28018,7 +28434,20 @@
       "hotspotId": "L939896",
       "checklistId": "S415705546",
       "howMany": 1
+    },
+    {
+      "species": "Wigeon",
+      "latin": "Mareca penelope",
+      "speciesCode": "eurwig",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-07",
+      "notable": false,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S415754741",
+      "howMany": null
     }
   ],
-  "lastRunNewReports": 82
+  "lastRunNewReports": 81
 }
