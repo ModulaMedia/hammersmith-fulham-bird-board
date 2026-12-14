@@ -1,6 +1,6 @@
 {
   "source": "eBird",
-  "updatedAt": "2026-12-13T20:05:16.696Z",
+  "updatedAt": "2026-12-14T22:57:51.874Z",
   "hotspots": [
     {
       "locId": "L939893",
@@ -13,12 +13,6 @@
       "name": "East Acton (LBC District)",
       "lat": 51.5142239,
       "lng": -0.248918
-    },
-    {
-      "locId": "L12105744",
-      "name": "Fulham Old Cemetery",
-      "lat": 51.4803986,
-      "lng": -0.215731
     },
     {
       "locId": "L12105747",
@@ -6010,6 +6004,21 @@
       "howMany": 1
     },
     {
+      "species": "Blue Tit",
+      "latin": "Cyanistes caeruleus",
+      "speciesCode": "blutit",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
+      "howMany": 1
+    },
+    {
       "species": "Canada Goose",
       "latin": "Branta canadensis",
       "speciesCode": "cangoo",
@@ -6112,6 +6121,21 @@
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
       "observer": "Magnus Andersson",
+      "howMany": 2
+    },
+    {
+      "species": "Common Wood-Pigeon",
+      "latin": "Columba palumbus",
+      "speciesCode": "cowpig1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
       "howMany": 2
     },
     {
@@ -6265,6 +6289,21 @@
       "howMany": 2
     },
     {
+      "species": "Great Spotted Woodpecker",
+      "latin": "Dendrocopos major",
+      "speciesCode": "grswoo",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
+      "howMany": 1
+    },
+    {
       "species": "Great Tit",
       "latin": "Parus major",
       "speciesCode": "gretit1",
@@ -6293,6 +6332,21 @@
       "checklistId": "S416334714",
       "observer": "Magnus Andersson",
       "howMany": 1
+    },
+    {
+      "species": "Great Tit",
+      "latin": "Parus major",
+      "speciesCode": "gretit1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
+      "howMany": 2
     },
     {
       "species": "Green-winged Teal",
@@ -6427,6 +6481,21 @@
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
       "observer": "Magnus Andersson",
+      "howMany": 1
+    },
+    {
+      "species": "Kestrel",
+      "latin": "Falco tinnunculus",
+      "speciesCode": "eurkes",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -6595,6 +6664,21 @@
       "howMany": 2
     },
     {
+      "species": "Nuthatch",
+      "latin": "Sitta europaea",
+      "speciesCode": "eurnut2",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
+      "howMany": 1
+    },
+    {
       "species": "Peregrine Falcon",
       "latin": "Falco peregrinus",
       "speciesCode": "perfal",
@@ -6652,6 +6736,21 @@
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
       "observer": "Magnus Andersson",
+      "howMany": 1
+    },
+    {
+      "species": "Robin",
+      "latin": "Erithacus rubecula",
+      "speciesCode": "eurrob1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -6715,6 +6814,21 @@
       "howMany": 6
     },
     {
+      "species": "Rose-ringed Parakeet",
+      "latin": "Psittacula krameri",
+      "speciesCode": "rorpar",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
+      "howMany": 3
+    },
+    {
       "species": "Starling",
       "latin": "Sturnus vulgaris",
       "speciesCode": "eursta",
@@ -6757,6 +6871,21 @@
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
       "observer": "Magnus Andersson",
+      "howMany": 1
+    },
+    {
+      "species": "Wren",
+      "latin": "Nannus troglodytes",
+      "speciesCode": "winwre4",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-10",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S417171373",
+      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -7105,7 +7234,7 @@
       "howMany": 1
     }
   ],
-  "lastRunNewReports": 84,
+  "lastRunNewReports": 81,
   "lastRunNewNearbyReports": 0,
-  "lastRunNearbyCandidates": 526
+  "lastRunNearbyCandidates": 528
 }
