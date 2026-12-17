@@ -2,7 +2,7 @@
   "source": "eBird",
   "hotspotName": "WWT London Wetland Centre (from 2000)",
   "hotspotId": "L939896",
-  "updatedAt": "2026-12-16T16:08:25.438Z",
+  "updatedAt": "2026-12-17T11:47:41.760Z",
   "records": [
     {
       "species": "Barn Swallow",
@@ -33711,6 +33711,19 @@
       "hotspot": "WWT London Wetland Centre (from 2000)",
       "hotspotId": "L939896",
       "checklistId": "S417474694",
+      "howMany": 1
+    },
+    {
+      "species": "Bluethroat",
+      "latin": "Luscinia svecica",
+      "speciesCode": "blueth",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-16",
+      "notable": true,
+      "hotspot": "WWT London Wetland Centre (from 2000)",
+      "hotspotId": "L939896",
+      "checklistId": "S417494441",
       "howMany": 1
     },
     {
