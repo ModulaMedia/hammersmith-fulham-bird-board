@@ -7,7 +7,7 @@ export function publicSpeciesPlaces(feeds,lookup){
   const accepted=latestPublicReports([{...feed,records:[record]}],lookup);
   for(const [key,value] of accepted){
    const places=output.get(key)||new Map();
-   for(const name of value.locations){const previous=places.get(name);if(!previous||value.date>previous.lastReported)places.set(name,{name,lastReported:value.date});}
+   for(const name of value.locations){const previous=places.get(name);const hotspot=(feed.hotspots||[]).find(h=>h.locId===record.hotspotId&&h.name===name&&Number.isFinite(Number(h.lat))&&Number.isFinite(Number(h.lng))&&h.lat!==null&&h.lng!==null);const id=hotspot&&/^[a-zA-Z0-9_-]+$/.test(hotspot.locId)?'hotspot-'+hotspot.locId:null;if(!previous||value.date>previous.lastReported)places.set(name,{name,lastReported:value.date,...(id?{mapId:id}:{})});if(previous?.mapId&&id&&previous.mapId!==id)delete places.get(name).mapId;}
    output.set(key,places);
   }
  }
@@ -19,5 +19,5 @@ export function workbookNicknames(data,lookup){
  for(const row of data.taxa){const item=lookup.resolve('',row.scientificName);if(!item||item.commonName!==row.commonName||output.has(row.scientificName)||!Array.isArray(row.names)||row.names.some(n=>typeof n!=='string'||!n.trim()))throw Error('Invalid nickname identity');output.set(row.scientificName,row.names);}
  return output;
 }
-export function placesMarkup(places=[]){return `<details class="bird-reports"><summary>Places reported (${places.length})</summary><p>Public hotspots in the loaded eBird feeds, with the latest report at each. This is not a complete historical distribution.</p>${places.length?`<ul>${places.map(p=>`<li>${e(p.name)} · ${e(formatReportDate(p.lastReported))}</li>`).join('')}</ul>`:'<p>No matching public hotspots in the loaded feeds.</p>'}</details>`;}
+export function placesMarkup(places=[]){return `<details class="bird-reports"><summary>Places reported (${places.length})</summary><p>Public hotspots in the loaded eBird feeds, with the latest report at each. This is not a complete historical distribution.</p>${places.length?`<ul>${places.map(p=>`<li>${p.mapId?`<a href="./#${e(p.mapId)}" data-hotspot-link="${e(p.mapId)}">${e(p.name)}</a>`:e(p.name)} · ${e(formatReportDate(p.lastReported))}</li>`).join('')}</ul>`:'<p>No matching public hotspots in the loaded feeds.</p>'}</details>`;}
 export function namesMarkup(names=[]){return names.length?`<p class="bird-workbook-names"><strong>Historical nicknames:</strong> ${e(names.join(', '))}<br><small>From the supplied workbook; not independently source-checked or confirmed as local usage.</small></p>`:'';}

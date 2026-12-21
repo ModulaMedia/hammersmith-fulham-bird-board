@@ -195,6 +195,7 @@
     <div class="tv-navigation" id="tv-navigation" hidden><button type="button" id="tv-prev" aria-label="Previous screen">←</button><span id="tv-screen-count">Screen 1</span><button type="button" id="tv-next" aria-label="Next screen">→</button><button class="tv-exit" type="button" id="tv-exit">Exit TV</button></div>
 <section class="sightings-overview latest-overview" id="sightings-overview" data-view="overview" tabindex="-1" aria-labelledby="sightings-overview-title">
       <section class="borough-intro" aria-labelledby="borough-intro-title"><div><p class="eyebrow">Explore the borough</p><h2 id="borough-intro-title">Birdwatching in Hammersmith &amp; Fulham</h2><p>From the open grasslands of Wormwood Scrubs to the banks of the Thames, Hammersmith &amp; Fulham offers a surprisingly varied landscape for urban birdwatching. Explore local habitats, discover recent sightings and find places to watch birds across the borough.</p></div><a class="borough-map-link" href="#map" data-route="map" data-show-habitats>Explore the habitat map <span aria-hidden="true">→</span></a></section>
+      <section class="notable-box" id="overview-notables" hidden aria-labelledby="overview-notable-title"></section>
       <p class="eyebrow">The local bird report <span aria-hidden="true">·</span> eBird</p><h2 id="sightings-overview-title">Latest sightings</h2>
       <p id="latest-status" role="status">Loading the local reporting feed…</p>
       <div id="dashboard-summary" class="dashboard-summary"></div>
@@ -245,11 +246,11 @@
     </section>
     <section class="board-accordion app-view" id="panel-hotspots" data-view="map" hidden tabindex="-1" aria-label="Birding map"><h2 class="view-heading">Birding map</h2><p class="accordion-intro">Explore public locations and reported birds in the selected reporting period. Counts are reports, not unique birds. <a href="#sightings" data-route="sightings">Change reporting period in Sightings</a>.</p><section class="hotspot-totals" id="hotspot-totals" aria-live="polite" aria-label="Monthly hotspot species boards"></section></section>
     <section class="board-accordion app-view" id="panel-recorded" data-view="explore" hidden tabindex="-1" aria-label="Species guide"><h2 class="view-heading">Species guide</h2><p class="accordion-intro"><a href="./species.html">Complete species listing, nicknames and latest public locations</a></p><p class="accordion-intro">Named taxa in the validated eBird public layer, including hybrid entries. Last recorded is the latest observation date in that archive, not a live sighting update. It does not predict monthly movements.</p><section class="archive-patterns" id="archive-patterns"><div><h3 class="archive-pattern-title" id="archive-pattern-title">Birds recorded in Hammersmith &amp; Fulham · eBird archive</h3><p id="archive-summary">Loading the eBird borough record list…</p><label class="archive-search-label" for="recorded-search">Search the recorded-bird list</label><input id="recorded-search" class="archive-search" type="search" placeholder="Search by bird name" autocomplete="off"><div class="gridhead archive-grid"><span>Bird recorded</span><span>eBird archive records</span><span>Last recorded</span></div><div id="archive-pattern-rows"></div></div></section></section>
-    <section class="board-accordion app-view" id="panel-sightings" data-view="sightings" hidden tabindex="-1" aria-label="Local sightings"><section class="board sightings" id="tv-sightings" aria-labelledby="sightings-title"><header class="board-head"><span class="board-icon" aria-hidden="true">⌖</span><div><h2 id="sightings-title">Local sightings</h2><p>eBird reports from borough locations in the selected period</p></div></header><p class="accordion-intro">eBird reports for the selected period from borough hotspots and other mapped locations inside Hammersmith &amp; Fulham. Reports are ordered by the latest available observation date, not the date the website was updated.</p><div id="sightings-period-controls"><div role="group" aria-label="Sightings period" class="sightings-periods"><button type="button" data-period="30days" aria-pressed="true">Last 30 Days</button><button type="button" data-period="week" aria-pressed="false">This Week</button><button type="button" data-period="today" aria-pressed="false">Today</button></div><p id="sightings-month-label"></p><p id="sightings-coverage" role="status" aria-live="polite"></p></div><div class="gridhead sightings-grid"><span>Bird</span><span>Latest reported</span><span>Latest report location</span><span>Report evidence</span></div><div class="rows" id="sightings-rows"></div></section></section>
+    <section class="board-accordion app-view" id="panel-sightings" data-view="sightings" hidden tabindex="-1" aria-label="Local sightings"><section class="board sightings" id="tv-sightings" aria-labelledby="sightings-title"><header class="board-head"><span class="board-icon" aria-hidden="true">⌖</span><div><h2 id="sightings-title">Local sightings</h2><p>eBird reports from borough locations in the selected period</p></div></header><p class="accordion-intro">eBird reports for the selected period from borough hotspots and other mapped locations inside Hammersmith &amp; Fulham. Sort by the most reported species or the latest observation. Report counts are not counts of individual birds.</p><div id="sightings-period-controls"><div role="group" aria-label="Sightings period" class="sightings-periods"><button type="button" data-period="30days" aria-pressed="true">Last 30 Days</button><button type="button" data-period="week" aria-pressed="false">This Week</button><button type="button" data-period="today" aria-pressed="false">Today</button></div><label class="sightings-sort" for="sightings-sort">Sort by <select id="sightings-sort"><option value="reports" selected>Most reported</option><option value="latest">Latest observation</option></select></label><p id="sightings-month-label"></p><p id="sightings-coverage" role="status" aria-live="polite"></p></div><section class="notable-box" id="sightings-notables" aria-labelledby="sightings-notable-title"></section><div class="gridhead sightings-grid"><span>Bird</span><span>Latest reported</span><span>Latest report location</span><span>Reports in period</span></div><div class="rows" id="sightings-rows"></div></section></section>
     <section class="board-accordion app-view" id="panel-birdweather" data-view="birdweather" hidden tabindex="-1" aria-label="BirdWeather detections"><section class="board sightings" id="tv-birdweather" aria-labelledby="birdweather-title"><header class="board-head"><span class="board-icon" aria-hidden="true">♫</span><div><h2 id="birdweather-title">BirdWeather detections</h2><p>Automated acoustic detections · latest 24-hour sample</p></div></header><p class="accordion-intro">Automated BirdNET audio detections with reported coordinates inside Hammersmith &amp; Fulham, refreshed daily. This is a separate acoustic feed from eBird reports. Only public fixed recorders confirmed inside the borough are included. <a href="#map" data-route="map">View public recorders on the local birding map →</a></p><p class="birdweather-note">These are AI-generated sound detections, not human-verified sightings or counts of individual birds. Repeated detections are grouped by taxon, not counted as individual birds. Low or absent historical archive evidence is flagged for additional verification. All detections remain unverified.</p><p class="birdweather-meta" id="birdweather-meta">Waiting for the BirdWeather feed…</p><div class="gridhead sightings-grid"><span>Detected taxon</span><span>Last detection</span><span>Recorder / detections</span><span>Model scores</span></div><div class="rows" id="birdweather-rows"></div></section></section>
     <section class="board-accordion app-view" id="panel-contributors" data-view="contributors" hidden tabindex="-1" aria-label="Community activity"><h2 class="view-heading">Community activity</h2><p class="accordion-intro">Local eBird reporting effort, shown as aggregate activity for the current month. We credit the eBird community collectively and do not publish individual observer names. Checklists are not unique people, and this sample is not a complete census.</p><section class="observer-summary" id="observer-summary" aria-labelledby="observer-title"><h2 id="observer-title">Reporting this month</h2><div id="observer-rows" class="community-stats" aria-live="polite"></div><p class="community-credit">Thanks to the birdwatchers who share observations through <a href="https://ebird.org/" target="_blank" rel="noreferrer">eBird</a>.</p></section></section>
     <div id="feed-error" class="error" role="status"></div>
-    <section class="board-info app-view" id="board-info" data-view="sources" hidden tabindex="-1" aria-label="Sources and method"><div id="info-sources"><h2 class="view-heading">Sources &amp; method</h2><p>The board brings together historical seasonal reports, reported borough sightings, historical species records and automated acoustic detections. A report confirms a submitted observation at a place and date; by itself, it does not prove a first arrival, departure or local breeding.</p><p><strong>Seasonal records:</strong> historical monthly observation counts and years with records from the validated eBird archive. Recording effort and coverage vary. These are not predictions, arrival dates, departure dates or continuous presence estimates.</p><p><strong>BirdWeather detections:</strong> public BirdNET audio detections whose reported detection coordinates fall inside the borough boundary. Only public fixed recorders whose published station location is also inside the borough are included. They are automated sound identifications, not human-verified sightings or individual-bird counts; confidence is a model score, not confirmation.</p><p><strong>Actual sightings:</strong> valid reports from <a href="https://ebird.org/" target="_blank" rel="noreferrer">eBird</a> hotspots and other mapped locations within Hammersmith &amp; Fulham are refreshed daily. Nearby reports come from eBird’s recent geospatial feed, which returns recent records (the latest observation per species in its search area); coordinates are clipped to the borough boundary and private locations are omitted. The nearby feed supplements the hotspot checklist feed, which retains multiple reports per hotspot. These records are evidence of reports, not proof of first arrival, departure or local breeding.</p><p><strong>Hotspot map:</strong> filled green markers show eBird locations with observations in the selected period; hollow markers show locations without reports in that period. Dashed markers identify district/route or access-restricted entries; amber markers show approximate public fixed BirdWeather recorder locations. Out-of-borough, private and portable recorders are excluded. Background map tiles are provided by OpenStreetMap and load from its servers when the map is opened. Species names link to the RSPB A–Z search.</p><p><strong>Habitat layer:</strong> selected woodland, grassland, scrub and water classifications with medium, high or very high reliability from the <a href="https://www.data.gov.uk/dataset/3a87c13c-1303-4452-9da4-5bb0ce84667f/living-england-2022-23" target="_blank" rel="noreferrer">Natural England Living England 2022–23 dataset</a>, clipped to the <a href="https://www.planning.data.gov.uk/entity/8600296" target="_blank" rel="noreferrer">borough boundary</a>. This is a satellite-derived broad habitat classification, not a current field survey or prediction of bird locations. Low and very low confidence classes and other land cover are omitted. <a href="https://publications.naturalengland.org.uk/publication/5260859937652736" target="_blank" rel="noreferrer">Technical guide</a>. © Natural England 2024, licensed under the Open Government Licence v3.0. <a href="./data/habitat-overlay.json" target="_blank" rel="noreferrer">Full dataset credits</a>.</p><p><strong>Community activity:</strong> aggregate reports and represented checklists only. Individual eBird observer names are not displayed or stored in the current published feeds. Checklist totals do not establish a count of unique people.</p><p><strong>Historical species list:</strong> species-level aggregates from the validated eBird borough archive and public species layer. Counts are archive records, not individual birds. Last recorded is the latest observation date in that archive; it is not updated by the recent-sightings API feed and is not a claim about the latest sighting anywhere in the borough. Coverage is incomplete and a missing record does not prove absence. Recent reports are shown separately under Local sightings.</p><details class="archive-sources"><summary>eBird archive source information</summary><div id="recorded-attribution">Loading archive credits…</div></details></div></section>
+    <section class="board-info app-view" id="board-info" data-view="sources" hidden tabindex="-1" aria-label="Sources and method"><div id="info-sources"><h2 class="view-heading">Sources &amp; method</h2><p>The board brings together historical seasonal reports, reported borough sightings, historical species records and automated acoustic detections. A report confirms a submitted observation at a place and date; by itself, it does not prove a first arrival, departure or local breeding.</p><p><strong>Seasonal records:</strong> historical monthly observation counts and years with records from the validated eBird archive. Recording effort and coverage vary. These are not predictions, arrival dates, departure dates or continuous presence estimates.</p><p><strong>BirdWeather detections:</strong> public BirdNET audio detections whose reported detection coordinates fall inside the borough boundary. Only public fixed recorders whose published station location is also inside the borough are included. They are automated sound identifications, not human-verified sightings or individual-bird counts; confidence is a model score, not confirmation.</p><p><strong>Actual sightings:</strong> valid reports from <a href="https://ebird.org/" target="_blank" rel="noreferrer">eBird</a> hotspots and other mapped locations within Hammersmith &amp; Fulham are refreshed daily. Nearby reports come from eBird’s recent geospatial feed, which returns recent records (the latest observation per species in its search area); coordinates are clipped to the borough boundary and private locations are omitted. The nearby feed supplements the hotspot checklist feed, which retains multiple reports per hotspot. These records are evidence of reports, not proof of first arrival, departure or local breeding.</p><p><strong>Notable sightings:</strong> reports flagged as notable by eBird in the collected public borough feed, not proof of rarity, breeding or continued presence. Only eBird records are included.</p><p><strong>Hotspot map:</strong> filled green markers show eBird locations with observations in the selected period; hollow markers show locations without reports in that period. Dashed markers identify district/route or access-restricted entries; amber markers show approximate public fixed BirdWeather recorder locations. Out-of-borough, private and portable recorders are excluded. Background map tiles are provided by OpenStreetMap and load from its servers when the map is opened. Species names link to the RSPB A–Z search.</p><p><strong>Habitat layer:</strong> selected woodland, grassland, scrub and water classifications with medium, high or very high reliability from the <a href="https://www.data.gov.uk/dataset/3a87c13c-1303-4452-9da4-5bb0ce84667f/living-england-2022-23" target="_blank" rel="noreferrer">Natural England Living England 2022–23 dataset</a>, clipped to the <a href="https://www.planning.data.gov.uk/entity/8600296" target="_blank" rel="noreferrer">borough boundary</a>. This is a satellite-derived broad habitat classification, not a current field survey or prediction of bird locations. Low and very low confidence classes and other land cover are omitted. <a href="https://publications.naturalengland.org.uk/publication/5260859937652736" target="_blank" rel="noreferrer">Technical guide</a>. © Natural England 2024, licensed under the Open Government Licence v3.0. <a href="./data/habitat-overlay.json" target="_blank" rel="noreferrer">Full dataset credits</a>.</p><p><strong>Community activity:</strong> aggregate reports and represented checklists only. Individual eBird observer names are not displayed or stored in the current published feeds. Checklist totals do not establish a count of unique people.</p><p><strong>Historical species list:</strong> species-level aggregates from the validated eBird borough archive and public species layer. Counts are archive records, not individual birds. Last recorded is the latest observation date in that archive; it is not updated by the recent-sightings API feed and is not a claim about the latest sighting anywhere in the borough. Coverage is incomplete and a missing record does not prove absence. Recent reports are shown separately under Local sightings.</p><details class="archive-sources"><summary>eBird archive source information</summary><div id="recorded-attribution">Loading archive credits…</div></details></div></section>
 
   </main>
   <script src="./vendor/leaflet.js"></script>
@@ -311,7 +312,7 @@
   function renderArchiveList(){const search=normalizeCommonName((document.querySelector('#recorded-search')?.value||'').trim()).toLocaleLowerCase('en-GB');const entries=(ebirdHistory.species||[]).filter(item=>(normalizeCommonName(item.commonName,item.scientificName)+' '+item.scientificName).toLocaleLowerCase('en-GB').includes(search)).sort((a,b)=>normalizeCommonName(a.commonName,a.scientificName).localeCompare(normalizeCommonName(b.commonName,b.scientificName))||a.scientificName.localeCompare(b.scientificName));document.querySelector('#archive-pattern-rows').innerHTML=entries.length?entries.map(item=>'<div class="archive-row"><div class="species">'+birdNameMarkup(normalizeCommonName(item.commonName,item.scientificName))+'<span class="latin">'+esc(item.scientificName)+'</span></div><div class="archive-record-count">'+Number(item.records||0).toLocaleString('en-GB')+'</div><div class="archive-last-recorded"><time datetime="'+esc(item.lastRecorded)+'">'+esc(new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(item.lastRecorded)))+'</time></div></div>').join(''):'<div class="empty">No birds match that search.</div>'}
   function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function empty(text){return `<div class="empty"><strong>${text}</strong>Actual reports appear after the daily eBird hotspot update.</div>`}
-  function groupSightings(records){
+  function groupSightings(records,order="latest"){
     const grouped=new Map();
     for(const r of records){
       if(!r.date||!r.species)continue;
@@ -322,7 +323,12 @@
       if(r.date===g.latest){if(r.hotspot){g.locations.add(r.hotspot);const id=r.reportType==='other-location'?null:(r.hotspotId||null);if(g.locationIds.has(r.hotspot)&&g.locationIds.get(r.hotspot)!==id)g.locationIds.set(r.hotspot,null);else if(!g.locationIds.has(r.hotspot))g.locationIds.set(r.hotspot,id);}g.notable ||= r.notable===true;}
       grouped.set(key,g);
     }
-    return [...grouped.values()].sort((a,b)=>b.latest.localeCompare(a.latest)||a.name.localeCompare(b.name));
+    return [...grouped.values()].sort((a,b)=>(order==="reports"?b.count-a.count:0)||b.latest.localeCompare(a.latest)||a.name.localeCompare(b.name));
+  }
+  function notableSightingsMarkup(records,headingId,label,{limit=Infinity,showEmpty=true}={}){
+    const rows=groupSightings(records.filter(r=>r.notable===true));
+    if(!rows.length&&!showEmpty)return '';
+    return '<h3 id="'+headingId+'">Notable sightings <span>· '+esc(label)+'</span></h3><p>Flagged as unusual by eBird. These are reported observations, not a guarantee the bird is still present.</p>'+(rows.length?'<ul>'+rows.slice(0,limit).map(g=>'<li><strong>'+birdNameMarkup(g.name)+'</strong><span><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time> · '+locationLinksMarkup(g)+'</span></li>').join('')+'</ul>':'<p>No eBird-flagged notable reports in the available sample.</p>');
   }
   function locationLinksMarkup(group){
     const publicIds=new Map((localReports.hotspots||[]).filter(h=>h.locId).map(h=>[String(h.locId),h]));
@@ -364,12 +370,15 @@
     const monthParts=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',timeZone:'Europe/London'}).formatToParts(new Date());const monthKey=monthParts.find(p=>p.type==='year').value+'-'+monthParts.find(p=>p.type==='month').value;
     const monthRows=originalReports.filter(r=>r.date?.slice(0,7)===monthKey);
     summary.innerHTML='<div class="stat-tile"><span class="stat-label">Bird types</span><strong>'+new Set(monthRows.map(r=>r.latin||r.species)).size+'</strong><span>Reported this month</span></div><div class="stat-tile"><span class="stat-label">Reports</span><strong>'+monthRows.length+'</strong><span>Collected this month</span></div><a class="stat-tile locations-tile" href="#map" data-route="map"><span class="stat-label">Locations</span><strong>'+new Set(monthRows.map(r=>r.hotspotId||r.hotspot).filter(Boolean)).size+'</strong><span>Reporting this month · View map <span aria-hidden="true">→</span></span></a>';
+    const notable=document.querySelector('#overview-notables');
+    if(notable){notable.innerHTML=notableSightingsMarkup(monthRows,'overview-notable-title','This month',{limit:3,showEmpty:false});notable.hidden=!notable.innerHTML;}
+    const monthCounts=new Map(groupSightings(monthRows).map(g=>[g.latin||g.name,g.count]));
     const shown=rows.slice(0,8);
     const credits=shown.filter(g=>latestPhotos.has(g.latin)).map(g=>latestPhotos.get(g.latin));
     list.innerHTML=shown.map(g=>{
       const photo=latestPhotos.get(g.latin);
       const picture=photo?'<figure class="sighting-photo"><img src="'+esc(photo.smallImageUrl)+'" alt="" width="88" height="88" loading="lazy" decoding="async"></figure>':'<figure class="sighting-photo sighting-photo-empty" aria-hidden="true"><img src="./icons/bird.svg" alt="" width="48" height="48"></figure>';
-      return '<article class="latest-report">'+picture+'<div class="sighting-identity">'+birdNameMarkup(g.name)+'<span class="latin">'+esc(g.latin)+'</span>'+(g.notable?'<small class="report-notable">Flagged notable by eBird</small>':'')+'</div><div class="sighting-detail"><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time><span>'+locationLinksMarkup(g)+'</span></div></article>';
+      return '<article class="latest-report">'+picture+'<div class="sighting-identity">'+birdNameMarkup(g.name)+'<span class="latin">'+esc(g.latin)+'</span><small class="overview-report-count">'+(monthCounts.get(g.latin||g.name)||0)+' report'+((monthCounts.get(g.latin||g.name)||0)===1?'':'s')+' this month</small>'+(g.notable?'<small class="report-notable">Flagged notable by eBird</small>':'')+'</div><div class="sighting-detail"><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time><span>'+locationLinksMarkup(g)+'</span></div></article>';
     }).join('');
     const creditBox=document.querySelector('#latest-photo-credits');
     creditBox.hidden=!credits.length;document.querySelector('#latest-photo-note').hidden=!credits.length;
@@ -408,13 +417,14 @@
     if(document.documentElement.classList.contains('tv-mode'))updateTvScreen();
   }
   function renderSightings(){
-    const rows=groupSightings(actualRecords);
+    const rows=groupSightings(actualRecords,document.querySelector("#sightings-sort")?.value||"reports");
     if(!rows.length)return '<div class="empty">'+(monthlyCoverage?.loading?'Loading collected sightings…':monthlyCoverage?.unavailable?'Sightings data unavailable. See data status above.':'No reports in the available sample for this period.')+'</div>';
-    return rows.map(g=>'<div class="sighting-row"><div class="species" data-label="Species">'+birdNameMarkup(g.name)+'<span class="latin">'+esc(g.latin)+'</span></div><div class="actual" data-label="Latest reported"><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time></div><div class="actual" data-label="Latest report location">'+locationLinksMarkup(g)+'</div><div class="actual" data-label="Report evidence">'+g.count+' report'+(g.count===1?'':'s')+' · '+g.dates.size+' date'+(g.dates.size===1?'':'s')+(g.notable?'<br>Latest report flagged notable by eBird':'')+'</div></div>').join('');
+    return rows.map(g=>'<div class="sighting-row"><div class="species" data-label="Species">'+birdNameMarkup(g.name)+'<span class="latin">'+esc(g.latin)+'</span></div><div class="actual" data-label="Latest reported"><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time></div><div class="actual" data-label="Latest report location">'+locationLinksMarkup(g)+'</div><div class="actual report-frequency" data-label="Reports in period"><strong>'+g.count+' report'+(g.count===1?'':'s')+'</strong><span>'+g.dates.size+' date'+(g.dates.size===1?'':'s')+'</span>'+(g.notable?'<br>Latest report flagged notable by eBird':'')+'</div></div>').join('');
   }
   function addSpeciesReport(entry,record){const key=record.latin||normalizeCommonName(record.species,record.latin);const species=entry.species.get(key)||{name:normalizeCommonName(record.species,record.latin),latin:record.latin||'',reports:0,birds:0,counted:0,dates:new Set()};species.reports++;species.dates.add(record.date);if(record.howMany!==null&&record.howMany!==undefined&&record.howMany!==''&&Number.isFinite(Number(record.howMany))){species.birds+=Number(record.howMany);species.counted++}entry.species.set(key,species);entry.reports++;if(record.howMany!==null&&record.howMany!==undefined&&record.howMany!==''&&Number.isFinite(Number(record.howMany))){entry.birds+=Number(record.howMany);entry.counted++}}
   function speciesListMarkup(speciesMap){const rows=[...speciesMap.values()].sort((a,b)=>a.name.localeCompare(b.name));return rows.length?'<ul class="species-list">'+rows.map(item=>{const dates=[...item.dates].sort(),dateText=dates.length?` · ${esc(reportDate(dates[0]))}${dates.length>1&&dates[0]!==dates.at(-1)?`–${esc(reportDate(dates.at(-1)))}`:''}`:'';const countText=`${item.reports} report${item.reports===1?'':'s'}${item.counted?` · ${item.birds.toLocaleString('en-GB')} birds counted`:''}${dateText}`;return `<li><span>${birdNameMarkup(item.name)}${item.latin?`<span class="latin">${esc(item.latin)}</span>`:''}</span><span class="species-list-count">${countText}</span></li>`}).join('')+'</ul>':'<div class="species-list-empty">No species reported for this period.</div>'}
   let hotspotMap=null;
+  let selectedMapHotspot=null;
   let habitatVisible=false,habitatLayer=null,habitatDataPromise=null;
   async function applyHabitatOverlay(){
     const map=hotspotMap,button=document.querySelector('#habitat-toggle'),legend=document.querySelector('#habitat-legend');
@@ -458,8 +468,8 @@
   function hotspotBoardId(location){return 'hotspot-'+hotspotKey(location).replace(/[^a-zA-Z0-9_-]/g,'-')}
   function syncHotspotMarkers(){
     for(const [id,marker] of hotspotMarkers){
-      const open=document.getElementById(id)?.open===true;
-      marker.setStyle({...marker.baseStyle,...(open?{fillColor:'#5e2d79',fillOpacity:.9,radius:10}: {})});
+      const open=document.getElementById(id)?.open===true,selected=id===selectedMapHotspot;
+      marker.setStyle({...marker.baseStyle,...(open?{fillColor:'#5e2d79',fillOpacity:.9,radius:10}: {}),...(selected?{color:'#e4a525',weight:4,radius:12,fillOpacity:1}: {})});
       marker.getElement()?.setAttribute('aria-expanded',String(open));
     }
   }
@@ -479,6 +489,19 @@
     summary.focus({preventScroll:true});
     board.scrollIntoView({block:'start',behavior:'auto'});
     syncHotspotMarkers();
+  }
+  function focusHotspotMarker(id){
+    const marker=hotspotMarkers.get(id),root=document.querySelector('#hotspot-map');
+    if(!hotspotMap||!marker||!root)return false;
+    selectedMapHotspot=id;
+    hotspotMap.invalidateSize();
+    hotspotMap.setView(marker.getLatLng(),16,{animate:false});
+    syncHotspotMarkers();
+    marker.bringToFront?.();
+    marker.openPopup();
+    root.scrollIntoView({block:'center',behavior:'auto'});
+    marker.getElement()?.focus?.({preventScroll:true});
+    return true;
   }
   function fitHotspotMap(){
     if(!hotspotMap||!hotspotBounds.length)return;
@@ -573,6 +596,7 @@
     document.querySelector('#month-title').textContent=months[m-1]+' '+y;
     document.querySelector('#sightings-title').textContent='Local sightings · '+actualPeriod.label;
     document.querySelector('#sightings-rows').innerHTML=renderSightings();
+    const notable=document.querySelector('#sightings-notables');if(notable){notable.innerHTML=notableSightingsMarkup(actualRecords,'sightings-notable-title',actualPeriod.label,{showEmpty:!monthlyCoverage?.loading});notable.hidden=!notable.innerHTML;}
     renderLatestSightings();renderBirdWeather();renderHotspotTotals(y,m);renderArchiveList();
     renderObservers(y,m);
     if(document.documentElement.classList.contains('tv-mode'))updateTvScreen();
@@ -588,6 +612,7 @@
   window.addEventListener('appinstalled',()=>{saveInstallState(installKey);installButton.hidden=true;installNote.hidden=true});
   if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   document.querySelector('#recorded-search').addEventListener('input',renderArchiveList);
+  document.querySelector('#sightings-sort').addEventListener('change',()=>{document.querySelector('#sightings-rows').innerHTML=renderSightings();if(document.documentElement.classList.contains('tv-mode'))updateTvScreen();});
   const appViews=[...document.querySelectorAll('[data-view]')];
   const mainLinks=[...document.querySelectorAll('#main-navigation [data-route]')];
   const exploreLinks=[...document.querySelectorAll('#explore-subnav [data-route]')];
@@ -607,27 +632,28 @@
     for(const link of mainLinks){if(link.dataset.route===(explore?'explore':activeRoute))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
     for(const link of exploreLinks){if(link.dataset.route===activeRoute)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
     document.querySelector('#utility-menu').open=false;
-    if(activeRoute==='map')setTimeout(fitHotspotMap,0);
+    if(activeRoute==='map'){if(pendingHotspotLink||selectedMapHotspot)setTimeout(openPendingHotspot,0);else setTimeout(fitHotspotMap,0);}
     if(focus){const active=appViews.find(view=>view.dataset.view===activeRoute);active?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
   }
   function openPendingHotspot(){
-    if(!pendingHotspotLink||activeRoute!=='map')return;
-    const id=pendingHotspotLink;
+    if(activeRoute!=='map')return;
+    const id=pendingHotspotLink||selectedMapHotspot;if(!id)return;
     if(!document.getElementById(id)?.matches('details.hotspot-list'))return;
-    pendingHotspotLink=null;openHotspotBoard(id);
+    if(focusHotspotMarker(id)){pendingHotspotLink=null;return;}
+    if(!hotspotMap){pendingHotspotLink=null;openHotspotBoard(id);}
   }
   function showLocation(id,{updateHistory=true}={}){
     if(!/^hotspot-[a-zA-Z0-9_-]+$/.test(id))return;
     pendingHotspotLink=id;
     if(updateHistory&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
-    showView('map',{focus:false});openPendingHotspot();
+    showView('map',{focus:false});
   }
   document.addEventListener('click',event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.defaultPrevented)return;
     const anchor=event.target.closest?.('[data-hotspot-link],[data-route]');
     if(!anchor)return;
     if(anchor.dataset.hotspotLink){event.preventDefault();showLocation(anchor.dataset.hotspotLink);return;}
-    if(anchor.dataset.route){event.preventDefault();const route=anchor.dataset.route;pendingHotspotLink=null;
+    if(anchor.dataset.route){event.preventDefault();const route=anchor.dataset.route;pendingHotspotLink=null;selectedMapHotspot=null;syncHotspotMarkers();hotspotMap?.closePopup();
       if(anchor.dataset.showHabitats!==undefined){habitatVisible=true;applyHabitatOverlay();}
       if(location.hash!=='#'+route)history.pushState(null,'','#'+route);
       showView(route);
@@ -636,7 +662,7 @@
   function restoreRoute(){
     const id=String(location.hash||'').replace(/^#/,'');
     if(/^hotspot-[a-zA-Z0-9_-]+$/.test(id)){showLocation(id,{updateHistory:false});return;}
-    pendingHotspotLink=null;showView(location.hash,{focus:false});
+    pendingHotspotLink=null;selectedMapHotspot=null;syncHotspotMarkers();hotspotMap?.closePopup();showView(location.hash,{focus:false});
   }
   window.addEventListener('popstate',restoreRoute);
   window.addEventListener('hashchange',restoreRoute);

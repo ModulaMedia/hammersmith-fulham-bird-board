@@ -223,3 +223,23 @@ html:not(.tv-mode) .hotspot-map{background:#e7e9df}
 html:not(.tv-mode) .hotspot-map-help{margin:8px 12px 10px;padding:0}
 
 @media(max-width:650px){html:not(.tv-mode) .hotspot-map{height:340px}.hotspot-map-title{gap:8px;flex-wrap:wrap}.hotspot-map-title span{font-size:.73rem;font-weight:500;color:var(--field-muted)}}
+
+/* Commonly reported species controls. */
+.sightings-sort{display:flex;align-items:center;gap:8px;margin:12px 0 4px;color:var(--field-muted);font-size:.86rem;font-weight:650}
+.sightings-sort select{font:inherit;color:var(--field-pine);background:var(--field-card);min-height:44px;padding:8px 10px;border:1px solid var(--field-line);border-radius:7px;max-width:100%}
+.report-frequency strong{color:var(--field-pine);font-weight:750;font-variant-numeric:tabular-nums}
+.report-frequency span{display:block;font-size:.75rem;color:var(--field-muted)}
+.overview-report-count{display:block;margin-top:3px;font-size:.72rem;color:var(--field-muted);font-weight:650}
+html.tv-mode .report-frequency strong,html.tv-mode .report-frequency span{color:inherit}
+
+/* Source-flagged notable reports, always distinguished from abundance. */
+html:not(.tv-mode) .notable-box{background:#f4ead8;border:1px solid #e0d2b7;border-left:4px solid #a76f28;border-radius:9px;padding:13px 16px;margin:0 0 22px;color:var(--field-ink)}
+html:not(.tv-mode) #sightings-notables{margin:10px 16px 16px}
+.notable-box[hidden]{display:none!important}
+html:not(.tv-mode) .notable-box h3{margin:0 0 4px;font-size:1rem;color:var(--field-ochre);font-weight:750;text-transform:none;letter-spacing:0}
+.notable-box h3 span{font-size:.76rem;font-weight:650}
+.notable-box p{font-size:.78rem;margin:4px 0;color:var(--field-muted)}
+.notable-box ul{list-style:none;padding:0;margin:9px 0 0}
+.notable-box li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 14px;font-size:.87rem;padding:5px 0}
+.notable-box li>span{font-size:.78rem;color:var(--field-muted)}
+html.tv-mode .notable-box{display:none}

@@ -40,3 +40,13 @@ test('latest location names link only to verified public hotspot identities',()=
  assert.match(markup,/href="#hotspot-L1" data-hotspot-link="hotspot-L1"/);
  assert.doesNotMatch(markup,/hotspot-L2|Old location/);assert.match(markup,/Other mapped place/);
 });
+test('most reported orders counts before date, and notable rows keep their own date/location',()=>{
+ const source=html.slice(html.indexOf('  function groupSightings('),html.indexOf('  async function loadLatestPhotos('));
+ const ctx=vm.createContext({Map,Set,normalizeCommonName:x=>x,esc:x=>String(x),birdNameMarkup:x=>x,reportDate:x=>x,localReports:{hotspots:[]},hotspotBoardId:()=>''});
+ vm.runInContext(source,ctx);
+ ctx.rows=[{species:'Robin',date:'2026-12-01',hotspot:'Park A',notable:true},{species:'Robin',date:'2026-12-02',hotspot:'Park B'},{species:'Wren',date:'2026-12-03',hotspot:'Park C'}];
+ assert.equal(vm.runInContext('groupSightings(rows,"reports")[0].name',ctx),'Robin');
+ assert.equal(vm.runInContext('groupSightings(rows,"latest")[0].name',ctx),'Wren');
+ const markup=vm.runInContext('notableSightingsMarkup(rows,"title","Last 30 Days")',ctx);
+ assert.match(markup,/Robin/);assert.match(markup,/Park A/);assert.doesNotMatch(markup,/Park B|Wren/);
+});
