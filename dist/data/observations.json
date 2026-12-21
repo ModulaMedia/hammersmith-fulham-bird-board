@@ -310,7 +310,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S391517238",
-      "observer": "Jim Herkert",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -325,7 +324,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 3,
       "reportType": "hotspot"
     },
@@ -340,7 +338,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 6,
       "reportType": "hotspot"
     },
@@ -355,7 +352,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 12,
       "reportType": "hotspot"
     },
@@ -370,7 +366,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -384,7 +379,6 @@
       "hotspot": "Shepherd's Bush (LBC District)",
       "hotspotId": "L12107769",
       "checklistId": "S393263905",
-      "observer": "James Strain",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -399,7 +393,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -414,7 +407,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 8,
       "reportType": "hotspot"
     },
@@ -429,7 +421,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -444,7 +435,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 3,
       "reportType": "hotspot"
     },
@@ -459,7 +449,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 7,
       "reportType": "hotspot"
     },
@@ -474,7 +463,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 4,
       "reportType": "hotspot"
     },
@@ -489,7 +477,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S391747277",
-      "observer": "Luciano Gelfi",
       "howMany": 5,
       "reportType": "hotspot"
     },
@@ -504,7 +491,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 4,
       "reportType": "hotspot"
     },
@@ -519,7 +505,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 6,
       "reportType": "hotspot"
     },
@@ -534,7 +519,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 2,
       "reportType": "hotspot"
     },
@@ -549,7 +533,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 2,
       "reportType": "hotspot"
     },
@@ -564,7 +547,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -579,7 +561,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -594,7 +575,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S392214563",
-      "observer": "Zane Khademi",
       "howMany": null,
       "reportType": "hotspot"
     },
@@ -609,7 +589,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 2,
       "reportType": "hotspot"
     },
@@ -624,7 +603,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S392214563",
-      "observer": "Zane Khademi",
       "howMany": null,
       "reportType": "hotspot"
     },
@@ -639,7 +617,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -654,7 +631,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -669,7 +645,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 4,
       "reportType": "hotspot"
     },
@@ -684,7 +659,6 @@
       "hotspot": "Furnival Gardens",
       "hotspotId": "L12105749",
       "checklistId": "S392255931",
-      "observer": "Mark Stanley",
       "howMany": 2,
       "reportType": "hotspot"
     },
@@ -699,7 +673,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S394148064",
-      "observer": "The Urban Birder",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -714,7 +687,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S394148064",
-      "observer": "The Urban Birder",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -729,7 +701,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S394148064",
-      "observer": "The Urban Birder",
       "howMany": 2,
       "reportType": "hotspot"
     },
@@ -744,7 +715,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S394148064",
-      "observer": "The Urban Birder",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -760,7 +730,6 @@
       "hotspot": "Fulham Palace",
       "hotspotId": "L12105745",
       "checklistId": "S394577607",
-      "observer": "Ben Normark",
       "howMany": 30
     },
     {
@@ -775,7 +744,6 @@
       "hotspot": "Fulham Palace",
       "hotspotId": "L12105745",
       "checklistId": "S394577607",
-      "observer": "Ben Normark",
       "howMany": 1
     },
     {
@@ -790,7 +758,6 @@
       "hotspot": "Fulham Palace",
       "hotspotId": "L12105745",
       "checklistId": "S394577607",
-      "observer": "Ben Normark",
       "howMany": 3
     },
     {
@@ -805,7 +772,6 @@
       "hotspot": "Fulham Palace",
       "hotspotId": "L12105745",
       "checklistId": "S394577607",
-      "observer": "Ben Normark",
       "howMany": 4
     },
     {
@@ -820,7 +786,6 @@
       "hotspot": "Fulham Palace",
       "hotspotId": "L12105745",
       "checklistId": "S394577607",
-      "observer": "Ben Normark",
       "howMany": 1
     },
     {
@@ -835,7 +800,6 @@
       "hotspot": "Fulham Palace",
       "hotspotId": "L12105745",
       "checklistId": "S394577607",
-      "observer": "Ben Normark",
       "howMany": 1
     },
     {
@@ -850,7 +814,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -864,7 +827,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 10,
       "reportType": "hotspot"
     },
@@ -880,7 +842,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 5
     },
     {
@@ -895,7 +856,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S395984569",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -910,7 +870,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S395984569",
-      "observer": "Ben Roe",
       "howMany": 1
     },
     {
@@ -925,7 +884,6 @@
       "hotspot": "Chelsea Harbour",
       "hotspotId": "L12105224",
       "checklistId": "S395990052",
-      "observer": "Nick Parr",
       "howMany": 1
     },
     {
@@ -939,7 +897,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -955,7 +912,6 @@
       "hotspot": "Chelsea Harbour",
       "hotspotId": "L12105224",
       "checklistId": "S395988646",
-      "observer": "Nick Parr",
       "howMany": 2
     },
     {
@@ -970,7 +926,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 4
     },
     {
@@ -985,7 +940,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 12
     },
     {
@@ -1000,7 +954,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S395984569",
-      "observer": "Ben Roe",
       "howMany": 2
     },
     {
@@ -1015,7 +968,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -1030,7 +982,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -1045,7 +996,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -1060,7 +1010,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -1075,7 +1024,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 8
     },
     {
@@ -1089,7 +1037,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 3,
       "reportType": "hotspot"
     },
@@ -1105,7 +1052,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -1120,7 +1066,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S397745705",
-      "observer": "Magnus Andersson",
       "howMany": 4
     },
     {
@@ -1134,7 +1079,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 2,
       "reportType": "hotspot"
     },
@@ -1150,7 +1094,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 2
     },
     {
@@ -1164,7 +1107,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": null,
       "reportType": "hotspot"
     },
@@ -1180,7 +1122,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 1
     },
     {
@@ -1194,7 +1135,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 3,
       "reportType": "hotspot"
     },
@@ -1209,7 +1149,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 2,
       "reportType": "hotspot"
     },
@@ -1224,7 +1163,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -1239,7 +1177,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 3,
       "reportType": "hotspot"
     },
@@ -1254,7 +1191,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -1270,7 +1206,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 3
     },
     {
@@ -1284,7 +1219,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 3,
       "reportType": "hotspot"
     },
@@ -1299,7 +1233,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": null,
       "reportType": "hotspot"
     },
@@ -1314,7 +1247,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -1329,7 +1261,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": null,
       "reportType": "hotspot"
     },
@@ -1345,7 +1276,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": null
     },
     {
@@ -1359,7 +1289,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S396764669",
-      "observer": "Barry Wilson",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -1375,7 +1304,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S396738126",
-      "observer": "Ben Roe",
       "howMany": 1
     },
     {
@@ -1390,7 +1318,6 @@
       "hotspot": "East Acton (LBC District)",
       "hotspotId": "L12105508",
       "checklistId": "S396970653",
-      "observer": "Joe Russell",
       "howMany": 1
     },
     {
@@ -1405,7 +1332,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S396738126",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -1420,7 +1346,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 35
     },
     {
@@ -1435,7 +1360,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 1
     },
     {
@@ -1450,7 +1374,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397083095",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -1465,7 +1388,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 22
     },
     {
@@ -1480,7 +1402,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 7
     },
     {
@@ -1495,7 +1416,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397083095",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -1510,7 +1430,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 1
     },
     {
@@ -1525,7 +1444,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 1
     },
     {
@@ -1540,7 +1458,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397083095",
-      "observer": "Ben Roe",
       "howMany": 1
     },
     {
@@ -1555,7 +1472,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397083095",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -1570,7 +1486,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 1
     },
     {
@@ -1585,7 +1500,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 4
     },
     {
@@ -1600,7 +1514,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397242300",
-      "observer": "Ben Roe",
       "howMany": 1
     },
     {
@@ -1615,7 +1528,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397083095",
-      "observer": "Ben Roe",
       "howMany": 3
     },
     {
@@ -1630,7 +1542,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 4
     },
     {
@@ -1645,7 +1556,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 2
     },
     {
@@ -1660,7 +1570,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 6
     },
     {
@@ -1675,7 +1584,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 1
     },
     {
@@ -1690,7 +1598,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397083095",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -1705,7 +1612,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 30
     },
     {
@@ -1720,7 +1626,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397083095",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -1735,7 +1640,6 @@
       "hotspot": "Bishop's Park (Fulham)",
       "hotspotId": "L12106898",
       "checklistId": "S397116238",
-      "observer": "Bob Meads",
       "howMany": 8
     },
     {
@@ -1750,7 +1654,6 @@
       "hotspot": "Little Wormwood Scrubs",
       "hotspotId": "L4602705",
       "checklistId": "S397083095",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -1765,7 +1668,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S398656699",
-      "observer": "Alastair Newton",
       "howMany": 1
     },
     {
@@ -1780,7 +1682,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S398656699",
-      "observer": "Alastair Newton",
       "howMany": 4
     },
     {
@@ -1795,7 +1696,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S398656699",
-      "observer": "Alastair Newton",
       "howMany": 4
     },
     {
@@ -1810,7 +1710,6 @@
       "hotspot": "Shepherd's Bush (LBC District)",
       "hotspotId": "L12107769",
       "checklistId": "S398548315",
-      "observer": "Ben Roe",
       "howMany": null
     },
     {
@@ -1825,7 +1724,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S398656699",
-      "observer": "Alastair Newton",
       "howMany": 1
     },
     {
@@ -1839,7 +1737,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 8,
       "reportType": "hotspot"
     },
@@ -1855,7 +1752,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 1
     },
     {
@@ -1870,7 +1766,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 3
     },
     {
@@ -1884,7 +1779,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 6,
       "reportType": "hotspot"
     },
@@ -1900,7 +1794,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 2
     },
     {
@@ -1915,7 +1808,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 12
     },
     {
@@ -1930,7 +1822,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 1
     },
     {
@@ -1945,7 +1836,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 1
     },
     {
@@ -1960,7 +1850,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 1
     },
     {
@@ -1975,7 +1864,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 2
     },
     {
@@ -1989,7 +1877,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 6,
       "reportType": "hotspot"
     },
@@ -2005,7 +1892,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 3
     },
     {
@@ -2020,7 +1906,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 2
     },
     {
@@ -2035,7 +1920,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 2
     },
     {
@@ -2050,7 +1934,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 4
     },
     {
@@ -2065,7 +1948,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 2
     },
     {
@@ -2080,7 +1962,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 2
     },
     {
@@ -2095,7 +1976,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 1
     },
     {
@@ -2110,7 +1990,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 2
     },
     {
@@ -2125,7 +2004,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": null
     },
     {
@@ -2140,7 +2018,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 6
     },
     {
@@ -2155,7 +2032,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S399770799",
-      "observer": "Joanna Kubica",
       "howMany": 4
     },
     {
@@ -2170,7 +2046,6 @@
       "hotspot": "Shepherd's Bush Green",
       "hotspotId": "L21101281",
       "checklistId": "S400326668",
-      "observer": "Toke Nygaard",
       "howMany": 1
     },
     {
@@ -2185,7 +2060,6 @@
       "hotspot": "Shepherd's Bush Green",
       "hotspotId": "L21101281",
       "checklistId": "S400326874",
-      "observer": "Toke Nygaard",
       "howMany": 1
     },
     {
@@ -2200,7 +2074,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S400464626",
-      "observer": "Robyn Shepherd",
       "howMany": 1
     },
     {
@@ -2213,7 +2086,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S400740888",
-      "observer": "Chris Parry",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -2227,7 +2099,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S400773786",
-      "observer": "Chris Parry",
       "howMany": null,
       "reportType": "hotspot"
     },
@@ -2243,7 +2114,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2258,7 +2128,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -2272,7 +2141,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401199476",
-      "observer": "Chris Parry",
       "howMany": 1,
       "reportType": "hotspot"
     },
@@ -2288,7 +2156,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 2
     },
     {
@@ -2303,7 +2170,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2318,7 +2184,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401199476",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2333,7 +2198,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 28
     },
     {
@@ -2348,7 +2212,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2363,7 +2226,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401199476",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2378,7 +2240,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 6
     },
     {
@@ -2393,7 +2254,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2408,7 +2268,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -2423,7 +2282,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -2438,7 +2296,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 3
     },
     {
@@ -2453,7 +2310,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2468,7 +2324,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -2483,7 +2338,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2498,7 +2352,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 2
     },
     {
@@ -2513,7 +2366,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2528,7 +2380,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2543,7 +2394,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401199476",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2558,7 +2408,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401257423",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2573,7 +2422,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -2588,7 +2436,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2603,7 +2450,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2618,7 +2464,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 3
     },
     {
@@ -2633,7 +2478,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 3
     },
     {
@@ -2648,7 +2492,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2663,7 +2506,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2678,7 +2520,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2693,7 +2534,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 2
     },
     {
@@ -2708,7 +2548,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401199476",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2723,7 +2562,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 6
     },
     {
@@ -2738,7 +2576,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2752,7 +2589,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401199476",
-      "observer": "Chris Parry",
       "howMany": 4,
       "reportType": "hotspot"
     },
@@ -2768,7 +2604,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 5
     },
     {
@@ -2783,7 +2618,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S401315264",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -2798,7 +2632,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -2813,7 +2646,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S401264359",
-      "observer": "Barbara Crowther",
       "howMany": 7
     },
     {
@@ -2828,7 +2660,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401617421",
-      "observer": "Chris Parry",
       "howMany": 2
     },
     {
@@ -2843,7 +2674,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401617421",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2858,7 +2688,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401617421",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2873,7 +2702,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401617421",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2888,7 +2716,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S401617421",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -2903,7 +2730,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S401927574",
-      "observer": "Jim Wieland",
       "howMany": null
     },
     {
@@ -2918,7 +2744,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S401927574",
-      "observer": "Jim Wieland",
       "howMany": null
     },
     {
@@ -2933,7 +2758,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S401927574",
-      "observer": "Jim Wieland",
       "howMany": null
     },
     {
@@ -2948,7 +2772,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 95
     },
     {
@@ -2963,7 +2786,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 18
     },
     {
@@ -2978,7 +2800,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 123
     },
     {
@@ -2993,7 +2814,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 7
     },
     {
@@ -3008,7 +2828,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -3023,7 +2842,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 5
     },
     {
@@ -3038,7 +2856,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -3053,7 +2870,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -3068,7 +2884,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 5
     },
     {
@@ -3083,7 +2898,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -3098,7 +2912,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -3113,7 +2926,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 22
     },
     {
@@ -3128,7 +2940,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -3143,7 +2954,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 112
     },
     {
@@ -3158,7 +2968,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -3173,7 +2982,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -3188,7 +2996,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 23
     },
     {
@@ -3203,7 +3010,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 5
     },
     {
@@ -3218,7 +3024,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 13
     },
     {
@@ -3233,7 +3038,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 4
     },
     {
@@ -3248,7 +3052,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -3263,7 +3066,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -3278,7 +3080,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -3293,7 +3094,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 16
     },
     {
@@ -3308,7 +3108,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -3323,7 +3122,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S403860480",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -3338,7 +3136,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S405286769",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -3353,7 +3150,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S405286769",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -3368,7 +3164,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S405286769",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -3383,7 +3178,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S405286769",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -3398,7 +3192,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S405286769",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -3413,7 +3206,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S405286769",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -3428,7 +3220,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S405286769",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -3443,7 +3234,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S405286769",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -3458,7 +3248,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 10
     },
     {
@@ -3473,7 +3262,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 12
     },
     {
@@ -3488,7 +3276,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 15
     },
     {
@@ -3503,7 +3290,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 4
     },
     {
@@ -3518,7 +3304,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 190
     },
     {
@@ -3533,7 +3318,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 11
     },
     {
@@ -3548,7 +3332,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 300
     },
     {
@@ -3563,7 +3346,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 9
     },
     {
@@ -3578,7 +3360,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": null
     },
     {
@@ -3593,7 +3374,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 1
     },
     {
@@ -3608,7 +3388,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 2
     },
     {
@@ -3623,7 +3402,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 1
     },
     {
@@ -3638,7 +3416,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 4
     },
     {
@@ -3653,7 +3430,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 8
     },
     {
@@ -3668,7 +3444,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 2
     },
     {
@@ -3683,7 +3458,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 1
     },
     {
@@ -3698,7 +3472,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 23
     },
     {
@@ -3713,7 +3486,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 30
     },
     {
@@ -3728,7 +3500,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 20
     },
     {
@@ -3743,7 +3514,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 1
     },
     {
@@ -3758,7 +3528,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 17
     },
     {
@@ -3773,7 +3542,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 50
     },
     {
@@ -3788,7 +3556,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 6
     },
     {
@@ -3803,7 +3570,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 11
     },
     {
@@ -3818,7 +3584,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 2
     },
     {
@@ -3833,7 +3598,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 38
     },
     {
@@ -3848,7 +3612,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 4
     },
     {
@@ -3863,7 +3626,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S406051227",
-      "observer": "The Urban Birder",
       "howMany": 1
     },
     {
@@ -3878,7 +3640,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -3893,7 +3654,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -3908,7 +3668,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -3923,7 +3682,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -3938,7 +3696,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 2
     },
     {
@@ -3953,7 +3710,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 2
     },
     {
@@ -3968,7 +3724,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 3
     },
     {
@@ -3983,7 +3738,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 1
     },
     {
@@ -3998,7 +3752,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 7
     },
     {
@@ -4013,7 +3766,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 2
     },
     {
@@ -4028,7 +3780,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -4043,7 +3794,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -4058,7 +3808,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 5
     },
     {
@@ -4073,7 +3822,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 6
     },
     {
@@ -4088,7 +3836,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -4103,7 +3850,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 1
     },
     {
@@ -4118,7 +3864,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 2
     },
     {
@@ -4133,7 +3878,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -4148,7 +3892,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -4163,7 +3906,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 1
     },
     {
@@ -4178,7 +3920,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": null
     },
     {
@@ -4193,7 +3934,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S406272277",
-      "observer": "Colin Aldridge",
       "howMany": 1
     },
     {
@@ -4208,7 +3948,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 108
     },
     {
@@ -4223,7 +3962,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -4238,7 +3976,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 110
     },
     {
@@ -4253,7 +3990,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 6
     },
     {
@@ -4268,7 +4004,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 14
     },
     {
@@ -4283,7 +4018,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -4298,7 +4032,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 5
     },
     {
@@ -4313,7 +4046,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 4
     },
     {
@@ -4328,7 +4060,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -4343,7 +4074,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 16
     },
     {
@@ -4358,7 +4088,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -4373,7 +4102,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -4388,7 +4116,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 150
     },
     {
@@ -4403,7 +4130,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 15
     },
     {
@@ -4418,7 +4144,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -4433,7 +4158,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 19
     },
     {
@@ -4448,7 +4172,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 4
     },
     {
@@ -4463,7 +4186,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -4478,7 +4200,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 7
     },
     {
@@ -4493,7 +4214,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 4
     },
     {
@@ -4508,7 +4228,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -4523,7 +4242,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 5
     },
     {
@@ -4538,7 +4256,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 20
     },
     {
@@ -4553,7 +4270,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 8
     },
     {
@@ -4568,7 +4284,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -4583,7 +4298,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -4598,7 +4312,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -4613,7 +4326,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S406637164",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -4628,7 +4340,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 10
     },
     {
@@ -4643,7 +4354,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 2
     },
     {
@@ -4658,7 +4368,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 17
     },
     {
@@ -4673,7 +4382,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 7
     },
     {
@@ -4688,7 +4396,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 5
     },
     {
@@ -4703,7 +4410,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 2
     },
     {
@@ -4718,7 +4424,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -4733,7 +4438,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 2
     },
     {
@@ -4748,7 +4452,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 8
     },
     {
@@ -4763,7 +4466,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 21
     },
     {
@@ -4778,7 +4480,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 17
     },
     {
@@ -4793,7 +4494,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 1
     },
     {
@@ -4808,7 +4508,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 13
     },
     {
@@ -4823,7 +4522,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S407448518",
-      "observer": "Chris Parry",
       "howMany": 3
     },
     {
@@ -4838,7 +4536,6 @@
       "hotspot": "Hammersmith Cemetery / Magravine Cemetery",
       "hotspotId": "L3526185",
       "checklistId": "S408546896",
-      "observer": "Jonathan Wilhelmi",
       "howMany": 4
     },
     {
@@ -4853,7 +4550,6 @@
       "hotspot": "Hammersmith Cemetery / Magravine Cemetery",
       "hotspotId": "L3526185",
       "checklistId": "S408546896",
-      "observer": "Jonathan Wilhelmi",
       "howMany": 17
     },
     {
@@ -4868,7 +4564,6 @@
       "hotspot": "Hammersmith Cemetery / Magravine Cemetery",
       "hotspotId": "L3526185",
       "checklistId": "S408546896",
-      "observer": "Jonathan Wilhelmi",
       "howMany": 2
     },
     {
@@ -4883,7 +4578,6 @@
       "hotspot": "Hammersmith Cemetery / Magravine Cemetery",
       "hotspotId": "L3526185",
       "checklistId": "S408546896",
-      "observer": "Jonathan Wilhelmi",
       "howMany": 2
     },
     {
@@ -4898,7 +4592,6 @@
       "hotspot": "Hammersmith Cemetery / Magravine Cemetery",
       "hotspotId": "L3526185",
       "checklistId": "S408546896",
-      "observer": "Jonathan Wilhelmi",
       "howMany": 3
     },
     {
@@ -4913,7 +4606,6 @@
       "hotspot": "Hammersmith Cemetery / Magravine Cemetery",
       "hotspotId": "L3526185",
       "checklistId": "S408546896",
-      "observer": "Jonathan Wilhelmi",
       "howMany": 2
     },
     {
@@ -4928,7 +4620,6 @@
       "hotspot": "Hammersmith Cemetery / Magravine Cemetery",
       "hotspotId": "L3526185",
       "checklistId": "S408546896",
-      "observer": "Jonathan Wilhelmi",
       "howMany": 25
     },
     {
@@ -4943,7 +4634,6 @@
       "hotspot": "Hammersmith Cemetery / Magravine Cemetery",
       "hotspotId": "L3526185",
       "checklistId": "S408546896",
-      "observer": "Jonathan Wilhelmi",
       "howMany": 12
     },
     {
@@ -4958,7 +4648,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 100
     },
     {
@@ -4973,7 +4662,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S408893879",
-      "observer": "Barbara Crowther",
       "howMany": 2
     },
     {
@@ -4988,7 +4676,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S408893879",
-      "observer": "Barbara Crowther",
       "howMany": 8
     },
     {
@@ -5003,7 +4690,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 10
     },
     {
@@ -5018,7 +4704,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 3
     },
     {
@@ -5033,7 +4718,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 3
     },
     {
@@ -5048,7 +4732,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 1
     },
     {
@@ -5063,7 +4746,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 4
     },
     {
@@ -5078,7 +4760,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 1
     },
     {
@@ -5093,7 +4774,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 4
     },
     {
@@ -5108,7 +4788,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 2
     },
     {
@@ -5123,7 +4802,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 4
     },
     {
@@ -5138,7 +4816,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 1
     },
     {
@@ -5153,7 +4830,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 7
     },
     {
@@ -5168,7 +4844,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 2
     },
     {
@@ -5183,7 +4858,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 13
     },
     {
@@ -5198,7 +4872,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 6
     },
     {
@@ -5213,7 +4886,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 1
     },
     {
@@ -5228,7 +4900,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 1
     },
     {
@@ -5243,7 +4914,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S408893879",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -5258,7 +4928,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S408968408",
-      "observer": "Lander Zurikarai",
       "howMany": 17
     },
     {
@@ -5273,7 +4942,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S408893879",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -5288,7 +4956,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S409921596",
-      "observer": "Kate McVay",
       "howMany": 2
     },
     {
@@ -5303,7 +4970,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S409921596",
-      "observer": "Kate McVay",
       "howMany": 1
     },
     {
@@ -5318,7 +4984,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S409921596",
-      "observer": "Kate McVay",
       "howMany": 1
     },
     {
@@ -5333,7 +4998,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S409921596",
-      "observer": "Kate McVay",
       "howMany": 8
     },
     {
@@ -5348,7 +5012,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S409921596",
-      "observer": "Kate McVay",
       "howMany": 1
     },
     {
@@ -5363,7 +5026,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S409921596",
-      "observer": "Kate McVay",
       "howMany": 8
     },
     {
@@ -5378,7 +5040,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S409921596",
-      "observer": "Kate McVay",
       "howMany": 1
     },
     {
@@ -5393,7 +5054,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 8
     },
     {
@@ -5408,7 +5068,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 20
     },
     {
@@ -5423,7 +5082,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -5438,7 +5096,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 20
     },
     {
@@ -5453,7 +5110,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -5468,7 +5124,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 42
     },
     {
@@ -5483,7 +5138,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -5498,7 +5152,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -5513,7 +5166,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 6
     },
     {
@@ -5528,7 +5180,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 6
     },
     {
@@ -5543,7 +5194,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 4
     },
     {
@@ -5558,7 +5208,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -5573,7 +5222,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 1
     },
     {
@@ -5588,7 +5236,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 4
     },
     {
@@ -5603,7 +5250,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 1500
     },
     {
@@ -5618,7 +5264,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S410114843",
-      "observer": "Barbara Crowther",
       "howMany": 3
     },
     {
@@ -5633,7 +5278,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5648,7 +5292,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5663,7 +5306,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5678,7 +5320,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5693,7 +5334,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5708,7 +5348,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5723,7 +5362,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5738,7 +5376,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5753,7 +5390,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5768,7 +5404,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5783,7 +5418,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5798,7 +5432,6 @@
       "hotspot": "Fulham Old Cemetery",
       "hotspotId": "L12105744",
       "checklistId": "S410401535",
-      "observer": "Paul Barrett",
       "howMany": null
     },
     {
@@ -5813,7 +5446,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S411976294",
-      "observer": "Colin Mairs",
       "howMany": 2
     },
     {
@@ -5828,7 +5460,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S411976294",
-      "observer": "Colin Mairs",
       "howMany": 6
     },
     {
@@ -5843,7 +5474,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S411976294",
-      "observer": "Colin Mairs",
       "howMany": 1
     },
     {
@@ -5858,7 +5488,6 @@
       "hotspot": "Wormwood Scrubs LNR",
       "hotspotId": "L1973820",
       "checklistId": "S411976294",
-      "observer": "Colin Mairs",
       "howMany": 12
     },
     {
@@ -5873,7 +5502,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 25
     },
     {
@@ -5888,7 +5516,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 1
     },
     {
@@ -5903,7 +5530,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 40
     },
     {
@@ -5918,7 +5544,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 1
     },
     {
@@ -5933,7 +5558,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 2
     },
     {
@@ -5948,7 +5572,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 3
     },
     {
@@ -5963,7 +5586,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 1
     },
     {
@@ -5978,7 +5600,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 2
     },
     {
@@ -5993,7 +5614,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 3
     },
     {
@@ -6008,7 +5628,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 14
     },
     {
@@ -6023,7 +5642,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 1
     },
     {
@@ -6038,7 +5656,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 1
     },
     {
@@ -6053,7 +5670,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 2
     },
     {
@@ -6068,7 +5684,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 1
     },
     {
@@ -6083,7 +5698,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 14
     },
     {
@@ -6098,7 +5712,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S413007912",
-      "observer": "John Ter Louw",
       "howMany": 1
     },
     {
@@ -6113,7 +5726,6 @@
       "hotspot": "East Acton (LBC District)",
       "hotspotId": "L12105508",
       "checklistId": "S413703738",
-      "observer": "Dave Jolly/EARTHQUEST Canada",
       "howMany": 1
     },
     {
@@ -6128,7 +5740,6 @@
       "hotspot": "East Acton (LBC District)",
       "hotspotId": "L12105508",
       "checklistId": "S413703738",
-      "observer": "Dave Jolly/EARTHQUEST Canada",
       "howMany": 1
     },
     {
@@ -6143,7 +5754,6 @@
       "hotspot": "East Acton (LBC District)",
       "hotspotId": "L12105508",
       "checklistId": "S413703738",
-      "observer": "Dave Jolly/EARTHQUEST Canada",
       "howMany": 2
     },
     {
@@ -6158,7 +5768,6 @@
       "hotspot": "East Acton (LBC District)",
       "hotspotId": "L12105508",
       "checklistId": "S413703738",
-      "observer": "Dave Jolly/EARTHQUEST Canada",
       "howMany": 1
     },
     {
@@ -6173,7 +5782,6 @@
       "hotspot": "East Acton (LBC District)",
       "hotspotId": "L12105508",
       "checklistId": "S413703738",
-      "observer": "Dave Jolly/EARTHQUEST Canada",
       "howMany": 1
     },
     {
@@ -6188,7 +5796,6 @@
       "hotspot": "Hammersmith (LBC District)",
       "hotspotId": "L12106160",
       "checklistId": "S415733025",
-      "observer": "Stephen Younger",
       "howMany": 1
     },
     {
@@ -6203,7 +5810,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 75
     },
     {
@@ -6218,7 +5824,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 26
     },
     {
@@ -6233,7 +5838,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6248,7 +5852,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6263,7 +5866,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -6278,7 +5880,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6293,7 +5894,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6308,7 +5908,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 83
     },
     {
@@ -6323,7 +5922,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6338,7 +5936,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6353,7 +5950,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -6368,7 +5964,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6383,7 +5978,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 2
     },
     {
@@ -6398,7 +5992,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 4
     },
     {
@@ -6413,7 +6006,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6428,7 +6020,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6443,7 +6034,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6458,7 +6048,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6473,7 +6062,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6488,7 +6076,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6503,7 +6090,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6518,7 +6104,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 9
     },
     {
@@ -6533,7 +6118,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6548,7 +6132,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -6563,7 +6146,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6578,7 +6160,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6593,7 +6174,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 2
     },
     {
@@ -6608,7 +6188,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 91
     },
     {
@@ -6623,7 +6202,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6638,7 +6216,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6653,7 +6230,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6668,7 +6244,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6683,7 +6258,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 30
     },
     {
@@ -6698,7 +6272,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 22
     },
     {
@@ -6713,7 +6286,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 10
     },
     {
@@ -6728,7 +6300,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6743,7 +6314,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -6758,7 +6328,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 10
     },
     {
@@ -6773,7 +6342,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6788,7 +6356,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6803,7 +6370,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6818,7 +6384,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6833,7 +6398,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6848,7 +6412,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 50
     },
     {
@@ -6863,7 +6426,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 56
     },
     {
@@ -6878,7 +6440,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 3
     },
     {
@@ -6893,7 +6454,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6908,7 +6468,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6923,7 +6482,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -6938,7 +6496,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6953,7 +6510,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -6968,7 +6524,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 4
     },
     {
@@ -6983,7 +6538,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -6998,7 +6552,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -7013,7 +6566,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 18
     },
     {
@@ -7028,7 +6580,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 30
     },
     {
@@ -7043,7 +6594,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 12
     },
     {
@@ -7058,7 +6608,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 6
     },
     {
@@ -7073,7 +6622,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 3
     },
     {
@@ -7088,7 +6636,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 2
     },
     {
@@ -7103,7 +6650,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416334714",
-      "observer": "Magnus Andersson",
       "howMany": 7
     },
     {
@@ -7118,7 +6664,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -7133,7 +6678,6 @@
       "hotspot": "Ravenscourt Park",
       "hotspotId": "L939893",
       "checklistId": "S417171373",
-      "observer": "Max Levy",
       "howMany": 1
     },
     {
@@ -7148,7 +6692,6 @@
       "hotspot": "Fulham Reach",
       "hotspotId": "L12105747",
       "checklistId": "S416335342",
-      "observer": "Magnus Andersson",
       "howMany": 1
     },
     {
@@ -7163,7 +6706,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 80
     },
     {
@@ -7178,7 +6720,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 6
     },
     {
@@ -7193,7 +6734,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 6
     },
     {
@@ -7208,7 +6748,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 4
     },
     {
@@ -7223,7 +6762,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 15
     },
     {
@@ -7238,7 +6776,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 1
     },
     {
@@ -7253,7 +6790,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 2
     },
     {
@@ -7268,7 +6804,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 3
     },
     {
@@ -7283,7 +6818,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 14
     },
     {
@@ -7298,7 +6832,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 1
     },
     {
@@ -7313,7 +6846,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 9
     },
     {
@@ -7328,7 +6860,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 1
     },
     {
@@ -7343,7 +6874,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 1
     },
     {
@@ -7358,7 +6888,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 1
     },
     {
@@ -7373,7 +6902,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 38
     },
     {
@@ -7388,7 +6916,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 2
     },
     {
@@ -7403,7 +6930,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 2
     },
     {
@@ -7418,7 +6944,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 6
     },
     {
@@ -7433,7 +6958,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 2
     },
     {
@@ -7448,7 +6972,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 18
     },
     {
@@ -7463,7 +6986,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 1
     },
     {
@@ -7478,7 +7000,6 @@
       "hotspot": "River Thames at Hammersmith Bridge",
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
-      "observer": "Camila Cohen Suarez",
       "howMany": 1
     }
   ],

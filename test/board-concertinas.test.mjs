@@ -59,12 +59,12 @@ test('map disables stale zoom animations and refits on visible-panel resize',()=
   assert.ok(e.mapCalls.filter(c=>c[0]==='resize').length>=2);
   assert.ok(e.mapCalls.filter(c=>c[0]==='bounds').every(c=>c[2].animate===false));
 });
-test('hotspot/contributor groups close only sibling lists, retaining native keyboard semantics',()=>{
+test('hotspot groups close only sibling lists; community activity contains no individual boards',()=>{
   const e=environment();vm.runInContext('setupEntityAccordions(document.querySelector("#hotspot-totals"))',e.context);
   e.boards.get('hotspot-L1').open=true;e.boards.get('hotspot-L2').open=true;e.boards.get('hotspot-L2').toggle();
   assert.equal(e.boards.get('hotspot-L1').open,false);
   assert.match(html,/<details class="entity-board hotspot-list" name="hotspot-lists"/);
-  assert.match(html,/<details class="entity-board contributor-list" name="contributor-lists"/);
+  assert.doesNotMatch(html,/<details class="entity-board contributor-list" name="contributor-lists"/);
   assert.match(html,/setTimeout\(fitHotspotMap,0\)/);
 });
 test('report aliases with the same hotspot ID use one list and preserve counts',()=>{

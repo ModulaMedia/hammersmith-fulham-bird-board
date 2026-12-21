@@ -148,7 +148,7 @@ for (const observation of observations) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
   const [year, month] = date.split('-').map(Number);
   const notable = notableByLocation.get(observation.locId)?.has(`${observation.comName}|${date}`) === true;
-  const record = {species: normalizeCommonName(observation.comName, observation.sciName), latin: observation.sciName || '', speciesCode: observation.speciesCode || '', year, month, date, notable, reportType: 'hotspot', hotspot: observation.locName, hotspotId: observation.locId, checklistId: observation.subId || null, observer: observation.userDisplayName || null, howMany: observation.howMany !== null && observation.howMany !== undefined && observation.howMany !== '' && Number.isFinite(Number(observation.howMany)) ? Number(observation.howMany) : null};
+  const record = {species: normalizeCommonName(observation.comName, observation.sciName), latin: observation.sciName || '', speciesCode: observation.speciesCode || '', year, month, date, notable, reportType: 'hotspot', hotspot: observation.locName, hotspotId: observation.locId, checklistId: observation.subId || null, howMany: observation.howMany !== null && observation.howMany !== undefined && observation.howMany !== '' && Number.isFinite(Number(observation.howMany)) ? Number(observation.howMany) : null};
   byId.set(recordKey(record), record);
   accepted++;
 }
@@ -164,7 +164,6 @@ for (const observation of nearbyObservations) {
     speciesCode: observation.speciesCode || '', year, month, date, notable: false,
     reportType: 'other-location', hotspot: observation.locName || 'Other mapped location',
     hotspotId: observation.locId, checklistId: observation.subId || null,
-    observer: observation.userDisplayName || null,
     howMany: observation.howMany !== null && observation.howMany !== undefined && observation.howMany !== '' && Number.isFinite(Number(observation.howMany)) ? Number(observation.howMany) : null
   };
   byId.set(recordKey(record), record);

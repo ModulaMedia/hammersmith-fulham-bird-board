@@ -12,9 +12,9 @@ test('field guide uses only the approved image manifest with exact scientific id
  assert.match(html,/id="latest-photo-credits"/);
  assert.match(html,/photo.attribution/);
  assert.match(html,/photo.licenceUrl/);
- assert.match(html,/Displayed as a cropped thumbnail/);
+ assert.match(html,/Displayed as a fitted thumbnail/);
  assert.match(html,/href=".\/field-guide.css"/);
- assert.match(css,/\.sighting-photo img\{[^}]*object-fit:cover/);
+ assert.match(css,/\.sighting-photo img\{[^}]*object-fit:contain/);
  assert.match(css,/\.stat-tile\{[^}]*border:1px solid/);
 });
 test('human-readable report dates preserve the observed day and display older years',()=>{

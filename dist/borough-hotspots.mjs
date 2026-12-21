@@ -11,7 +11,7 @@ export function isExcludedBoroughLocation(location) {
 }
 
 // Apply to retained snapshots too: previously accepted outside-borough records
-// must not survive indefinitely or affect the board's species/observer totals.
+// must not survive indefinitely or affect the board's species/report totals.
 export function sanitizeBoroughFeed(feed) {
   const hotspots = new Map(requiredBoroughHotspots.map(h => [h.locId, {...h}]));
   for (const h of feed.hotspots || []) {
@@ -22,7 +22,8 @@ export function sanitizeBoroughFeed(feed) {
     if (isExcludedBoroughLocation(original)) continue;
     const required = requiredBoroughHotspots.find(h => h.locId === original.hotspotId ||
       (!original.hotspotId && h.name === original.hotspot));
-    const record = required ? {...original, hotspotId: required.locId, hotspot: required.name, reportType: 'hotspot'} : original;
+    const {observer,observerName,userDisplayName,userId,observerId,...publicRecord}=original;
+    const record = required ? {...publicRecord, hotspotId: required.locId, hotspot: required.name, reportType: 'hotspot'} : publicRecord;
     const key = `${record.species}|${record.date}|${record.hotspotId || record.hotspot}|${record.checklistId || ''}`;
     records.set(key, record);
   }

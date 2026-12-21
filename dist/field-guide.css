@@ -42,7 +42,7 @@ html:not(.tv-mode) .stat-tile .stat-label{display:block;text-transform:uppercase
 html:not(.tv-mode) .latest-sightings{gap:12px;margin:0 0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
 html:not(.tv-mode) .latest-report{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:14px;background:var(--field-card);border:1px solid var(--field-line);border-radius:12px;padding:13px;color:var(--field-ink);min-width:0}
 html:not(.tv-mode) .sighting-photo{margin:0;width:88px;height:88px;border-radius:8px;overflow:hidden;background:var(--field-tint)}
-html:not(.tv-mode) .sighting-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+html:not(.tv-mode) .sighting-photo img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 html:not(.tv-mode) .sighting-photo-empty{display:grid;place-items:center}
 html:not(.tv-mode) .sighting-photo-empty img{width:45px;height:45px;object-fit:contain;opacity:.7}
 html:not(.tv-mode) .latest-report .sighting-identity,html:not(.tv-mode) .latest-report .sighting-detail{min-width:0}
@@ -122,7 +122,7 @@ body.species-page table{background:var(--field-card);color:var(--field-ink)}
 body.species-page th{background:var(--field-tint);color:var(--field-pine)}
 body.species-page th,body.species-page td{border-color:var(--field-line)}
 body.species-page tr:nth-child(even){background:#f6f7f1}
-body.species-page .listing-photo{background:var(--field-tint);border-radius:7px;object-fit:cover}
+body.species-page .listing-photo{background:var(--field-tint);border-radius:7px;object-fit:contain}
 body.species-page .listing-no-photo{color:var(--field-muted)}
 body.species-page .bird-card{font-family:inherit}
 @media(max-width:900px){
@@ -182,3 +182,12 @@ html:not(.tv-mode) .sighting-row>div::before{color:var(--field-muted)!important;
 html:not(.tv-mode) .dashboard-summary .locations-tile{display:block;text-decoration:none;color:inherit;transition:background-color .15s,border-color .15s}
 html:not(.tv-mode) .dashboard-summary .locations-tile:hover{background:var(--field-tint);border-color:var(--field-pine)}
 html:not(.tv-mode) .dashboard-summary .locations-tile:focus-visible{outline:3px solid var(--field-pine);outline-offset:3px}
+
+html:not(.tv-mode) #panel-contributors .observer-summary{padding:20px;border:0}
+html:not(.tv-mode) #panel-contributors #observer-title{font:700 1.3rem Georgia,"Times New Roman",serif;color:var(--field-pine);margin:0 0 14px;text-transform:none}
+.community-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.community-stats>div{background:var(--field-card);border:1px solid var(--field-line);border-radius:9px;padding:14px}
+.community-stats strong{display:block;color:var(--field-pine);font-size:1.6rem;line-height:1.15}
+.community-stats span,.community-credit{color:var(--field-muted);font-size:.82rem}
+.community-credit{margin-top:15px}
+@media(max-width:760px){.community-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
