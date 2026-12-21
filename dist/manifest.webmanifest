@@ -1,7 +1,7 @@
 {
-  "name": "H&F Bird Sightings",
-  "short_name": "H&F Bird Sightings",
-  "description": "Historic, actual and expected bird sightings in Hammersmith & Fulham.",
+  "name": "The London Borough of Hammersmith and Fulham Bird Guide",
+  "short_name": "H&F Bird Guide",
+  "description": "Recorded bird sightings, local birdwatching locations and habitats in Hammersmith and Fulham.",
   "lang": "en-GB",
   "start_url": "./",
   "scope": "./",
