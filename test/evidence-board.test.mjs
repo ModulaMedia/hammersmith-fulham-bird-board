@@ -30,3 +30,13 @@ test('acoustic groups retain repeated detection counts, latest timestamp and low
  const result=vm.runInContext('groupAcoustic(records,history)',ctx);
  assert.equal(result.length,2);assert.equal(result[0].count,2);assert.equal(result[0].low,.7);assert.equal(result[0].high,.9);assert.equal(result[1].archiveCount,null);assert.equal(result[1].archiveReady,true);
 });
+
+test('latest location names link only to verified public hotspot identities',()=>{
+ const source=html.slice(html.indexOf('  function groupSightings('),html.indexOf('  async function loadLatestPhotos('));
+ const ctx=vm.createContext({normalizeCommonName:v=>v,esc:v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),hotspotBoardId:l=>'hotspot-'+l.locId,localReports:{hotspots:[{locId:'L1',name:'Public Park'}]}});
+ vm.runInContext(source,ctx);
+ ctx.rows=[{species:'Robin',latin:'Erithacus rubecula',date:'2026-12-10',hotspot:'Old location',hotspotId:'L1'},{species:'Robin',latin:'Erithacus rubecula',date:'2026-12-13',hotspot:'Public Park',hotspotId:'L1',reportType:'hotspot'},{species:'Robin',latin:'Erithacus rubecula',date:'2026-12-13',hotspot:'Other mapped place',hotspotId:'L2',reportType:'other-location'}];
+ const markup=vm.runInContext('locationLinksMarkup(groupSightings(rows)[0])',ctx);
+ assert.match(markup,/href="#hotspot-L1" data-hotspot-link="hotspot-L1"/);
+ assert.doesNotMatch(markup,/hotspot-L2|Old location/);assert.match(markup,/Other mapped place/);
+});

@@ -25,11 +25,12 @@ function fixture(){
  const subnav={hidden:true},utility={open:true,contains(){return false},querySelector(){return {focus(){}}}};
  const location={hash:''},history={pushState(a,b,hash){location.hash=hash}};
  const window={listeners:{},addEventListener(n,fn){this.listeners[n]=fn},scrollTo(){}};
- const fitCalls=[];
- const context=vm.createContext({document:{querySelectorAll(selector){if(selector==='[data-view]')return views;if(selector.startsWith('#main-navigation'))return main;if(selector.startsWith('#explore-subnav'))return explore;return [...main,...explore,...secondary]},querySelector(selector){return selector==='#utility-menu'?utility:subnav},addEventListener(){}},window,location,history,setTimeout(fn){fn()},fitHotspotMap(){fitCalls.push('fit')},render(){}});
+ const fitCalls=[],opened=[],clicks=[];
+ const hotspot={matches:selector=>selector==='details.hotspot-list'};
+ const context=vm.createContext({document:{querySelectorAll(selector){if(selector==='[data-view]')return views;if(selector.startsWith('#main-navigation'))return main;if(selector.startsWith('#explore-subnav'))return explore;return [...main,...explore,...secondary]},querySelector(selector){return selector==='#utility-menu'?utility:subnav},getElementById(id){return id==='hotspot-L8165956'?hotspot:null},addEventListener(n,fn){if(n==='click')clicks.push(fn)}},window,location,history,setTimeout(fn){fn()},fitHotspotMap(){fitCalls.push('fit')},openHotspotBoard(id){opened.push(id)},render(){}});
  const source=html.slice(html.indexOf('  const appViews='),html.indexOf('  loadReports();',html.indexOf('  const appViews=')));
  vm.runInContext(source,context);
- return {views,main,explore,secondary,subnav,utility,context,location,window,fitCalls};
+ return {views,main,explore,secondary,subnav,utility,context,location,window,fitCalls,opened,click:anchor=>clicks[0]({preventDefault(){},target:{closest:()=>anchor}})};
 }
 test('each route shows a single view, marks current navigation, fits map, and preserves old links',()=>{
  const e=fixture();const active=()=>e.views.filter(v=>!v.hidden).map(v=>v.dataset.view);
@@ -43,7 +44,19 @@ test('each route shows a single view, marks current navigation, fits map, and pr
  }
  assert.equal(e.fitCalls.length,1);
  e.location.hash='#panel-hotspots';e.window.listeners.hashchange();assert.deepEqual(active(),['map']);
- e.main[4].click({preventDefault(){}});assert.deepEqual(active(),['explore']);assert.equal(e.location.hash,'#explore');
- e.explore[1].click({preventDefault(){}});assert.deepEqual(active(),['seasonal']);assert.equal(e.explore[1].attrs['aria-current'],'page');
+ e.click(e.main[4]);assert.deepEqual(active(),['explore']);assert.equal(e.location.hash,'#explore');
+ e.click(e.explore[1]);assert.deepEqual(active(),['seasonal']);assert.equal(e.explore[1].attrs['aria-current'],'page');
  assert.equal(e.utility.open,false);
+});
+
+test('dynamic location links activate Map, history hash and matching hotspot details',()=>{
+ const e=fixture();
+ e.click({dataset:{hotspotLink:'hotspot-L8165956'}});
+ assert.equal(e.location.hash,'#hotspot-L8165956');
+ assert.deepEqual(e.views.filter(v=>!v.hidden).map(v=>v.dataset.view),['map']);
+ assert.deepEqual(e.opened,['hotspot-L8165956']);
+ e.click(e.main[0]);assert.equal(e.location.hash,'#overview');
+ e.location.hash='#hotspot-L8165956';e.window.listeners.popstate();
+ assert.deepEqual(e.opened,['hotspot-L8165956','hotspot-L8165956']);
+ assert.equal(e.main[2].attrs['aria-current'],'page');
 });
