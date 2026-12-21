@@ -62,18 +62,26 @@ for(const [label,mutate,reason] of cases)test(`validator must reject: ${label}`,
  assert.match(result.stderr,reason);
 });
 
-const html=await fs.readFile(path.join(root,'dist/index.html'),'utf8');
-const loader=html.split('\n').find(l=>l.includes('async function loadMigrationCalendar()'));
-assert.ok(loader,'Test must execute the actual browser loader');
-const message='Seasonal guidance is temporarily unavailable while borough migration data is being rebuilt.';
+
+// Execute the actual replacement browser loader, with the real release verifier.
+const source=(await fs.readFile(path.join(root,'dist/dashboard.mjs'),'utf8')).replace(/^import[^\n]+\n/gm,'').replace(/load\(\);\s*$/,'');
+const {validateRankings,verifyRelease}=await import('../dist/bird-rankings-data.mjs');
+const {monthlyEvidenceMarkup}=await import('../dist/seasonal-records.mjs');
+const rankingRaw=await fs.readFile(path.join(root,'dist/data/bird-rankings.json'),'utf8');
+const calendarRaw=await fs.readFile(path.join(root,'dist/data/species_migration_calendar.csv'),'utf8');
+const validMetaText=await fs.readFile(path.join(root,'dist/data/seasonality_metadata.json'),'utf8');
+const validMeta=JSON.parse(validMetaText);
 async function browserLoad(metadata){
- const requested=[];let displayed;
- const context=vm.createContext({console:{warn(){}},fetch:async url=>{requested.push(url);return {ok:true,json:async()=>metadata,text:async()=>''};},parseCsvRows(){throw new Error('Invalid-state tests must not fetch/parse calendar');},render(){displayed=vm.runInContext('migrationCalendar===null ? migrationCalendarUnavailableMessage : "calendar displayed"',context);}});
- vm.runInContext(`let migrationCalendar=null;const migrationCalendarUnavailableMessage=${JSON.stringify(message)};${loader}`,context);
- await vm.runInContext('loadMigrationCalendar()',context);
- return {requested,displayed};
+ const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{disabled:true,innerHTML:'',textContent:'',addEventListener(){},replaceChildren(){}});return nodes.get(id);};
+ const context=vm.createContext({document:{querySelector:node},Intl,Date,Option:function(a,b){this.text=a;this.value=b;},validateRankings,verifyRelease,monthlyEvidenceMarkup,fetch:async url=>({ok:true,text:async()=>url.endsWith('bird-rankings.json')?rankingRaw:url.endsWith('.csv')?calendarRaw:(metadata===validMeta?validMetaText:JSON.stringify(metadata))})});
+ vm.runInContext(source,context);await vm.runInContext('load()',context);
+ return {picker:node('#seasonal-taxon'),chart:node('#seasonal-chart'),coverage:node('#seasonal-coverage')};
 }
-for(const status of ['FAILED','INCOMPLETE'])test(`browser suppresses ${status} even with otherwise passing flags`,async()=>{
- const result=await browserLoad({expected_board_status:status,validation_passed:true,reconciliation_passed:true,missing_from_calendar:0,unexpected_in_calendar:0,duplicate_species_found:false,invalid_months_found:false,invalid_movement_types_found:false,invalid_confidence_values_found:false});
- assert.equal(result.displayed,message);assert.deepEqual(result.requested,['./data/seasonality_metadata.json']);
+for(const status of ['FAILED','INCOMPLETE'])test('seasonal explorer suppresses '+status+' releases',async()=>{
+ const result=await browserLoad({...validMeta,expected_board_status:status});
+ assert.equal(result.picker.disabled,true);assert.equal(result.chart.innerHTML,'');
+ assert.match(result.coverage.textContent,/historical archive is unavailable/);
+});
+test('seasonal explorer accepts matching validated release',async()=>{
+ const result=await browserLoad(validMeta);assert.equal(result.picker.disabled,false);assert.match(result.chart.innerHTML,/Monthly observation records and years with records/);
 });

@@ -60,3 +60,27 @@ html.tv-mode #panel-movements .timeline-key{font-size:20px;line-height:1.3}
 html.tv-mode #panel-movements .row{padding:18px 16px;gap:16px;grid-template-columns:1fr 1fr 1.4fr}
 html.tv-mode .tv-navigation #tv-screen-count{font-size:20px}html.tv-mode .tv-navigation .tv-exit{font-size:20px}
 html.tv-mode .sighting-row{font-size:24px;line-height:1.35}html.tv-mode .sighting-row .latin,html.tv-mode .sighting-row .actual,html.tv-mode .sighting-row .confidence{font-size:22px;line-height:1.35}
+
+/* Evidence-led local reporting: compact, responsive, accessible rows. */
+.latest-overview{margin:18px 0 24px}.latest-overview #latest-status{color:#435447;line-height:1.5;font-size:.86rem}
+.latest-sightings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.latest-report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:10px;padding:12px 14px;border:1px solid #cad8c7;border-radius:6px;background:#f6f9f4;color:var(--ink);line-height:1.4}
+.latest-report .latin,.latest-report time,.latest-report span,.latest-report small{display:block;overflow-wrap:anywhere}
+.latest-report .latin,.latest-report small{color:#435447;font-size:.72rem}
+.latest-report time{font-weight:700;color:var(--brand-green)}
+.latest-report span:not(.latin){font-size:.82rem}
+.latest-overview>a{display:inline-block;margin:4px 18px 6px 0}
+.seasonal-explorer{padding:16px;color:var(--ink)}
+.seasonal-explorer p,.seasonal-caveat{color:#435447;max-width:75ch;line-height:1.5}
+.seasonal-explorer label{display:block;margin-top:18px;font-weight:700}
+.seasonal-explorer select{width:min(100%,440px);max-width:100%;background:#fff;color:var(--ink);padding:12px;margin:8px 0;border:1px solid #75966c;border-radius:5px;font:inherit}
+.seasonal-title{margin:12px 0}.seasonal-title .latin{display:block;color:#435447}
+.seasonal-table{width:100%;border-collapse:collapse;font-size:.86rem;color:var(--ink)}
+.seasonal-table caption{text-align:left;font-weight:700;padding:8px 0}
+.seasonal-table th,.seasonal-table td{padding:8px 6px;border-bottom:1px solid #dce6d8;text-align:left;vertical-align:middle}
+.seasonal-table thead th{background:#edf4e9}.seasonal-table tbody td:nth-child(2){width:50%}
+.seasonal-bar{display:inline-block;width:68%;height:9px;background:#edf4e9;vertical-align:middle;margin-right:8px;border-radius:3px;overflow:hidden}
+.seasonal-bar span{display:block;height:100%;background:#216e4b;border-radius:3px}
+.acoustic-flag{color:#814200;display:block;font-size:.72rem;font-weight:700;margin-top:5px}
+html.tv-mode #panel-seasonal,html.tv-mode #panel-hotspots,html.tv-mode #panel-rankings,html.tv-mode #panel-recorded,html.tv-mode #panel-contributors{display:none!important}
+@media(max-width:760px){.latest-sightings{grid-template-columns:1fr}.latest-report{padding:10px}.seasonal-explorer{padding:12px}.seasonal-bar{width:50%}}

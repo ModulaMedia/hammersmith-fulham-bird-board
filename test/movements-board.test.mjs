@@ -2,18 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 const html=await fs.readFile(new URL('../dist/index.html',import.meta.url),'utf8');
-test('navigation names and combined movement board retain both seasonal tables',()=>{
-  assert.match(html,/data-category="actual"[^>]*>Actual Sightings<\/button>/);
-  assert.match(html,/data-category="expected"[^>]*>Movements<\/button>/);
-  assert.equal((html.match(/data-open-panel="panel-movements"/g)||[]).length,1);
-  assert.doesNotMatch(html,/id="panel-arrivals"|id="panel-departures"/);
-  const board=html.slice(html.indexOf('id="panel-movements"'),html.indexOf('id="panel-recorded"'));
-  for(const id of ['arrivals-board','departures-board','arrivals-rows','departures-rows','tv-boards'])assert.ok(board.includes(`id="${id}"`));
-  assert.match(board,/not live movements or a forecast/);
+test('home leads with latest sightings and historical monthly records replace prediction panels',()=>{
+ assert.match(html,/id="sightings-overview-title">Latest sightings/);
+ assert.match(html,/id="panel-seasonal"><summary>Seasonal records/);
+ assert.doesNotMatch(html,/id="(?:panel-movements|arrivals-board|departures-board|arrivals-rows|departures-rows)"|data-open-panel="panel-movements"/);
+ assert.doesNotMatch(html,/>Arrivals &amp; Departures<|>Bird Arrivals<|>Bird Departures<|>Movements</);
+ assert.ok(html.indexOf('id="sightings-overview"')<html.indexOf('id="explore-boards"'));
+ assert.match(html,/Zero records do not mean a species was absent/);
 });
-test('general migration explanation does not present unreviewed classification totals',()=>{
-  const overview=html.slice(html.indexOf('<div class="movement-overview">'),html.indexOf('<section class="boards" id="tv-boards"'));
-  assert.match(overview,/others visit for summer or winter/);
-  assert.doesNotMatch(overview,/<dd>|movement-composition|Patterns across the validated archive/);
-  assert.doesNotMatch(html,/renderMovementOverview|Classification totals cover/);
+test('TV view only displays reported sightings and acoustic detections',()=>{
+ const groupLine=html.split('\n').find(l=>l.includes('const groups=[{screen:'));
+ assert.match(groupLine,/screen:'sightings'/);assert.match(groupLine,/screen:'birdweather'/);
+ assert.doesNotMatch(groupLine,/screen:'arrivals'|screen:'departures'|screen:'here'/);
 });

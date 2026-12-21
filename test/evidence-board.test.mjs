@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+import {historicalMonths,monthlyEvidenceMarkup} from '../dist/seasonal-records.mjs';
+const d=JSON.parse(await fs.readFile(new URL('../dist/data/bird-rankings.json',import.meta.url),'utf8'));
+const html=await fs.readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+test('all historical taxa have twelve observed month counts that sum to archive total',()=>{
+ for(const item of d.rankings.borough){
+   const chart=historicalMonths(d,item.scientificName);
+   assert.equal(chart.months.length,12);assert.equal(chart.months.reduce((n,m)=>n+m.records,0),item.records);
+   assert(chart.months.every(m=>m.years>=0&&m.years<=m.records));
+ }
+ const markup=monthlyEvidenceMarkup(d,'Erithacus rubecula');
+ assert.match(markup,/Years with records/);assert.match(markup,/zero records do not prove absence/i);
+ assert.doesNotMatch(markup,/expected arrival|expected departure/i);
+});
+test('grouped latest sightings never attach an old location to the latest date or infer seasonal status',()=>{
+ const source=html.slice(html.indexOf('  function groupSightings('),html.indexOf('  function renderLatestSightings('));
+ const ctx=vm.createContext({normalizeCommonName:v=>v});vm.runInContext(source,ctx);
+ const data=[{species:'Robin',latin:'Erithacus rubecula',date:'2026-12-07',hotspot:'Old park'},{species:'Wren',latin:'Troglodytes troglodytes',date:'2026-12-08',hotspot:'Another park'},{species:'Robin',latin:'Erithacus rubecula',date:'2026-12-13',hotspot:'New park'}];
+ ctx.data=data;const result=vm.runInContext('groupSightings(data)',ctx);
+ assert.equal(result[0].name,'Robin');assert.equal(result[0].latest,'2026-12-13');assert.deepEqual([...result[0].locations],['New park']);assert.equal(result[0].count,2);
+});
+test('acoustic groups retain repeated detection counts, latest timestamp and low historical evidence',()=>{
+ const source=html.slice(html.indexOf('  function groupAcoustic('),html.indexOf('  function renderBirdWeather('));
+ const ctx=vm.createContext({normalizeCommonName:v=>v,Date});vm.runInContext(source,ctx);
+ ctx.records=[{species:'Robin',latin:'Erithacus rubecula',timestamp:'2026-12-21T08:00:00Z',station:'A',confidence:.7},{species:'Robin',latin:'Erithacus rubecula',timestamp:'2026-12-21T09:00:00Z',station:'A',confidence:.9},{species:'Crossbill',latin:'Loxia curvirostra',timestamp:'2026-12-21T07:00:00Z',station:'A',confidence:.8}];
+ ctx.history={species:[{scientificName:'Erithacus rubecula',records:50}]};
+ const result=vm.runInContext('groupAcoustic(records,history)',ctx);
+ assert.equal(result.length,2);assert.equal(result[0].count,2);assert.equal(result[0].low,.7);assert.equal(result[0].high,.9);assert.equal(result[1].archiveCount,null);assert.equal(result[1].archiveReady,true);
+});

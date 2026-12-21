@@ -15,7 +15,7 @@ function render(){
 }
 try{
  const lookup=createSpeciesLookup(JSON.parse(await read('ebird-history.json')));let facts=new Map(),ranks=new Map(),nicknames=new Map();try{photos=validateImages(JSON.parse(await read('bird-images.json')),lookup);}catch{}try{nicknames=workbookNicknames(JSON.parse(await read('bird-nicknames.json')),lookup);}catch{}
- const results=await Promise.allSettled(['bird-facts.json','observations.json','wetland-centre-observations.json'].map(read));
+ const results=await Promise.allSettled(['bird-facts.json','observations.json'].map(read));
  if(results[0].status==='fulfilled')try{facts=validateFacts(JSON.parse(results[0].value),lookup);}catch{}
  const feeds=results.slice(1).filter(r=>r.status==='fulfilled').flatMap(r=>{try{return [JSON.parse(r.value)];}catch{return [];}});
  try{const [raw,meta,calendar]=await Promise.all(['bird-rankings.json','seasonality_metadata.json','species_migration_calendar.csv'].map(read));const data=validateRankings(JSON.parse(raw));await verifyRelease(data,meta,calendar);ranks=reconcileCardRankings(data,lookup);}catch{}

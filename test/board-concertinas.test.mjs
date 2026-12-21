@@ -16,10 +16,11 @@ function environment() {
   const L={map(node,options){mapCalls.push(['create',options]);return map;},tileLayer(){return {addTo(){}};},circleMarker(point,options){
     const attributes={},events={};
     const element={setAttribute:(key,value)=>attributes[key]=value,addEventListener:(key,handler)=>events[key]=handler};
-    const marker={attributes,events,handlers:{},style:options,setStyle(value){Object.assign(this.style,value);},bindTooltip(value){this.tooltip=value;},bindPopup(value){this.popup=value;},on(name,handler){this.handlers[name]=handler;},addTo(){},getElement:()=>element};
+    const marker={attributes,events,handlers:{},style:options,setStyle(value){Object.assign(this.style,value);},bindTooltip(value){this.tooltip=value;},bindPopup(value){this.popup=value;},on(name,handler){this.handlers[name]=handler;},addTo(){},openPopup(){this.popupOpened=true;},getElement:()=>element};
     markers.push(marker);return marker;
   }};
   const context=vm.createContext({L,console,Map,Number,String,Set,actualRecords:[],actualPeriod:{label:'Last 30 Days'},months:['January'],normalizeCommonName:name=>name,
+    birdweatherFeed:{records:[],stations:[]},
     esc:value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
     speciesListMarkup:()=>'<ul><li>Public taxon</li></ul>',addSpeciesReport(entry,row){entry.reports++;entry.species.set(row.latin,{name:row.species});},
     localReports:{hotspots:[{locId:'L1',name:'Public Park',lat:51.49,lng:-.23},{locId:'L1',name:'Public Park',lat:51.49,lng:-.23},{locId:'L2',name:'Public Gardens',lat:51.50,lng:-.22}],records:[]},
@@ -87,7 +88,7 @@ test('ranking views use exclusive native concertinas instead of a dropdown',asyn
   assert.match(ui,/section\.addEventListener\('toggle'/);
   assert.match(ui,/other\.open = false/);
   assert.match(ui,/append\(control\('workspace'\)\)/);
-  for(const title of ['Borough Rankings','Recent Rankings','Rising Species','Least Recorded','Seasonal Rankings'])assert.ok(ui.includes(title));
+  assert.match(ui,/publicViews=\['borough','leastRecorded'\]/);for(const title of ['Most recorded','Least recorded'])assert.ok(ui.includes(title));
   for(const [,script]of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(script);
 });
 
@@ -118,4 +119,19 @@ test('opening a ranking resets a carried display sort and restores fewest-first 
   assert.equal(least.open,false);
   assert.equal(control('sort').value,'rank');
   assert.match(control('rows').innerHTML,/^<tr><td class="rankings-number">1<\/td><td><span class="rankings-name">Rock Pigeon/);
+});
+
+test('existing map adds public recorders distinctly and keeps hotspot selection unchanged',()=>{
+ const e=environment();
+ vm.runInContext("birdweatherFeed={records:[{stationId:'1',species:'Robin'},{stationId:'1',species:'Robin'},{stationId:'1',species:'Dunnock'},{stationId:'2',species:'Wren'}],stations:[{id:'1',name:'Public recorder',lat:51.49,lng:-0.23,inBorough:true},{id:'2',name:'Outside recorder',lat:51.45,lng:-0.22,inBorough:false}]};renderHotspotMap(new Map())",e.context);
+ assert.equal(e.markers.length,3);
+ const recorder=e.markers[2];
+ assert.equal(recorder.style.fillColor,'#b66b13');
+ assert.match(recorder.popup,/3 automated detections · 2 taxa/);
+ assert.match(recorder.popup,/approximate location/);
+ assert.match(recorder.popup,/not verified sightings/);
+ recorder.events.keydown({key:'Enter',preventDefault(){}});
+ assert.equal(recorder.popupOpened,true);
+ assert.equal(e.boards.get('hotspot-L1').open,false);
+ e.markers[0].handlers.click();assert.equal(e.boards.get('hotspot-L1').open,true);
 });

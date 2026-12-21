@@ -33,7 +33,7 @@ The calendar includes the modal arrival/departure month, its frequency, and the 
 
 ## BirdWeather acoustic detections
 
-A separate public BirdWeather feed is refreshed daily by the same GitHub Actions workflow. It requests BirdNET detections from the last 24 hours at confidence 0.70 or higher, then checks detection coordinates against the exact Hammersmith & Fulham boundary before writing `dist/data/birdweather.json`. No BirdWeather key is required. The page labels these as automated audio detections: they are not human-verified sightings, proof of species presence, or counts of individual birds. The feed keeps coordinates private and displays the station, timestamp and model confidence.
+A separate public BirdWeather feed is refreshed daily by the same GitHub Actions workflow. It requests BirdNET detections from the last 24 hours at confidence 0.70 or higher, then checks detection coordinates against the exact Hammersmith & Fulham boundary before writing `dist/data/birdweather.json`. No BirdWeather key is required. The page labels these as automated audio detections: they are not human-verified sightings, proof of species presence, or counts of individual birds. Individual detection coordinates remain private. The local hotspot map includes approximate locations (rounded to 0.01 degrees) of contributing public fixed stations only when BirdWeather explicitly reports location privacy disabled and the station and detection coordinates are both inside the borough. Out-of-borough, private, portable, and unverifiable station locations are omitted from both the local feed and station map. The detection list displays station, timestamp and model confidence.
 
 ## Recorded species: eBird archive
 
@@ -66,3 +66,22 @@ node --check scripts/update-ebird.mjs
 ```
 
 No API key is needed to preview the static page. The empty feed is deliberate; no sightings are fabricated.
+
+## Evidence-led public interface
+
+The home page lists the latest available human-reported observations, with the
+actual observation date and the latest report locations. The period board
+allows today, this week and the last 30 days. Feed refresh time is separate from
+observation time. Historical monthly reporting is shown as twelve observed
+counts and the number of years with records for each taxon, never as an arrival
+or departure forecast. The old source calculations and validation history are
+retained, but the prediction boards are retired from the public interface.
+
+The BirdWeather table groups repeated detections by taxon and displays last
+detection, recorder, detection count and model-score range. Identifications
+with no matching or at most two matching historical archive records are flagged
+for verification rather than presented as rare sightings; all acoustic
+identifications remain unverified. The public reporting rankings are restricted
+to most and least recorded, not population trends. Borough species cards and
+the local guide use the borough observation feed; the WWT comparison data
+remains separate.

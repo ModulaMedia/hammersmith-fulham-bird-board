@@ -2,3 +2,9 @@
 .bird-facts{border-bottom:1px solid #394353;padding-bottom:12px}.bird-facts h3{font-size:1rem;margin:14px 0 10px}.bird-facts dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}.bird-facts dd{font-size:.9rem;line-height:1.4;margin-top:4px}.bird-facts .bird-facts-note{font-size:.7rem}.bird-facts summary{font-size:.75rem;cursor:pointer;color:#aac7ff}.bird-facts details p{font-size:.7rem}
 .bird-facts .bird-facts-primary{display:block}.bird-facts-primary>div{margin:10px 0}.bird-facts-primary dd{font-weight:400}.bird-facts .conservation-status{padding:8px 10px;border-left:4px solid #aeb7c5;background:#080a0d}.bird-facts .status-green{border-color:#73d49a}.bird-facts .status-amber{border-color:#e8bd65}.bird-facts .status-red{border-color:#ff8992}.bird-more-details{margin:12px 0}.bird-more-details dl{margin-top:12px}.bird-reports{margin:12px 0;padding:12px 0;border-bottom:1px solid #394353}.bird-reports summary{cursor:pointer;font-size:.85rem;color:#aac7ff}.bird-reports p{font-size:.75rem}.bird-card-photo img{max-height:240px}
 .bird-flight{border-bottom:1px solid #394353;padding:12px 0}.bird-flight h3{font-size:1rem;margin:0 0 10px}.bird-flight figure{margin:0}.bird-flight-panel{background:#fff;padding:12px;text-align:center;border-radius:2px}.bird-flight img{display:block;max-width:100%;width:auto;height:135px;object-fit:contain;margin:auto}.bird-flight figcaption{font-size:.7rem;color:#aeb7c5;margin-top:6px}.bird-flight .bird-flight-credit{font-size:.7rem;line-height:1.4}
+
+.bird-card .seasonal-table{width:100%;border-collapse:collapse;color:inherit}
+.bird-card .seasonal-table th,.bird-card .seasonal-table td{padding:6px 4px;border-bottom:1px solid #cbd8c8;text-align:left}
+.bird-card .seasonal-table caption{text-align:left;font-weight:700}
+.bird-card .seasonal-bar{display:inline-block;width:55%;height:8px;background:#edf4e9;margin-right:6px}
+.bird-card .seasonal-bar span{display:block;height:100%;background:#216e4b}

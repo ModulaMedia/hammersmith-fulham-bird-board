@@ -1,3 +1,4 @@
+import {publicRecorder} from './birdweather-public-station.mjs';
 const endpoint = 'https://app.birdweather.com/graphql';
 const boundaryUrl = 'https://www.planning.data.gov.uk/entity/8600296.geojson';
 const outputPath = new URL('../dist/data/birdweather.json', import.meta.url);
@@ -40,11 +41,13 @@ const bounds = {
 };
 const query = `query BoroughDetections($first: Int!, $after: String, $period: InputDuration!, $confidenceGte: Float!, $ne: InputLocation!, $sw: InputLocation!) {
   detections(first: $first, after: $after, period: $period, confidenceGte: $confidenceGte, ne: $ne, sw: $sw) {
-    nodes { id confidence certainty timestamp coords { lat lon } species { commonName scientificName ebirdCode } station { id name } }
+    nodes { id confidence certainty timestamp coords { lat lon } species { commonName scientificName ebirdCode } station { id name locationPrivacy portableDetections coords { lat lon } } }
     pageInfo { hasNextPage endCursor }
   }
 }`;
 const all = new Map();
+const stations = new Map();
+const withheld = new Set();
 let after = null, hasNextPage = true, pages = 0;
 while (hasNextPage && pages < maxPages) {
   const payload = {query, variables: {
@@ -66,16 +69,22 @@ while (hasNextPage && pages < maxPages) {
       station: detection.station?.name || 'BirdWeather station', stationId: detection.station?.id ? String(detection.station.id) : null
     };
     all.set(record.id, record);
+    if (record.stationId) {
+      const station = publicRecorder(detection.station, (lng, lat) => inBorough(lng, lat, polygons));
+      // Fail closed if any record for the same station does not permit publication.
+      if (!station) { withheld.add(record.stationId); stations.delete(record.stationId); }
+      else if (!withheld.has(record.stationId)) stations.set(record.stationId, station);
+    }
   }
   hasNextPage = Boolean(connection.pageInfo.hasNextPage);
   after = connection.pageInfo.endCursor || null;
   if (hasNextPage && !after) throw new Error('BirdWeather pagination indicated more results without an end cursor.');
   pages++;
 }
-const records = [...all.values()].sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
+const records = [...all.values()].filter(record=>stations.has(record.stationId)).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
 const feed = {
   source: 'BirdWeather', updatedAt: new Date().toISOString(), periodHours: 24,
-  confidenceThreshold, recordCount: records.length, truncated: hasNextPage, records
+  confidenceThreshold, recordCount: records.length, truncated: hasNextPage, stations: [...stations.values()].sort((a,b)=>a.name.localeCompare(b.name)), records
 };
 const fs = await import('node:fs/promises');
 await fs.writeFile(outputPath, JSON.stringify(feed, null, 2) + '\n');
