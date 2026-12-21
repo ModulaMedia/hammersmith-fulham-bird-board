@@ -243,3 +243,54 @@ html:not(.tv-mode) .notable-box h3{margin:0 0 4px;font-size:1rem;color:var(--fie
 .notable-box li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 14px;font-size:.87rem;padding:5px 0}
 .notable-box li>span{font-size:.78rem;color:var(--field-muted)}
 html.tv-mode .notable-box{display:none}
+
+/* Evidence-led local species guide */
+html:not(.tv-mode) .bird-places-section{padding:12px 0;margin:0 0 8px;border-bottom:1px solid var(--field-line)}
+html:not(.tv-mode) .bird-places-section h3{font-size:1.05rem;margin:0 0 6px}
+html:not(.tv-mode) .bird-places-section p{font-size:.76rem;color:var(--field-muted);margin:0 0 10px}
+.bird-places-section ul{list-style:none;padding:0;margin:0}
+.bird-places-section li{display:flex;gap:3px 10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--field-line);font-size:.84rem}
+.bird-places-section li:last-child{border-bottom:0}
+.bird-places-section li small{color:var(--field-muted);font-size:.72rem}
+html:not(.tv-mode) .bird-places-section details{margin:5px 0 0;padding:5px 0;border:0}
+
+/* Visual hierarchy: a compact welcome, reports first, and identification
+   followed immediately by evidence-led local places on species cards. */
+html:not(.tv-mode) .borough-intro{padding:8px 0 15px;margin:0 0 18px;gap:18px;background:transparent;border:0;border-bottom:1px solid var(--field-line);border-radius:0;align-items:baseline}
+html:not(.tv-mode) .borough-intro p{max-width:75ch;margin:0;color:var(--field-muted);font-size:.88rem;line-height:1.5}
+html:not(.tv-mode) .borough-map-link{padding:0;min-height:0;border:0;border-radius:0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;font-size:.84rem}
+html:not(.tv-mode) .borough-map-link:hover,html:not(.tv-mode) .borough-map-link:focus-visible{background:none;color:var(--field-ink)}
+html:not(.tv-mode) #overview-notables{margin:0 0 16px;padding:10px 14px}
+html:not(.tv-mode) #overview-notables p{font-size:.73rem}
+html:not(.tv-mode) #overview-notables li{font-size:.86rem}
+html:not(.tv-mode) .latest-overview h2{font-size:clamp(1.7rem,3vw,2.25rem)}
+html:not(.tv-mode) .dashboard-summary{margin-bottom:16px}
+html:not(.tv-mode) .bird-card-heading{padding:0 90px 10px 0}
+html:not(.tv-mode) .bird-card-heading h2{font-size:clamp(1.55rem,3vw,1.9rem);margin:0 0 3px;line-height:1.2}
+html:not(.tv-mode) .bird-card-heading p{margin:0;color:var(--field-muted);font-size:.8rem}
+html:not(.tv-mode) .bird-card-close{margin:0 0 -44px auto;min-height:44px}
+html:not(.tv-mode) .bird-card-photo img{max-height:220px}
+html:not(.tv-mode) .bird-card-stats{margin:12px 0 10px;border-color:var(--field-line);background:var(--field-tint);border-radius:8px;padding:12px}
+html:not(.tv-mode) .bird-card-stats dt{font-size:.7rem;color:var(--field-muted)}
+html:not(.tv-mode) .bird-card-stats dd{font-size:.95rem}
+html:not(.tv-mode) .bird-places-section{margin:0 0 10px;border-bottom:0}
+html:not(.tv-mode) .bird-places-section h3{font-size:1.13rem;margin:4px 0 4px}
+html:not(.tv-mode) .bird-places-section li{font-size:.86rem;padding:9px 0}
+html:not(.tv-mode) .bird-places-section li small strong{color:var(--field-pine)}
+@media(max-width:650px){
+ html:not(.tv-mode) .borough-intro{display:block;padding:0 0 12px;margin:0 0 15px}
+ html:not(.tv-mode) .borough-map-link{margin-top:5px;padding:5px 0;min-height:31px}
+ html:not(.tv-mode) .latest-overview .eyebrow{font-size:.65rem}
+ html:not(.tv-mode) #latest-status{margin-bottom:12px;font-size:.79rem}
+ html:not(.tv-mode) .dashboard-summary{gap:6px}
+ html:not(.tv-mode) .dashboard-summary .stat-tile{padding:10px}
+ html:not(.tv-mode) .bird-card-photo img{max-height:185px}
+ html:not(.tv-mode) .bird-card{padding:15px}
+}
+
+@media(max-width:650px){
+ html:not(.tv-mode) .dashboard-summary .stat-tile{line-height:1.25}
+ html:not(.tv-mode) .stat-tile span:not(.stat-label){display:block}
+ html:not(.tv-mode) .stat-tile span[aria-hidden=true]{display:inline}
+ .bird-places-section li{display:grid;gap:3px}
+}

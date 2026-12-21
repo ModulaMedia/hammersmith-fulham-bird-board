@@ -135,3 +135,9 @@ test('existing map adds public recorders distinctly and keeps hotspot selection 
  assert.equal(e.boards.get('hotspot-L1').open,false);
  e.markers[0].handlers.click();assert.equal(e.boards.get('hotspot-L1').open,true);
 });
+test('marker sizes increase with collected reporting activity and zero is smallest',()=>{
+ const e=environment();const radii=vm.runInContext('[hotspotRadius(0,30),hotspotRadius(1,30),hotspotRadius(8,30),hotspotRadius(30,30)]',e.context);
+ assert.ok(radii[0]<radii[1]&&radii[1]<radii[2]&&radii[2]<radii[3]);
+ assert.equal(radii[3],16);
+ assert.match(html,/Larger circles mean more reports \(not more individual birds\)/);
+});

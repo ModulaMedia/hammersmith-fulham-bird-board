@@ -2,16 +2,27 @@ import {formatReportDate} from './report-dates.mjs';
 import {latestPublicReports} from './bird-card-context.mjs';
 import {escapeHTML as e} from './bird-cards-data.mjs';
 export function publicSpeciesPlaces(feeds,lookup){
- const output=new Map();
+ const output=new Map(),seen=new Set();
  for(const feed of feeds)for(const record of feed?.records||[]){
   const accepted=latestPublicReports([{...feed,records:[record]}],lookup);
   for(const [key,value] of accepted){
+   const reportKey=JSON.stringify([key,record.hotspotId,value.date,record.checklistId||null]);
+   if(seen.has(reportKey))continue;seen.add(reportKey);
    const places=output.get(key)||new Map();
-   for(const name of value.locations){const previous=places.get(name);const hotspot=(feed.hotspots||[]).find(h=>h.locId===record.hotspotId&&h.name===name&&Number.isFinite(Number(h.lat))&&Number.isFinite(Number(h.lng))&&h.lat!==null&&h.lng!==null);const id=hotspot&&/^[a-zA-Z0-9_-]+$/.test(hotspot.locId)?'hotspot-'+hotspot.locId:null;if(!previous||value.date>previous.lastReported)places.set(name,{name,lastReported:value.date,...(id?{mapId:id}:{})});if(previous?.mapId&&id&&previous.mapId!==id)delete places.get(name).mapId;}
+   for(const name of value.locations){
+    const hotspot=(feed.hotspots||[]).find(h=>h.locId===record.hotspotId&&h.name===name&&Number.isFinite(Number(h.lat))&&Number.isFinite(Number(h.lng))&&h.lat!==null&&h.lng!==null);
+    const id=hotspot&&/^[a-zA-Z0-9_-]+$/.test(hotspot.locId)?'hotspot-'+hotspot.locId:null;
+    const previous=places.get(name);
+    if(previous){
+     previous.reports++;
+     if(value.date>previous.lastReported)previous.lastReported=value.date;
+     if(previous.mapId!==id)delete previous.mapId;
+    }else places.set(name,{name,lastReported:value.date,reports:1,...(id?{mapId:id}:{})});
+   }
    output.set(key,places);
   }
  }
- return new Map([...output].map(([key,places])=>[key,[...places.values()].sort((a,b)=>b.lastReported.localeCompare(a.lastReported)||a.name.localeCompare(b.name))]));
+ return new Map([...output].map(([key,places])=>[key,[...places.values()].sort((a,b)=>b.reports-a.reports||b.lastReported.localeCompare(a.lastReported)||a.name.localeCompare(b.name))]));
 }
 export function workbookNicknames(data,lookup){
  if(data.schemaVersion!==1||data.status!=='workbook-supplied'||!Array.isArray(data.taxa))throw Error('Invalid nickname catalogue');
@@ -19,5 +30,8 @@ export function workbookNicknames(data,lookup){
  for(const row of data.taxa){const item=lookup.resolve('',row.scientificName);if(!item||item.commonName!==row.commonName||output.has(row.scientificName)||!Array.isArray(row.names)||row.names.some(n=>typeof n!=='string'||!n.trim()))throw Error('Invalid nickname identity');output.set(row.scientificName,row.names);}
  return output;
 }
-export function placesMarkup(places=[]){return `<details class="bird-reports"><summary>Places reported (${places.length})</summary><p>Public hotspots in the loaded eBird feeds, with the latest report at each. This is not a complete historical distribution.</p>${places.length?`<ul>${places.map(p=>`<li>${p.mapId?`<a href="./#${e(p.mapId)}" data-hotspot-link="${e(p.mapId)}">${e(p.name)}</a>`:e(p.name)} · ${e(formatReportDate(p.lastReported))}</li>`).join('')}</ul>`:'<p>No matching public hotspots in the loaded feeds.</p>'}</details>`;}
+export function placesMarkup(places=[]){
+ const li=p=>`<li><span>${p.mapId?`<a href="./#${e(p.mapId)}" data-hotspot-link="${e(p.mapId)}">${e(p.name)}</a>`:e(p.name)}</span><small><strong>${p.reports} report${p.reports===1?'':'s'}</strong> · Last reported ${e(formatReportDate(p.lastReported))}</small></li>`;
+ return `<section class="bird-places-section" aria-labelledby="where-to-find-title"><h3 id="where-to-find-title">Where to find</h3><p>Most-reported locations in the collected local eBird feed. Past reports do not guarantee current presence.</p>${places.length?`<ul>${places.slice(0,3).map(li).join('')}</ul>${places.length>3?`<details class="bird-reports"><summary>More reported locations (${places.length-3})</summary><ul>${places.slice(3).map(li).join('')}</ul></details>`:''}`:'<p>No matching public hotspot reports in this feed.</p>'}</section>`;
+}
 export function namesMarkup(names=[]){return names.length?`<p class="bird-workbook-names"><strong>Historical nicknames:</strong> ${e(names.join(', '))}<br><small>From the supplied workbook; not independently source-checked or confirmed as local usage.</small></p>`:'';}
