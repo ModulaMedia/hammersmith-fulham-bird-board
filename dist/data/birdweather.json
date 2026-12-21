@@ -1,9 +1,9 @@
 {
   "source": "BirdWeather",
-  "updatedAt": "2026-12-21T12:47:34.958Z",
+  "updatedAt": "2026-12-21T12:57:52.626Z",
   "periodHours": 24,
   "confidenceThreshold": 0.7,
-  "recordCount": 179,
+  "recordCount": 178,
   "truncated": false,
   "stations": [
     {
@@ -1969,17 +1969,6 @@
       "ebirdCode": "eurrob1",
       "timestamp": "2026-12-20T13:03:08+00:00",
       "confidence": 0.79,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868046297",
-      "species": "European Goldfinch",
-      "latin": "Carduelis carduelis",
-      "ebirdCode": "eurgol",
-      "timestamp": "2026-12-20T12:56:21+00:00",
-      "confidence": 0.78,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
