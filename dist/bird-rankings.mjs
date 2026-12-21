@@ -3,8 +3,8 @@ import {validateRankings, verifyRelease, selectRows, views} from './bird-ranking
 const root = document.querySelector('#panel-rankings');
 const control = id => root.querySelector(`#rankings-${id}`);
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const publicViews=['borough','leastRecorded'];
-const labels = {borough:'Most recorded', recent:'Recent Rankings', rising:'Rising Species', leastRecorded:'Least recorded', seasonal:'Seasonal Rankings'};
+const publicViews=['borough'];
+const labels = {borough:'Most recorded', recent:'Recent Rankings', rising:'Rising Species', seasonal:'Seasonal Rankings'};
 const number = n => n.toLocaleString('en-GB');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 let data, page = 0, activeView = 'borough';
@@ -22,14 +22,12 @@ function render() {
     borough:'Historical archive records, highest first. Equal counts are ordered by the original validated common name; positions are distinct, not evidence of different abundance.',
     recent:`Archive-relative recent records: ${window}. This is not a live last-year borough census. Taxa with zero records have no recent rank.`,
     rising:`Reporting position within ${window}, compared with all-time archive rank. Positive means positions gained; negative means lost. Small samples can move positions considerably. This is not population growth.`,
-    leastRecorded:'Historical archive records, fewest first. Equal counts use alphabetical common names. “Least recorded” does not establish biological rarity.',
     seasonal:`${months[month - 1]} observations across all historical years in this archive, including partial years. Records and years with records measure reporting frequency, not abundance or detection probability.`
   };
   const sort = control('sort').value;
   const displayOrder = sort === 'records' ? ' Display override: records, highest first.' : sort === 'name' ? ' Display override: common name A–Z.' : '';
   control('explanation').textContent = explanations[view] + displayOrder;
   const headers = view === 'borough' ? ['Borough rank', 'Taxon', 'Historical records', 'First recorded', 'Last recorded']
-    : view === 'leastRecorded' ? ['Least-recorded position', 'Taxon', 'Historical records', 'Last recorded']
     : view === 'seasonal' ? ['Month rank', 'Taxon', `${months[month - 1]} records`, 'Years with records', 'Seasonal classification']
     : ['Recent rank', 'Taxon', '365-day records', 'All-time rank', 'Positions gained / lost', 'Last recorded'];
   control('head').innerHTML = `<tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join('')}</tr>`;
@@ -40,7 +38,6 @@ function render() {
     const time = value => `<time datetime="${escape(value)}">${escape(formatDate(value))}</time>`;
     const delta = r.rankChange === null ? 'No recent records' : r.rankChange > 0 ? `+${r.rankChange}` : String(r.rankChange);
     const cells = view === 'borough' ? [r.rank, taxon, number(r.records), time(r.firstRecorded), time(r.lastRecorded)]
-      : view === 'leastRecorded' ? [r.rank, taxon, number(r.records), time(r.lastRecorded)]
       : view === 'seasonal' ? [r.rank ?? '—', taxon, number(r.records), number(r.yearsWithRecords), escape(r.movementType)]
       : [r.recentRank ?? '—', taxon, number(r.records), r.allTimeRank, delta, time(r.lastRecorded)];
     return `<tr>${cells.map((cell, i) => `<td${i === 0 || i === 2 ? ' class="rankings-number"' : ''}>${cell}</td>`).join('')}</tr>`;
@@ -61,39 +58,37 @@ async function load() {
     data = validateRankings(JSON.parse(json));
     await verifyRelease(data, metadata, calendar);
     const taxa = data.rankings.borough;
-    const minimum = data.rankings.leastRecorded[0].records;
-    const tied = data.rankings.leastRecorded.filter(r => r.records === minimum).length;
     const overview = [
       ['Recorded taxa (includes hybrids)', number(data.coverage.taxonCount)],
       ['Historical observation records', number(data.coverage.recordCount)],
       ['Most recorded taxon', `${taxa[0].commonName} · ${number(taxa[0].records)}`],
-      ['Least recorded taxon', `${data.rankings.leastRecorded[0].commonName} · ${number(minimum)} (${tied} tied)`],
-      ['Latest archive date', formatDate(data.archiveRange.last)],
-      ['Available ranking categories', String(publicViews.length)]
+      ['Latest archive date', formatDate(data.archiveRange.last)]
     ];
     control('overview').innerHTML = overview.map(([term, value]) => `<div><dt>${escape(term)}</dt><dd>${escape(value)}</dd></div>`).join('');
     control('coverage').textContent = `${data.source}: ${formatDate(data.archiveRange.first)}–${formatDate(data.archiveRange.last)}. Counts are observation records, not individual birds. Historical coverage and recording effort vary. Source release: ${data.generatedAt}.`;
     control('views').innerHTML = publicViews.map(key => `<details class="rankings-view" name="bird-ranking-views" data-ranking-view="${key}"><summary>${labels[key]}</summary><div class="rankings-view-body"></div></details>`).join('');
     const sections = [...control('views').querySelectorAll('details')];
-    for (const section of sections) section.addEventListener('toggle', () => {
-      if (!section.open) return;
+    function openRanking(section){
+      if (!section.open||!publicViews.includes(section.dataset.rankingView)) return;
       // Native details/summary provides keyboard support; also close siblings
       // explicitly for browsers without exclusive details-name support.
       for (const other of sections) if (other !== section) other.open = false;
       activeView = section.dataset.rankingView;
       // A shared control must not carry a previous view's display sort into
-      // a newly opened ranking (especially fewest-first Least Recorded).
+      // a newly opened ranking.
       control('sort').value = 'rank';
       page = 0;
       section.querySelector('.rankings-view-body').append(control('workspace'));
       control('workspace').hidden = false;
       render();
-    });
+    }
+    for (const section of sections) section.addEventListener('toggle',()=>openRanking(section));
     control('month').innerHTML = months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
     control('month').value = String(new Date().getMonth() + 1);
     control('controls').disabled = false;
     control('display').hidden = false;
     control('error').hidden = true;
+    if(sections[0]){sections[0].open=true;openRanking(sections[0]);}
   } catch {
     control('controls').disabled = true;
     control('display').hidden = true;

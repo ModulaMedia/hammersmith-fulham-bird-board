@@ -294,3 +294,40 @@ html:not(.tv-mode) .bird-places-section li small strong{color:var(--field-pine)}
  html:not(.tv-mode) .stat-tile span[aria-hidden=true]{display:inline}
  .bird-places-section li{display:grid;gap:3px}
 }
+
+/* Magazine-style field notes: a real species photograph, report detail and
+   concise cited editorial context. Everything else remains data-led. */
+html:not(.tv-mode) .notable-box{background:var(--field-card);border:1px solid var(--field-line);border-left:3px solid #a76f28;padding:14px 16px;margin-bottom:20px}
+html:not(.tv-mode) #overview-notables{padding:14px 16px}
+html:not(.tv-mode) .notable-box h3{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;color:var(--field-pine);font-size:1.13rem;margin:0 0 13px;letter-spacing:-.015em}
+html:not(.tv-mode) .notable-box .notable-kicker{display:block;flex-basis:100%;text-transform:uppercase;color:var(--field-ochre);letter-spacing:.09em;font-size:.66rem;font-weight:750}
+html:not(.tv-mode) .notable-box .notable-badge{margin-left:auto;white-space:nowrap;background:var(--field-ochre-tint);color:var(--field-ochre);border-radius:999px;font-weight:650;font-size:.66rem;padding:3px 9px}
+.notable-box .notable-stories{margin:0;padding:0;display:grid;gap:15px}
+.notable-box li.notable-story{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:0;align-items:start}
+.notable-box li.notable-story.with-photo{grid-template-columns:minmax(124px,220px) minmax(0,1fr)}
+.notable-photo{margin:0}
+.notable-photo img{width:100%;height:150px;display:block;object-fit:contain;background:var(--field-tint);border-radius:7px}
+.notable-box .notable-story-copy{min-width:0}
+html:not(.tv-mode) .notable-story h4{margin:4px 0 7px;color:var(--field-pine);font-size:clamp(1.12rem,2.2vw,1.5rem);line-height:1.2;font-weight:750;letter-spacing:-.025em}
+.notable-story h4 .bird-detail-link,.notable-story h4 .bird-species-trigger{text-decoration:none}
+html:not(.tv-mode) .notable-story .notable-meta{color:var(--field-muted);font-size:.74rem;margin:0;font-weight:650}
+html:not(.tv-mode) .notable-story .notable-background{font-size:.86rem;line-height:1.5;color:var(--field-ink);margin:0 0 6px;max-width:74ch}
+html:not(.tv-mode) .notable-story .notable-archive{color:var(--field-muted);font-size:.72rem;margin:0}
+.notable-story .notable-source{font-size:.7rem;font-weight:650;white-space:nowrap}
+.notable-credit{font-size:.65rem;color:var(--field-muted);margin:3px 0 0}
+.notable-credit summary{cursor:pointer;line-height:1.3}
+.notable-credit p{font-size:.65rem;overflow-wrap:anywhere}
+@media(max-width:650px){
+ html:not(.tv-mode) .notable-box,html:not(.tv-mode) #overview-notables{padding:11px}
+ .notable-box li.notable-story.with-photo{grid-template-columns:minmax(90px,110px) minmax(0,1fr);gap:10px}
+ .notable-photo img{height:112px}
+ html:not(.tv-mode) .notable-story .notable-background{font-size:.78rem;line-height:1.45}
+ html:not(.tv-mode) .notable-story h4{font-size:1.1rem}
+}
+@media(min-width:900px){
+ .notable-box li.notable-story.with-photo{grid-template-columns:minmax(230px,310px) minmax(0,1fr);gap:22px}
+ .notable-photo img{height:195px}
+ html:not(.tv-mode) .notable-story h4{font-size:1.7rem}
+ html:not(.tv-mode) .notable-story .notable-background{font-size:.95rem;line-height:1.55;max-width:68ch}
+}
+.notable-story h4 .bird-species-trigger+a.bird-detail-link{display:none}
