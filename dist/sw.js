@@ -1,4 +1,4 @@
-const CACHE='hf-bird-board-v39';
+const CACHE='hf-bird-board-v40';
 const scopeUrl=new URL(self.registration.scope);
 const shell=[...['dashboard.mjs','seasonal-records.mjs','dashboard-data.mjs','dashboard-csv.mjs','dashboard.css'].map(name=>new URL('./'+name,scopeUrl).href),new URL('./sightings-months.mjs',scopeUrl).href,new URL('./sightings-periods.mjs',scopeUrl).href,new URL('./sightings-history.mjs',scopeUrl).href,new URL('./borough-hotspots.mjs',scopeUrl).href,new URL('./',scopeUrl).href,new URL('./index.html',scopeUrl).href,new URL('./manifest.webmanifest',scopeUrl).href,new URL('./icons/bird.svg',scopeUrl).href,new URL('./data/observations.json',scopeUrl).href,new URL('./data/birdweather.json',scopeUrl).href,new URL('./data/nbn-history.json',scopeUrl).href];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell)).then(()=>self.skipWaiting()))});

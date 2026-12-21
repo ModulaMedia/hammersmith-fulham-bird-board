@@ -85,3 +85,12 @@ identifications remain unverified. The public reporting rankings are restricted
 to most and least recorded, not population trends. Borough species cards and
 the local guide use the borough observation feed; the WWT comparison data
 remains separate.
+
+The main navigation is a single five-section menu: Overview, Sightings, Map,
+BirdWeather and Explore. On small screens it stays at the bottom with space
+for the device safe area; desktop users have a sticky horizontal menu.
+Explore contains Species guide, Seasonal records and Rankings. Contributors,
+Sources and TV mode are in the More menu. Only the selected view is shown;
+the older panel links remain compatible, and back/forward navigation restores
+the selected section. Existing map hotspot and ranking details remain usable
+within their own views.

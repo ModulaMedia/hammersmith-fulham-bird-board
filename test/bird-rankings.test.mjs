@@ -169,7 +169,7 @@ test('UI is isolated, semantic, keyboard accessible and contains no raw-feed int
   const html=await fs.readFile(path.join(root,'dist/index.html'),'utf8');
   const ui=await fs.readFile(path.join(root,'dist/bird-rankings.mjs'),'utf8');
   const css=await fs.readFile(path.join(root,'dist/bird-rankings.css'),'utf8');
-  assert.match(html,/data-category="historic"[^>]+data-open-panel="panel-rankings"/);
+  assert.match(html,/href="#rankings" data-route="rankings"/);
   assert.match(html,/<table[^>]+aria-describedby="rankings-caption rankings-explanation"/);
   assert.match(html,/tabindex="0" role="region" aria-label="Scrollable bird rankings table"/);
   assert.match(html,/id="rankings-page-status" role="status" aria-live="polite"/);

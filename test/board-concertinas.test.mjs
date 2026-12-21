@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 const html=await fs.readFile(new URL('../dist/index.html',import.meta.url),'utf8');
-const source=html.slice(html.indexOf('  let hotspotMap=null;'),html.indexOf('  function renderBento('));
+const source=html.slice(html.indexOf('  let hotspotMap=null;'),html.indexOf('  function renderObservers('));
 
 function environment() {
   const focused=[],scrolled=[],markers=[],mapCalls=[],boards=new Map();
-  const panel={open:false};
+  const panel={hidden:true};
   const makeBoard=id=>({id,open:false,matches:selector=>selector==='details.hotspot-list',querySelector:()=>({focus:()=>focused.push(id)}),scrollIntoView:()=>scrolled.push(id),addEventListener(name,handler){this[name]=handler;}});
   boards.set('hotspot-L1',makeBoard('hotspot-L1'));boards.set('hotspot-L2',makeBoard('hotspot-L2'));
   const root={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[...boards.values()]};
@@ -32,7 +32,7 @@ function environment() {
 test('hotspot selection opens exactly its matching list and focuses its summary',()=>{
   const e=environment();e.boards.get('hotspot-L2').open=true;
   vm.runInContext("openHotspotBoard('hotspot-L1')",e.context);
-  assert.equal(e.panel.open,true);assert.equal(e.boards.get('hotspot-L1').open,true);assert.equal(e.boards.get('hotspot-L2').open,false);
+  assert.equal(e.panel.hidden,false);assert.equal(e.boards.get('hotspot-L1').open,true);assert.equal(e.boards.get('hotspot-L2').open,false);
   assert.deepEqual(e.focused,['hotspot-L1']);assert.deepEqual(e.scrolled,['hotspot-L1']);
   vm.runInContext("openHotspotBoard('missing')",e.context);assert.equal(e.focused.length,1);
 });

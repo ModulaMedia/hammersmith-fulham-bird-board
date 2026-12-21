@@ -84,3 +84,47 @@ html.tv-mode .sighting-row{font-size:24px;line-height:1.35}html.tv-mode .sightin
 .acoustic-flag{color:#814200;display:block;font-size:.72rem;font-weight:700;margin-top:5px}
 html.tv-mode #panel-seasonal,html.tv-mode #panel-hotspots,html.tv-mode #panel-rankings,html.tv-mode #panel-recorded,html.tv-mode #panel-contributors{display:none!important}
 @media(max-width:760px){.latest-sightings{grid-template-columns:1fr}.latest-report{padding:10px}.seasonal-explorer{padding:12px}.seasonal-bar{width:50%}}
+
+/* One app navigation, desktop sticky and mobile fixed. */
+[data-view][hidden],#explore-subnav[hidden]{display:none!important}
+.app-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;position:sticky;top:0;z-index:900;background:#fff;padding:6px;border:1px solid #cbd8c8;border-radius:9px;margin:0 0 18px;box-shadow:0 4px 16px #27452b12}
+.app-nav a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#435447;min-height:49px;padding:9px 6px;font-weight:700;font-size:.91rem;border-radius:5px;white-space:nowrap}
+.app-nav a svg{width:20px;height:20px;flex:none}
+.app-nav a:hover{background:#edf4e9;color:#216e4b}
+.app-nav a[aria-current=page]{background:#216e4b;color:white}
+.app-nav a:focus-visible,.explore-subnav a:focus-visible,.utility-menu summary:focus-visible,.utility-links a:focus-visible,.utility-links button:focus-visible{outline:3px solid #b66b13;outline-offset:2px}
+.explore-subnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:0}
+.explore-subnav a{color:#216e4b;background:#fff;border:1px solid #9ab699;border-radius:6px;padding:11px 14px;min-height:44px;text-decoration:none;font-weight:700;font-size:.87rem}
+.explore-subnav a[aria-current=page]{background:#edf4e9;border:2px solid #216e4b;padding:10px 13px}
+.utility-menu{position:relative;color:#fff;z-index:1100}
+.utility-menu>summary{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;list-style:none;background:#fff;color:#216e4b;border-radius:6px;padding:10px 14px;font-weight:700;font-size:.9rem}
+.utility-menu>summary::-webkit-details-marker{display:none}
+.utility-links{position:absolute;right:0;top:calc(100% + 6px);width:210px;padding:6px;background:#fff;border:1px solid #b8c9b6;border-radius:8px;box-shadow:0 10px 30px #0003}
+.utility-links a,.utility-links button{display:block;color:#216e4b;background:#fff;border:0;border-radius:4px;padding:12px;min-height:44px;text-decoration:none;font:inherit;font-size:.87rem;text-align:left;width:100%;cursor:pointer}
+.utility-links a:hover,.utility-links button:hover{background:#edf4e9}
+.view-heading{font-size:1.45rem;color:#216e4b;margin:0;padding:18px 18px 8px;line-height:1.25}
+#panel-contributors .view-heading{color:#f5f7fb}
+.archive-pattern-title{font-size:1rem;color:#216e4b;margin:0;padding:14px 14px 10px}
+[data-view]:focus{outline:none}
+#panel-sightings .sightings,#panel-birdweather .sightings{box-shadow:none}
+#panel-sightings,#panel-birdweather{overflow:hidden}
+#panel-hotspots .hotspot-totals{background:#fff}
+#board-info.app-view{padding:18px}
+#board-info.app-view .view-heading{padding:0;color:#216e4b}
+#board-info.app-view p{color:#435447;max-width:90ch}
+.overview-cta{display:inline-flex!important;align-items:center;min-height:44px}
+@media(max-width:760px){
+ html:not(.tv-mode) .shell{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ .app-nav{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;border-radius:0;border:0;border-top:1px solid #adc3a8;padding:5px max(4px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));gap:1px;box-shadow:0 -4px 18px #253a2520}
+ .app-nav a{flex-direction:column;gap:4px;min-height:58px;padding:6px 1px;font-size:clamp(.61rem,2.5vw,.72rem);line-height:1.2;text-overflow:clip}
+ .app-nav a svg{height:21px;width:21px}
+ .explore-subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .explore-subnav a{min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.75rem;padding:7px 4px}
+ .explore-subnav a[aria-current=page]{padding:6px 3px}
+ .hero .controls{justify-content:flex-end;align-items:center}
+ .view-heading{font-size:1.18rem;padding:14px 12px 8px}
+}
+html.tv-mode .app-nav,html.tv-mode .explore-subnav,html.tv-mode .utility-menu{display:none!important}
+html.tv-mode [data-view]:not(#panel-sightings):not(#panel-birdweather){display:none!important}
+
+.month-context[hidden]{display:none!important}
