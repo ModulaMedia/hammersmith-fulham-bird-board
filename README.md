@@ -108,3 +108,25 @@ rankings. Observer names and other observer identity fields are excluded from
 current public feeds and future refreshes. Checklist counts describe represented
 checklists, not distinct contributors. Names are removed without changing the
 validated bird observation dates, taxa, locations or counts.
+
+### Optional habitat map
+
+The map has a locally hosted, opt-in habitat overlay from Natural England's
+[Living England 2022–23](https://www.data.gov.uk/dataset/3a87c13c-1303-4452-9da4-5bb0ce84667f/living-england-2022-23)
+dataset (Zone 10, feature service in the metadata). It includes woodland,
+grassland, scrub and water only where the source reliability is medium or above;
+high and very high are grouped and displayed more strongly. These are broad
+satellite-derived classifications, not surveyed bird locations, public-access
+boundaries, or an exhaustive borough habitat inventory. Full source credits and
+license are in `dist/data/habitat-overlay.json`.
+
+To reproduce, query the Zone 10 service `/query` using the official Planning Data
+borough envelope, `where=Relblty IN ('Medium','High','Very High') AND Prmry_H IN
+('Broadleaved, Mixed and Yew Woodland','Improved and Semi-Improved Grassland',
+'Unimproved Grassland','Scrub','Fen, Marsh and Swamp','Water')`, with GeoJSON
+geometry in EPSG:4326 and fields OBJECTID, Prmry_H and Relblty. Page through
+all results ordered by OBJECTID; then run
+`python scripts/build-habitat-overlay.py source.geojson borough.geojson` with
+Shapely installed. The generated static SVG is clipped to the authoritative
+borough polygon before projection. No runtime GIS service, AI credits, or
+additional recurring job is required.
