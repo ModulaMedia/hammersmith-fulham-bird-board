@@ -172,9 +172,9 @@
     </header>
     <nav class="dashboard-shortcuts" aria-label="Quick access">
       <a href="#panel-sightings" data-shortcut-category="actual">Sightings</a>
+      <a href="#panel-hotspots" data-shortcut-category="actual">Map</a>
       <a href="#panel-birdweather" data-shortcut-category="actual">BirdWeather</a>
       <a href="#panel-seasonal" data-shortcut-category="historic">Seasonal records</a>
-      <a href="#panel-hotspots" data-shortcut-category="actual">Map</a>
       <a href="#panel-recorded" data-shortcut-category="historic">Species guide</a>
     </nav>
     <div class="month-context"><div class="month-heading"><strong id="month-title"></strong><div class="live"><span class="dot" aria-hidden="true"></span><span id="feed-label">eBird hotspot reports</span><span class="last-updated">Last updated: <time id="feed-updated">Loading</time></span></div></div><div class="period-summary" id="period-summary" role="group" aria-label="Monthly totals"></div></div>
@@ -190,7 +190,7 @@
       <a href="#panel-hotspots" data-dashboard-open="panel-hotspots">Open the birding map →</a>
     </section>
 <h2 class="explore-heading" id="explore-boards">Explore the Bird Board</h2>
-    <nav class="section-menu" id="section-menu" aria-label="Bird board section"><button type="button" data-category="all" aria-pressed="true">All boards</button><button type="button" data-category="actual" aria-pressed="false">Actual Sightings</button><button type="button" data-category="historic" aria-pressed="false">Historical</button></nav>
+    <nav class="section-menu" id="section-menu" aria-label="Bird board section"><button type="button" data-category="all" aria-pressed="true">All boards</button><button type="button" data-category="actual" aria-pressed="false">Current reports</button><button type="button" data-category="historic" aria-pressed="false">Historical</button></nav>
     <section class="bento-start" aria-labelledby="bento-title"><p class="bento-instruction">Choose a section to explore current reports or historical records.</p><div class="bento-heading"><h2 id="bento-title">Explore</h2></div><div class="bento-grid">
 
       <button class="bento-card bento-primary" data-category="actual" type="button" data-open-panel="panel-sightings" aria-controls="tv-sightings" aria-expanded="false"><span class="bento-kicker">Selected period’s reports</span><strong class="bento-count" id="bento-sightings-count">—</strong><span class="bento-name">Local sightings</span><span class="bento-description">Recently reported birds at borough locations</span><span class="bento-action">Open board <span aria-hidden="true">→</span></span></button>
@@ -327,7 +327,7 @@
     const list=document.querySelector('#latest-sightings');
     if(!latest){status.textContent=updated?'No reports are available in the collected feed. This does not prove absence.':'The local report feed is loading or unavailable.';summary.innerHTML='';list.innerHTML='';return;}
     const age=Math.floor((Date.parse(new Date().toISOString().slice(0,10))-Date.parse(latest))/86400000);
-    const stale=Number.isFinite(age)&&age>=7?' · Latest observation is at least '+age+' days old.':'';
+    const stale=Number.isFinite(age)&&age>=7?' · Latest observation is '+age+' days old':'';
     status.textContent='Most recent observation: '+latest+' · Feed refreshed '+(updated?new Date(updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}):'unknown')+stale+'. Collected sample, not a live census.';
     const monthParts=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',timeZone:'Europe/London'}).formatToParts(new Date());const monthKey=monthParts.find(p=>p.type==='year').value+'-'+monthParts.find(p=>p.type==='month').value;
     const monthRows=originalReports.filter(r=>r.date?.slice(0,7)===monthKey);
@@ -506,7 +506,7 @@
   const boardPanels=[...document.querySelectorAll('.board-accordion')];
   const bentoCards=[...document.querySelectorAll('[data-open-panel]')];
   const categoryButtons=[...document.querySelectorAll('#section-menu [data-category]')];
-  const categoryNames={all:'Explore the Bird Board',historic:'Historical',actual:'Actual Sightings'};
+  const categoryNames={all:'Explore the Bird Board',historic:'Historical',actual:'Current reports'};
   function selectCategory(category){selectedCategory=category;categoryButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.category===category)));bentoCards.forEach(card=>card.hidden=category!=='all'&&card.dataset.category!==category);document.querySelector('#bento-title').textContent=category==='all'?'Choose a detailed board':categoryNames[category]+' boards';boardPanels.forEach(panel=>panel.open=false);syncBentoCards()}
   categoryButtons.forEach(button=>button.addEventListener('click',()=>selectCategory(button.dataset.category)));
   selectCategory('all');
