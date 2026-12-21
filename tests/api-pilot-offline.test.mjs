@@ -11,7 +11,7 @@ const seed = {source:'eBird', updatedAt:'2026-10-01T00:00:00Z', records:[{
   species:'Robin', latin:'Erithacus rubecula', speciesCode:'eurrob1',
   year:2026, month:10, date:'2026-10-10', notable:false, reportType:'hotspot',
   hotspot:'Synthetic fixture location', hotspotId:'LTEST', checklistId:'STEST',
-  observer:null, howMany:1
+  observer:'Synthetic legacy observer', howMany:1
 }]};
 const observation = {comName:'Robin', sciName:'Erithacus rubecula', speciesCode:'eurrob1',
   obsDt:'2026-10-10 09:00', locId:'LTEST', locName:'Synthetic fixture location',
@@ -67,7 +67,7 @@ test('date correction exposes stale old-key retention',async t=>{
  assert.deepEqual(r.feed.records.map(x=>x.date),['2026-10-10','2026-10-11']);
 });
 test('missing or deleted API row is retained, not reconciled away',async t=>{
- const r=await run(t,'deleted');assert.equal(r.result.status,0);assert.deepEqual(r.feed.records,seed.records);
+ const r=await run(t,'deleted');assert.equal(r.result.status,0);assert.deepEqual(r.feed.records,seed.records.map(({observer,...record})=>record));
 });
 test('request failure leaves previous output byte-identical',async t=>{
  const r=await run(t,'failure');assert.notEqual(r.result.status,0);assert.equal(r.after,r.before);assert.match(r.result.stderr,/Synthetic network failure/);
