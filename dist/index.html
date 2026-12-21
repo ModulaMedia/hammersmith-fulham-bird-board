@@ -329,8 +329,8 @@
     const rows=groupSightings(records.filter(r=>r.notable===true));
     if(!rows.length&&!showEmpty)return '';
     const context={
-      'Larus michahellis':{text:'A scarce British gull, with a predominantly southern distribution. It can join mixed gull flocks inland in autumn and winter.',source:'https://www.bto.org/learn/about-birds/birdfacts/yellow-legged-gull'},
-      'Larus cachinnans':{text:'A scarce visitor from continental Europe, most often encountered in Britain during autumn and winter. Its westward range expansion has brought it into British gull flocks.',source:'https://www.bto.org/learn/about-birds/birdfacts/caspian-gull'}
+      'Larus michahellis':{text:'A scarce British gull, with a predominantly southern distribution. It can join mixed gull flocks inland in autumn and winter.',source:'https://www.bto.org/learn/about-birds/birdfacts/yellow-legged-gull',description:'Look for the adult’s vivid yellow legs, slate-grey back (darker than a Herring Gull) and yellow bill marked with red. Immature birds look different.',idSource:'https://www.rspb.org.uk/birds-and-wildlife/yellow-legged-gull/',idLabel:'RSPB'},
+      'Larus cachinnans':{text:'A scarce visitor from continental Europe, most often encountered in Britain during autumn and winter. Its westward range expansion has brought it into British gull flocks.',source:'https://www.bto.org/learn/about-birds/birdfacts/caspian-gull',description:'Adults have a clean white head, an elongated pale bill and noticeably long wings.',idSource:'https://www.bto.org/learn/about-birds/birdfacts/caspian-gull',idLabel:'BTO'}
     };
     return '<h3 id="'+headingId+'"><span class="notable-kicker">Field notes · '+esc(label)+'</span>Notable sightings <span class="notable-badge">eBird notable</span></h3>'+(rows.length?'<ul class="notable-stories">'+rows.slice(0,limit).map(g=>{
       const photo=typeof latestPhotos!=='undefined'?latestPhotos.get(g.latin):null;
@@ -338,8 +338,9 @@
       const note=context[g.latin];
       const picture=photo?'<figure class="notable-photo"><img src="'+esc(photo.smallImageUrl)+'" alt="'+esc(g.name)+' (illustrative species photograph)" width="200" height="160" loading="lazy" decoding="async"><details class="notable-credit"><summary>Photo credit</summary><p>'+esc(photo.attribution)+' · <a href="'+esc(photo.sourcePage)+'" target="_blank" rel="noreferrer">Original</a> · <a href="'+esc(photo.licenceUrl)+'" target="_blank" rel="noreferrer">'+esc(photo.licence)+'</a>. '+esc(photo.modifications||'')+'</p></details></figure>':'';
       const source=note?' <a class="notable-source" href="'+note.source+'" target="_blank" rel="noreferrer">BTO</a>':'';
+      const identification=note?.description?'<p class="notable-background"><strong>Identification:</strong> '+esc(note.description)+' <a class="notable-source" href="'+note.idSource+'" target="_blank" rel="noreferrer">'+note.idLabel+'</a></p>':'';
       const archiveText=archive?'<p class="notable-archive">'+Number(archive.records).toLocaleString('en-GB')+' historical borough observation record'+(Number(archive.records)===1?'':'s')+'.</p>':'';
-      return '<li class="notable-story'+(photo?' with-photo':'')+'">'+picture+'<div class="notable-story-copy"><p class="notable-meta"><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time> · '+locationLinksMarkup(g)+'</p><h4>'+birdNameMarkup(g.name)+'</h4>'+(note?'<p class="notable-background">'+esc(note.text)+source+'</p>':'')+archiveText+'</div></li>';
+      return '<li class="notable-story'+(photo?' with-photo':'')+'">'+picture+'<div class="notable-story-copy"><p class="notable-meta"><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time> · '+locationLinksMarkup(g)+'</p><h4>'+birdNameMarkup(g.name)+'</h4>'+(note?'<p class="notable-background">'+esc(note.text)+source+'</p>':'')+identification+archiveText+'</div></li>';
     }).join('')+'</ul>':'<p>No eBird-flagged notable reports in the available sample.</p>');
   }
   function renderSelectedNotables(){
