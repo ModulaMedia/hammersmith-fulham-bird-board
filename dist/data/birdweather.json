@@ -1,9 +1,9 @@
 {
   "source": "BirdWeather",
-  "updatedAt": "2026-12-21T13:31:46.813Z",
+  "updatedAt": "2026-12-21T13:48:50.884Z",
   "periodHours": 24,
   "confidenceThreshold": 0.7,
-  "recordCount": 171,
+  "recordCount": 176,
   "truncated": false,
   "stations": [
     {
@@ -15,6 +15,83 @@
     }
   ],
   "records": [
+    {
+      "id": "12885576738",
+      "species": "Eurasian Nuthatch",
+      "latin": "Sitta europaea",
+      "ebirdCode": "eurnut2",
+      "timestamp": "2026-12-21T13:47:13+00:00",
+      "confidence": 0.93,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "12885516385",
+      "species": "Eurasian Magpie",
+      "latin": "Pica pica",
+      "ebirdCode": "eurmag1",
+      "timestamp": "2026-12-21T13:43:38+00:00",
+      "confidence": 0.85,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "12885472539",
+      "species": "Eurasian Magpie",
+      "latin": "Pica pica",
+      "ebirdCode": "eurmag1",
+      "timestamp": "2026-12-21T13:41:44+00:00",
+      "confidence": 1,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "12885408959",
+      "species": "European Robin",
+      "latin": "Erithacus rubecula",
+      "ebirdCode": "eurrob1",
+      "timestamp": "2026-12-21T13:38:25+00:00",
+      "confidence": 0.79,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "12885382123",
+      "species": "Eurasian Nuthatch",
+      "latin": "Sitta europaea",
+      "ebirdCode": "eurnut2",
+      "timestamp": "2026-12-21T13:36:57+00:00",
+      "confidence": 0.83,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "12885365094",
+      "species": "Hooded Crow",
+      "latin": "Corvus cornix",
+      "ebirdCode": "hoocro1",
+      "timestamp": "2026-12-21T13:36:13+00:00",
+      "confidence": 0.74,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "12885316191",
+      "species": "Eurasian Magpie",
+      "latin": "Pica pica",
+      "ebirdCode": "eurmag1",
+      "timestamp": "2026-12-21T13:33:30+00:00",
+      "confidence": 0.84,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
     {
       "id": "12885243509",
       "species": "Eurasian Nuthatch",
@@ -1871,28 +1948,6 @@
       "timestamp": "2026-12-20T14:01:59+00:00",
       "confidence": 0.74,
       "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12869036275",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-20T13:47:20+00:00",
-      "confidence": 0.82,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868963003",
-      "species": "Black Woodpecker",
-      "latin": "Dryocopus martius",
-      "ebirdCode": "blawoo1",
-      "timestamp": "2026-12-20T13:43:24+00:00",
-      "confidence": 0.84,
-      "certainty": "very_likely",
       "station": "New BirdPi",
       "stationId": "30850"
     }
