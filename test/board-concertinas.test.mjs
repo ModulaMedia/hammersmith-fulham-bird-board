@@ -20,7 +20,7 @@ function environment() {
     markers.push(marker);return marker;
   }};
   const context=vm.createContext({L,console,Map,Number,String,Set,actualRecords:[],actualPeriod:{label:'Last 30 Days'},months:['January'],normalizeCommonName:name=>name,
-    birdweatherFeed:{records:[],stations:[]},
+    birdweatherFeed:{records:[],stations:[]},reportDate:x=>x,
     esc:value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
     speciesListMarkup:()=>'<ul><li>Public taxon</li></ul>',addSpeciesReport(entry,row){entry.reports++;entry.species.set(row.latin,{name:row.species});},
     localReports:{hotspots:[{locId:'L1',name:'Public Park',lat:51.49,lng:-.23},{locId:'L1',name:'Public Park',lat:51.49,lng:-.23},{locId:'L2',name:'Public Gardens',lat:51.50,lng:-.22}],records:[]},

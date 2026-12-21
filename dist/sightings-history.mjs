@@ -1,3 +1,4 @@
+import {formatReportDate} from './report-dates.mjs';
 import {validObservationDate,monthlyTotals} from './sightings-months.mjs';
 import {rollingPeriod,periodRecords,feedStatus} from './sightings-periods.mjs';
 import {sanitizeBoroughFeed} from './borough-hotspots.mjs';
@@ -7,7 +8,7 @@ export function setupSightingsHistory({feed,onSelect,available=true,now}) {
   async function choose(id){
     const clock=now||new Date(),token=++request,period=rollingPeriod(id,clock);
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===id)));
-    label.textContent=`${period.start} – ${period.end} · Europe/London`;
+    label.textContent=`${formatReportDate(period.start,{now:clock})} – ${formatReportDate(period.end,{now:clock})} · Europe/London`;
     status.textContent='Loading collected sightings…';
     onSelect({period,feed:{...feed,records:[]},loading:true});
     const missing=[],archives=await Promise.all(period.months.map(async month=>{
@@ -22,7 +23,7 @@ export function setupSightingsHistory({feed,onSelect,available=true,now}) {
     if(token!==request)return;
     const records=periodRecords(period,archives,sanitizeBoroughFeed(feed).records),totals=monthlyTotals(records);
     const unavailable=!available&&!records.length&&missing.length===period.months.length;
-    status.textContent=`${feedStatus(feed,available,clock)} ${globalThis.navigator?.onLine===false?'Offline: cached records may be out of date. ':''}Partial collected coverage, not a complete eBird census. ${missing.length?`Archives unavailable for ${missing.sort().join(', ')}; retained feed records are used where available. `:''}${totals.reports} collected reports · ${totals.species} species${totals.lastRecorded?` · latest observation ${totals.lastRecorded}`:''}. BirdWeather remains a separate recent-detections feed; WWT is outside the borough.`;
+    status.textContent=`${feedStatus(feed,available,clock)} ${globalThis.navigator?.onLine===false?'Offline: cached records may be out of date. ':''}Partial collected coverage, not a complete eBird census. ${missing.length?`Archives unavailable for ${missing.sort().join(', ')}; retained feed records are used where available. `:''}${totals.reports} collected reports · ${totals.species} species${totals.lastRecorded?` · latest observation ${formatReportDate(totals.lastRecorded,{now:clock})}`:''}. BirdWeather remains a separate recent-detections feed; WWT is outside the borough.`;
     onSelect({period,feed:{...feed,records},totals,unavailable});
   }
   buttons.forEach(button=>button.addEventListener('click',()=>choose(button.dataset.period)));

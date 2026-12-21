@@ -56,7 +56,7 @@ function normalizeCommonName(name, latin = '') {
 }
 
 const polygons = coordinatesFromBoundary(await getJson(boundaryUrl));
-// Discover hotspots with recent activity near the borough, then keep only
+// Discover the complete eBird directory near the borough, then keep only
 // hotspots whose mapped coordinates fall inside the exact borough boundary.
 // Query each hotspot's location feed so multiple checklists/reports are retained;
 // the nearby geo endpoint returns only the latest report per species.
@@ -65,7 +65,7 @@ const hotspotUrl = new URL(`${apiRoot}/ref/hotspot/geo`);
 hotspotUrl.search = new URLSearchParams({lat: '51.49', lng: '-0.23', dist: '10', back: '30', fmt: 'json'});
 const nearbyHotspots = await getJson(hotspotUrl, headers);
 // Also look up configured hotspots without the recent-activity filter so the
-// target location is queried even when its last checklist was more than 30 days ago.
+// map keeps verified public eBird entries even if their last reports were older than 30 days.
 const allHotspotUrl = new URL(`${apiRoot}/ref/hotspot/geo`);
 allHotspotUrl.search = new URLSearchParams({lat: '51.49', lng: '-0.23', dist: '10', fmt: 'json'});
 const allNearbyHotspots = await getJson(allHotspotUrl, headers);
@@ -73,10 +73,14 @@ const recentHotspotIds = new Set(nearbyHotspots.map(h => h.locId));
 const hotspotCandidates = new Map([...requiredBoroughHotspots, ...allNearbyHotspots, ...nearbyHotspots].map(h => [h.locId, h]));
 const boroughHotspots = [...hotspotCandidates.values()].filter(h => {
   const name = String(h.name || h.locName || '');
-  return h.locId && !isExcludedBoroughLocation(h) && Number.isFinite(Number(h.lat)) && Number.isFinite(Number(h.lng)) && inBorough(Number(h.lng), Number(h.lat), polygons) && (recentHotspotIds.has(h.locId) || requiredBoroughHotspots.some(required => required.locId === h.locId) || explicitlyIncludedHotspotNames.has(name));
+  return h.locId && !isExcludedBoroughLocation(h) && Number.isFinite(Number(h.lat)) && Number.isFinite(Number(h.lng)) && inBorough(Number(h.lng), Number(h.lat), polygons);
 });
 
 const boroughHotspotIds = new Set(boroughHotspots.map(hotspot => hotspot.locId));
+const reportingHotspots = boroughHotspots.filter(h=>recentHotspotIds.has(h.locId) ||
+  requiredBoroughHotspots.some(required=>required.locId===h.locId) ||
+  explicitlyIncludedHotspotNames.has(String(h.name||h.locName||'')));
+
 // Tile the borough with overlapping small-radius requests. The nearby endpoint
 // returns only the latest observation of each species in each search area, so
 // several centres reduce the chance that an outside-borough report hides a local one.
@@ -106,7 +110,7 @@ async function mapLimit(items, limit, callback) {
   return output;
 }
 
-const hotspotResults = await mapLimit(boroughHotspots, 2, async hotspot => {
+const hotspotResults = await mapLimit(reportingHotspots, 2, async hotspot => {
   const params = new URLSearchParams({back: '30', includeProvisional: 'false', maxResults: '10000', detail: 'full'});
   const observationsUrl = new URL(`${apiRoot}/data/obs/${encodeURIComponent(hotspot.locId)}/recent`);
   observationsUrl.search = params;
@@ -120,7 +124,7 @@ const hotspotResults = await mapLimit(boroughHotspots, 2, async hotspot => {
   return {observations, notableKeys};
 });
 const observations = hotspotResults.flatMap(result => result.observations);
-const notableByLocation = new Map(boroughHotspots.map((hotspot, index) => [hotspot.locId, hotspotResults[index].notableKeys]));
+const notableByLocation = new Map(reportingHotspots.map((hotspot, index) => [hotspot.locId, hotspotResults[index].notableKeys]));
 
 const fs = await import('node:fs/promises');
 let feed;
@@ -172,8 +176,10 @@ const hotspotDirectory = boroughHotspots.map(hotspot => ({
   locId: hotspot.locId,
   name: hotspot.name || hotspot.locName || 'eBird hotspot',
   lat: Number(hotspot.lat),
-  lng: Number(hotspot.lng)
+  lng: Number(hotspot.lng),
+  lastReported: /^\d{4}-\d{2}-\d{2}$/.test(String(hotspot.latestObsDt||hotspot.lastObsDt||'').slice(0,10)) ? String(hotspot.latestObsDt||hotspot.lastObsDt).slice(0,10) : null,
+  recent30Days: recentHotspotIds.has(hotspot.locId)
 }));
 feed = sanitizeBoroughFeed({source: 'eBird', updatedAt: new Date().toISOString(), hotspots: hotspotDirectory, records, lastRunNewReports: accepted + acceptedNearby, lastRunNewNearbyReports: acceptedNearby, lastRunNearbyCandidates: nearbyObservations.length});
 await fs.writeFile(outputPath, `${JSON.stringify(feed, null, 2)}\n`);
-console.log(`Saved ${records.length} retained reports: ${accepted} new hotspot reports from ${boroughHotspots.length} borough hotspots and ${acceptedNearby} recent reports from other mapped in-borough locations.`);
+console.log(`Saved ${records.length} retained reports: ${accepted} new hotspot reports from ${reportingHotspots.length} recently active/required borough hotspots; directory has ${boroughHotspots.length} verified locations and ${acceptedNearby} recent reports from other mapped in-borough locations.`);

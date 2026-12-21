@@ -94,3 +94,11 @@ Sources and TV mode are in the More menu. Only the selected view is shown;
 the older panel links remain compatible, and back/forward navigation restores
 the selected section. Existing map hotspot and ranking details remain usable
 within their own views.
+
+The public map keeps every verified eBird hotspot whose mapped point is inside
+the borough, including locations without a report in the past 30 days. Only
+recent or explicitly required hotspots are queried for recent observations,
+so inactive directory entries add no unnecessary observation requests. The map
+distinguishes active reports, no reports in the selected period, district or
+river-reach markers, and restricted or check-access sites. Last eBird report
+dates are directory metadata, not evidence of continuous bird presence.

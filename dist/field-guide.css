@@ -1,0 +1,177 @@
+/* H&F field guide: a warm paper canvas, pine-green type and a restrained
+   ochre accent reserved for automated sound detections. No third-party fonts. */
+:root{
+  color-scheme:light;
+  --field-paper:#f6f5ef;--field-card:#fffefa;--field-ink:#25332c;
+  --field-pine:#245741;--field-muted:#53645a;--field-line:#dce1d6;
+  --field-tint:#e7eee3;--field-ochre:#80531d;--field-ochre-tint:#f4ead8;
+  --brand-green:var(--field-pine);--paper:var(--field-paper);
+  --ink:var(--field-ink);--muted:var(--field-muted);--amber:var(--field-ochre);
+  --white:var(--field-ink);--blue:var(--field-pine);--green:var(--field-pine);
+}
+html:not(.tv-mode) body{background:var(--field-paper);color:var(--field-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.55}
+html:not(.tv-mode) .shell{max-width:1270px;padding:clamp(16px,3vw,36px)}
+html:not(.tv-mode) .hero{background:transparent;color:var(--field-ink);margin:0 0 20px;padding:0;gap:16px;align-items:center}
+html:not(.tv-mode) .brand-lockup{gap:14px}
+html:not(.tv-mode) .brand-logo{width:64px;height:64px;object-fit:contain}
+html:not(.tv-mode) .hero h1{margin:1px 0;color:var(--field-pine);text-transform:none;letter-spacing:-.045em;font:700 clamp(1.7rem,3vw,2.55rem)/1.12 Georgia,"Times New Roman",serif}
+html:not(.tv-mode) .brand-place{color:var(--field-muted);font-size:.72rem;letter-spacing:.08em}
+html:not(.tv-mode) .hero-copy{color:var(--field-muted);font-size:.88rem;margin-top:4px}
+html:not(.tv-mode) .utility-menu>summary,html:not(.tv-mode) .hero .install-button{background:var(--field-card);color:var(--field-pine);border:1px solid var(--field-line);min-height:44px;border-radius:7px;font-weight:650}
+html:not(.tv-mode) .utility-links{background:var(--field-card);border:1px solid var(--field-line)}
+html:not(.tv-mode) .utility-links a,html:not(.tv-mode) .utility-links button{background:var(--field-card);color:var(--field-pine)}
+html:not(.tv-mode) .utility-links a:hover,html:not(.tv-mode) .utility-links button:hover{background:var(--field-tint)}
+html:not(.tv-mode) .app-nav{background:var(--field-card);border:1px solid var(--field-line);border-radius:11px;padding:5px;gap:4px;box-shadow:0 3px 15px #28392c09;margin-bottom:27px}
+html:not(.tv-mode) .app-nav a{color:var(--field-muted);font-weight:650;border-radius:7px}
+html:not(.tv-mode) .app-nav a[aria-current=page]{background:var(--field-tint);color:var(--field-pine);font-weight:750;box-shadow:inset 0 -2px 0 var(--field-pine)}
+html:not(.tv-mode) .app-nav a:hover{background:#eef1e8;color:var(--field-pine)}
+html:not(.tv-mode) .app-nav a[aria-current=page]:hover{background:var(--field-tint)}
+html:not(.tv-mode) .explore-subnav{margin-bottom:20px}
+html:not(.tv-mode) .explore-subnav a{background:transparent;border:1px solid var(--field-line);color:var(--field-pine);border-radius:7px;font-weight:650}
+html:not(.tv-mode) .explore-subnav a[aria-current=page]{background:var(--field-tint);border-color:var(--field-pine);font-weight:750}
+html:not(.tv-mode) .latest-overview{background:none;border:0;border-radius:0;margin:0 0 24px;padding:0}
+html:not(.tv-mode) .latest-overview .eyebrow{color:var(--field-pine);font-size:.71rem;letter-spacing:.1em;font-weight:700}
+html:not(.tv-mode) .latest-overview h2,html:not(.tv-mode) .view-heading,html:not(.tv-mode) .seasonal-explorer h2,html:not(.tv-mode) .board-head h2{font:700 clamp(1.75rem,3vw,2.35rem)/1.18 Georgia,"Times New Roman",serif;color:var(--field-pine);text-transform:none;letter-spacing:-.025em}
+html:not(.tv-mode) .latest-overview h2{margin:4px 0 10px}
+html:not(.tv-mode) #latest-status{font-size:.87rem;color:var(--field-muted);max-width:90ch;line-height:1.6;margin:0 0 20px}
+html:not(.tv-mode) .dashboard-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+html:not(.tv-mode) .dashboard-summary .stat-tile{border:1px solid var(--field-line);border-radius:10px;padding:16px 18px;background:var(--field-card);min-width:0;box-shadow:0 2px 8px #28392c04}
+html:not(.tv-mode) .stat-tile strong{display:block;color:var(--field-pine);font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(1.8rem,3.1vw,2.5rem);line-height:1.25;margin:2px 0 5px}
+html:not(.tv-mode) .stat-tile span{font-size:.78rem;color:var(--field-muted);line-height:1.3;text-transform:none;letter-spacing:0;overflow-wrap:normal}
+html:not(.tv-mode) .stat-tile .stat-label{display:block;text-transform:uppercase;letter-spacing:.075em;font-weight:700;color:var(--field-pine);font-size:.67rem}
+html:not(.tv-mode) .latest-sightings{gap:12px;margin:0 0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+html:not(.tv-mode) .latest-report{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:14px;background:var(--field-card);border:1px solid var(--field-line);border-radius:12px;padding:13px;color:var(--field-ink);min-width:0}
+html:not(.tv-mode) .sighting-photo{margin:0;width:88px;height:88px;border-radius:8px;overflow:hidden;background:var(--field-tint)}
+html:not(.tv-mode) .sighting-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+html:not(.tv-mode) .sighting-photo-empty{display:grid;place-items:center}
+html:not(.tv-mode) .sighting-photo-empty img{width:45px;height:45px;object-fit:contain;opacity:.7}
+html:not(.tv-mode) .latest-report .sighting-identity,html:not(.tv-mode) .latest-report .sighting-detail{min-width:0}
+html:not(.tv-mode) .sighting-identity .bird-species-trigger,html:not(.tv-mode) .sighting-identity .bird-detail-link{font-weight:700;font-size:.97rem;color:var(--field-pine);text-decoration:none;text-transform:none;letter-spacing:0;overflow-wrap:normal}
+html:not(.tv-mode) .sighting-identity .bird-species-trigger:hover,html:not(.tv-mode) .sighting-identity .bird-detail-link:hover{text-decoration:underline}
+html:not(.tv-mode) .sighting-identity .latin{font-style:italic;font-family:Georgia,"Times New Roman",serif;line-height:1.35;font-size:.78rem;color:var(--field-muted);margin-top:4px}
+html:not(.tv-mode) .sighting-detail{border-left:1px solid var(--field-line);padding-left:12px}
+html:not(.tv-mode) .sighting-detail time{font-weight:700;font-size:.86rem;color:var(--field-ink);line-height:1.35;display:block;margin:0 0 3px}
+html:not(.tv-mode) .sighting-detail span{font-size:.78rem;color:var(--field-muted);line-height:1.35}
+html:not(.tv-mode) .report-notable{display:inline-block;color:var(--field-ochre);font-weight:700;margin-top:4px;font-size:.68rem}
+html:not(.tv-mode) .photo-note{color:var(--field-muted);font-size:.75rem;margin:0 0 3px}
+html:not(.tv-mode) .latest-photo-credits{font-size:.78rem;color:var(--field-muted);margin:0 0 16px}
+html:not(.tv-mode) .latest-photo-credits summary{cursor:pointer;width:max-content;color:var(--field-pine);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+html:not(.tv-mode) .latest-photo-credits li{margin:6px 0;overflow-wrap:anywhere}
+#latest-photo-note[hidden],#latest-photo-credits[hidden]{display:none!important}
+html:not(.tv-mode) .overview-cta{background:var(--field-pine);border:0;color:white!important;border-radius:7px;padding:10px 17px;text-decoration:none;font-weight:700;margin:4px 0 12px;min-height:44px}
+html:not(.tv-mode) .overview-cta:hover{background:#193d2d}
+html:not(.tv-mode) .app-view:not(.latest-overview){background:var(--field-card)!important;border:1px solid var(--field-line)!important;border-radius:12px;color:var(--field-ink);box-shadow:none}
+html:not(.tv-mode) .view-heading{padding:21px 22px 8px;font-size:clamp(1.5rem,2.6vw,2rem)}
+html:not(.tv-mode) .accordion-intro{font-size:.87rem;line-height:1.6;padding:15px 22px;color:var(--field-muted);margin:0}
+html:not(.tv-mode) #panel-sightings .board-head,html:not(.tv-mode) #panel-birdweather .board-head{background:var(--field-tint);color:var(--field-pine);border:0;min-height:auto;padding:18px 21px}
+html:not(.tv-mode) #panel-birdweather .board-head{background:var(--field-ochre-tint);color:var(--field-ochre)}
+html:not(.tv-mode) #panel-birdweather .board-head h2{color:var(--field-ochre)}
+html:not(.tv-mode) #panel-sightings .board-head p,html:not(.tv-mode) #panel-birdweather .board-head p{color:var(--field-muted);text-transform:none;letter-spacing:0;font-size:.8rem}
+html:not(.tv-mode) .board-head .board-icon{background:transparent;color:var(--field-pine);border:1px solid #afc0ad;width:44px;height:44px;font-size:1.35rem}
+html:not(.tv-mode) #panel-birdweather .board-icon{border-color:#d3b98d;color:var(--field-ochre)}
+html:not(.tv-mode) .sightings{background:var(--field-card)}
+html:not(.tv-mode) .gridhead{background:#edf0e8;color:var(--field-pine);font-size:.73rem;font-weight:650;text-transform:none;letter-spacing:0;border-bottom:1px solid var(--field-line);text-shadow:none}
+html:not(.tv-mode) .sightings .sighting-row,html:not(.tv-mode) #panel-sightings .sighting-row,html:not(.tv-mode) #panel-birdweather .sighting-row{background:var(--field-card);border-bottom:1px solid var(--field-line);font-size:.88rem;padding:13px 15px}
+html:not(.tv-mode) .sightings .species{font-weight:650;text-transform:none;letter-spacing:0;color:var(--field-ink)}
+html:not(.tv-mode) .sightings .latin{font-family:Georgia,"Times New Roman",serif;color:var(--field-muted);font-size:.76rem}
+html:not(.tv-mode) .sightings .actual{color:var(--field-muted);font-size:.8rem}
+html:not(.tv-mode) .birdweather-row .confidence,html:not(.tv-mode) .acoustic-flag{color:var(--field-ochre)}
+html:not(.tv-mode) .birdweather-note{background:#f8f0df;border-left:3px solid #a27b36;color:#573a18;font-size:.8rem;margin:12px 15px}
+html:not(.tv-mode) .birdweather-meta{color:var(--field-muted);font-size:.8rem;margin:10px 15px}
+html:not(.tv-mode) #sightings-period-controls{border:0;background:var(--field-card);margin:0;padding:18px}
+html:not(.tv-mode) .sightings-periods button{border-color:var(--field-line);background:var(--field-card);color:var(--field-pine);font-weight:650}
+html:not(.tv-mode) .sightings-periods button[aria-pressed=true]{background:var(--field-pine);color:white;border-color:var(--field-pine)}
+html:not(.tv-mode) #panel-hotspots .hotspot-totals,html:not(.tv-mode) #panel-contributors .observer-summary{background:var(--field-card);color:var(--field-ink)}
+html:not(.tv-mode) .hotspot-map-wrap,html:not(.tv-mode) .hotspot-map-title{background:var(--field-tint);color:var(--field-pine);border-color:var(--field-line)}
+html:not(.tv-mode) .hotspot-map-wrap{border-radius:9px;overflow:hidden}
+html:not(.tv-mode) .hotspot-map-title{font-size:.9rem;text-transform:none;letter-spacing:0;font-weight:700}
+html:not(.tv-mode) .hotspot-map-help{color:var(--field-muted);padding:0 12px}
+html:not(.tv-mode) .hotspot-overview-item{border:1px solid var(--field-line);background:var(--field-card);color:var(--field-ink);border-radius:8px}
+html:not(.tv-mode) #panel-hotspots .entity-board,html:not(.tv-mode) #panel-contributors .entity-board{background:var(--field-card);border:1px solid var(--field-line)}
+html:not(.tv-mode) #panel-contributors .view-heading,html:not(.tv-mode) #panel-contributors .entity-board-name,html:not(.tv-mode) #panel-contributors .entity-board-meta,html:not(.tv-mode) #panel-contributors .species-list-count,html:not(.tv-mode) #panel-contributors .latin,html:not(.tv-mode) #panel-contributors .species-list li{color:var(--field-ink)}
+html:not(.tv-mode) #panel-contributors .entity-board>summary,html:not(.tv-mode) #panel-contributors .species-list li{background:var(--field-card);border-color:var(--field-line)}
+html:not(.tv-mode) #panel-contributors .bird-species-trigger{color:var(--field-pine)}
+html:not(.tv-mode) .rankings-content,html:not(.tv-mode) .seasonal-explorer{padding:20px}
+html:not(.tv-mode) .rankings-view,html:not(.tv-mode) .rankings-view>summary,html:not(.tv-mode) .rankings-overview>div,html:not(.tv-mode) .rankings-table th{background:var(--field-tint);color:var(--field-pine);border-color:var(--field-line)}
+html:not(.tv-mode) .rankings-table th,html:not(.tv-mode) .rankings-table td,html:not(.tv-mode) .seasonal-table th,html:not(.tv-mode) .seasonal-table td{border-color:var(--field-line)}
+html:not(.tv-mode) .rankings-table tbody tr:nth-child(even){background:#f5f6f0}
+html:not(.tv-mode) .rankings-table td{background:transparent}
+html:not(.tv-mode) .archive-patterns{padding:12px;background:var(--field-card);color:var(--field-ink)}
+html:not(.tv-mode) .archive-pattern-title{font:700 1.1rem Georgia,"Times New Roman",serif;color:var(--field-pine)}
+html:not(.tv-mode) .archive-row{padding:11px 13px;border-bottom:1px solid var(--field-line);color:var(--field-ink)}
+html:not(.tv-mode) .archive-row .species{text-transform:none;color:var(--field-ink)}
+html:not(.tv-mode) .archive-row:nth-child(even){background:#f5f6f0}
+html:not(.tv-mode) .archive-row .latin,html:not(.tv-mode) .archive-record-count,html:not(.tv-mode) .archive-last-recorded{color:var(--field-muted)}
+html:not(.tv-mode) .bird-card{background:var(--field-card);color:var(--field-ink);border:1px solid var(--field-line);border-radius:12px}
+html:not(.tv-mode) .bird-card h2,html:not(.tv-mode) .bird-card h3{color:var(--field-pine);font-family:Georgia,"Times New Roman",serif}
+html:not(.tv-mode) .bird-card p,html:not(.tv-mode) .bird-card dt,html:not(.tv-mode) .bird-card dd{color:var(--field-ink)}
+html:not(.tv-mode) .bird-card a{color:var(--field-pine)}
+html:not(.tv-mode) .bird-card-close{background:var(--field-pine);color:#fff;border:0;border-radius:6px}
+html:not(.tv-mode) .bird-card-photo{background:#eef0e7;border-radius:8px;overflow:hidden}
+html:not(.tv-mode) .bird-reports,html:not(.tv-mode) .card-seasonality{background:var(--field-card);color:var(--field-ink);border-color:var(--field-line)}
+html:not(.tv-mode) .bird-card [hidden]{display:none!important}
+/* The separate complete species list shares the same visual language. */
+body.species-page{background:var(--field-paper);color:var(--field-ink)}
+body.species-page main{max-width:1270px;padding:clamp(16px,3vw,36px)}
+body.species-page h1{font:700 clamp(1.8rem,3vw,2.5rem)/1.2 Georgia,"Times New Roman",serif;color:var(--field-pine);margin:16px 0 8px}
+body.species-page p,body.species-page small{color:var(--field-muted)}
+body.species-page a{color:var(--field-pine)}
+body.species-page .listing-controls input,body.species-page .listing-controls select,body.species-page .listing-controls button{background:var(--field-card);border:1px solid var(--field-line);border-radius:6px;color:var(--field-ink)}
+body.species-page .listing-controls button{background:var(--field-pine);color:white;font-weight:700}
+body.species-page table{background:var(--field-card);color:var(--field-ink)}
+body.species-page th{background:var(--field-tint);color:var(--field-pine)}
+body.species-page th,body.species-page td{border-color:var(--field-line)}
+body.species-page tr:nth-child(even){background:#f6f7f1}
+body.species-page .listing-photo{background:var(--field-tint);border-radius:7px;object-fit:cover}
+body.species-page .listing-no-photo{color:var(--field-muted)}
+body.species-page .bird-card{font-family:inherit}
+@media(max-width:900px){
+ html:not(.tv-mode) .latest-report{grid-template-columns:72px minmax(0,1fr);gap:8px 12px;padding:12px;align-items:start}
+ html:not(.tv-mode) .sighting-photo{width:72px;height:84px;grid-column:1;grid-row:1/span 2;align-self:center}
+ html:not(.tv-mode) .sighting-identity{grid-column:2;grid-row:1}
+ html:not(.tv-mode) .sighting-detail{grid-column:2;grid-row:2;border-left:0;padding:0}
+}
+@media(max-width:760px){
+ html:not(.tv-mode) .shell{padding:16px 14px calc(94px + env(safe-area-inset-bottom,0px))}
+ html:not(.tv-mode) .hero{grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;margin:0 0 22px}
+ html:not(.tv-mode) .hero .brand-lockup{gap:10px}
+ html:not(.tv-mode) .brand-logo{width:45px;height:45px}
+ html:not(.tv-mode) .hero h1{font-size:clamp(1.25rem,5vw,1.7rem);letter-spacing:-.04em}
+ html:not(.tv-mode) .brand-place{font-size:.59rem;letter-spacing:.035em}
+ html:not(.tv-mode) .hero-copy{font-size:.75rem;line-height:1.35}
+ html:not(.tv-mode) .hero .controls{align-self:start;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+ html:not(.tv-mode) .utility-menu>summary,html:not(.tv-mode) .hero .install-button{font-size:.75rem;padding:8px 9px;min-height:38px;white-space:nowrap}
+ html:not(.tv-mode) .app-nav{bottom:0;left:0;right:0;top:auto;position:fixed;border-radius:0;border:0;border-top:1px solid var(--field-line);margin:0;padding:5px max(4px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));gap:2px;background:var(--field-card);box-shadow:0 -4px 15px #28392c12}
+ html:not(.tv-mode) .app-nav a{font-size:clamp(.61rem,2.5vw,.72rem);line-height:1.2;min-height:58px;gap:4px;padding:6px 1px;border-radius:7px}
+ html:not(.tv-mode) .app-nav a[aria-current=page]{box-shadow:none}
+ html:not(.tv-mode) .latest-overview h2{font-size:1.85rem}
+ html:not(.tv-mode) #latest-status{font-size:.78rem;margin-bottom:14px}
+ html:not(.tv-mode) .dashboard-summary{gap:6px;margin-bottom:16px}
+ html:not(.tv-mode) .dashboard-summary .stat-tile{padding:11px 9px;border-radius:8px}
+ html:not(.tv-mode) .stat-tile strong{font-size:1.65rem}
+ html:not(.tv-mode) .stat-tile .stat-label{font-size:.6rem;letter-spacing:.045em}
+ html:not(.tv-mode) .stat-tile span{font-size:.65rem;line-height:1.3}
+ html:not(.tv-mode) .latest-sightings{grid-template-columns:1fr;gap:9px}
+ html:not(.tv-mode) .latest-report{padding:11px;grid-template-columns:80px minmax(0,1fr);gap:5px 12px}
+ html:not(.tv-mode) .sighting-photo{width:80px;height:89px}
+ html:not(.tv-mode) .sighting-identity .bird-species-trigger,html:not(.tv-mode) .sighting-identity .bird-detail-link{font-size:.95rem}
+ html:not(.tv-mode) .sighting-detail time,html:not(.tv-mode) .sighting-detail span{display:inline;font-size:.75rem}
+ html:not(.tv-mode) .sighting-detail time:after{content:' · ';font-weight:400;color:var(--field-muted)}
+ html:not(.tv-mode) .view-heading{padding:16px 14px 5px}
+ html:not(.tv-mode) .accordion-intro{padding:12px 14px}
+ html:not(.tv-mode) .rankings-content,html:not(.tv-mode) .seasonal-explorer{padding:14px}
+ html:not(.tv-mode) .stat-tile strong{margin-bottom:2px}
+ html:not(.tv-mode) .bird-card{border-radius:0}
+}
+@media(max-width:350px){
+ html:not(.tv-mode) .hero{grid-template-columns:1fr;gap:8px}
+ html:not(.tv-mode) .hero .controls{flex-direction:row;justify-content:flex-end}
+ html:not(.tv-mode) .latest-report{grid-template-columns:70px minmax(0,1fr);gap:5px 10px}
+ html:not(.tv-mode) .sighting-photo{width:70px;height:82px}
+}
+
+html:not(.tv-mode) .sighting-row>div::before{color:var(--field-muted)!important;font-weight:650;text-transform:none;letter-spacing:.025em;font-size:.67rem}
+.hotspot-kind{display:block;font-size:.68rem;font-weight:400;color:var(--field-muted);text-transform:none}
+.hotspot-last-date{color:var(--field-muted);font-size:.78rem;padding:6px 12px;margin:0}
+.hotspot-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.hotspot-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
