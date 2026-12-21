@@ -1,9 +1,9 @@
 {
   "source": "BirdWeather",
-  "updatedAt": "2026-12-21T12:57:52.626Z",
+  "updatedAt": "2026-12-21T13:16:51.189Z",
   "periodHours": 24,
   "confidenceThreshold": 0.7,
-  "recordCount": 178,
+  "recordCount": 171,
   "truncated": false,
   "stations": [
     {
@@ -1892,83 +1892,6 @@
       "ebirdCode": "misthr1",
       "timestamp": "2026-12-20T13:28:04+00:00",
       "confidence": 0.75,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868362204",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-20T13:12:46+00:00",
-      "confidence": 0.8,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868323132",
-      "species": "Rose-ringed Parakeet",
-      "latin": "Psittacula krameri",
-      "ebirdCode": "rorpar",
-      "timestamp": "2026-12-20T13:10:45+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868303890",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-20T13:09:46+00:00",
-      "confidence": 0.77,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868285661",
-      "species": "Rose-ringed Parakeet",
-      "latin": "Psittacula krameri",
-      "ebirdCode": "rorpar",
-      "timestamp": "2026-12-20T13:08:46+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868272328",
-      "species": "Rose-ringed Parakeet",
-      "latin": "Psittacula krameri",
-      "ebirdCode": "rorpar",
-      "timestamp": "2026-12-20T13:08:05+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868256359",
-      "species": "Rose-ringed Parakeet",
-      "latin": "Psittacula krameri",
-      "ebirdCode": "rorpar",
-      "timestamp": "2026-12-20T13:07:15+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868171700",
-      "species": "European Robin",
-      "latin": "Erithacus rubecula",
-      "ebirdCode": "eurrob1",
-      "timestamp": "2026-12-20T13:03:08+00:00",
-      "confidence": 0.79,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
