@@ -15,7 +15,7 @@
         "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
         "firstObservationDate": "2026-09-10",
         "lastObservationDate": "2026-09-28",
-        "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
+        "sourceFeedUpdatedAt": "2026-12-21T13:31:44.778Z"
       }
     },
     {
@@ -29,7 +29,7 @@
         "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
         "firstObservationDate": "2026-10-03",
         "lastObservationDate": "2026-10-30",
-        "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
+        "sourceFeedUpdatedAt": "2026-12-21T13:31:44.778Z"
       }
     },
     {
@@ -43,7 +43,7 @@
         "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
         "firstObservationDate": "2026-11-02",
         "lastObservationDate": "2026-11-28",
-        "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
+        "sourceFeedUpdatedAt": "2026-12-21T13:31:44.778Z"
       }
     },
     {
@@ -57,7 +57,7 @@
         "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
         "firstObservationDate": "2026-12-07",
         "lastObservationDate": "2026-12-13",
-        "sourceFeedUpdatedAt": "2026-12-14T22:57:51.874Z"
+        "sourceFeedUpdatedAt": "2026-12-21T13:31:44.778Z"
       }
     }
   ]

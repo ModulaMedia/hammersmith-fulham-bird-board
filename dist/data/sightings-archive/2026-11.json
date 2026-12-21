@@ -8,7 +8,7 @@
     "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
     "firstObservationDate": "2026-11-02",
     "lastObservationDate": "2026-11-28",
-    "sourceFeedUpdatedAt": "2026-11-29T14:24:43.929Z"
+    "sourceFeedUpdatedAt": "2026-12-21T13:31:44.778Z"
   },
   "totals": {
     "reports": 104,
@@ -18,16 +18,82 @@
   },
   "hotspots": [
     {
+      "locId": "L12105007",
+      "name": "River Thames from Putney Bridge to Battersea Bridge",
+      "lat": 51.4653204,
+      "lng": -0.1870681
+    },
+    {
+      "locId": "L12105133",
+      "name": "Bayonne Park",
+      "lat": 51.4851384,
+      "lng": -0.2150618
+    },
+    {
+      "locId": "L12105211",
+      "name": "Charing Cross Hospital",
+      "lat": 51.4860336,
+      "lng": -0.2196558
+    },
+    {
+      "locId": "L12105224",
+      "name": "Chelsea Harbour",
+      "lat": 51.4752123,
+      "lng": -0.1809558
+    },
+    {
+      "locId": "L12105266",
+      "name": "Chiswick (LBC District)",
+      "lat": 51.4918177,
+      "lng": -0.2453629
+    },
+    {
+      "locId": "L12105287",
+      "name": "College Park (LBC District)",
+      "lat": 51.5321349,
+      "lng": -0.2351611
+    },
+    {
+      "locId": "L12105373",
+      "name": "Crabtree Wharf",
+      "lat": 51.4820236,
+      "lng": -0.223605
+    },
+    {
       "locId": "L12105508",
       "name": "East Acton (LBC District)",
       "lat": 51.5142239,
       "lng": -0.248918
     },
     {
+      "locId": "L12105691",
+      "name": "Fulham (LBC District)",
+      "lat": 51.4784064,
+      "lng": -0.2071689
+    },
+    {
+      "locId": "L12105692",
+      "name": "Fulham Football Club",
+      "lat": 51.4749381,
+      "lng": -0.2211784
+    },
+    {
       "locId": "L12105744",
       "name": "Fulham Old Cemetery",
       "lat": 51.4803986,
       "lng": -0.215731
+    },
+    {
+      "locId": "L12105745",
+      "name": "Fulham Palace",
+      "lat": 51.4700716,
+      "lng": -0.2153402
+    },
+    {
+      "locId": "L12105746",
+      "name": "Fulham Palace Meadow Allotments",
+      "lat": 51.4709309,
+      "lng": -0.2134558
     },
     {
       "locId": "L12105747",
@@ -42,10 +108,76 @@
       "lng": -0.2331551
     },
     {
+      "locId": "L12105979",
+      "name": "Normand Park",
+      "lat": 51.484777,
+      "lng": -0.2067876
+    },
+    {
+      "locId": "L12106055",
+      "name": "Lillie Road Recreation Ground",
+      "lat": 51.4825989,
+      "lng": -0.2174091
+    },
+    {
+      "locId": "L12106106",
+      "name": "Old Oak Common (LBC District)",
+      "lat": 51.527543,
+      "lng": -0.2445544
+    },
+    {
       "locId": "L12106160",
       "name": "Hammersmith (LBC District)",
       "lat": 51.4924127,
       "lng": -0.2251701
+    },
+    {
+      "locId": "L12106163",
+      "name": "Hammersmith Park",
+      "lat": 51.5101311,
+      "lng": -0.2280927
+    },
+    {
+      "locId": "L12106463",
+      "name": "Phoenix School Farm",
+      "lat": 51.5120477,
+      "lng": -0.2356356
+    },
+    {
+      "locId": "L12106783",
+      "name": "Hurlingham Park",
+      "lat": 51.4692658,
+      "lng": -0.2012954
+    },
+    {
+      "locId": "L12106898",
+      "name": "Bishop's Park (Fulham)",
+      "lat": 51.47221,
+      "lng": -0.2185833
+    },
+    {
+      "locId": "L12107390",
+      "name": "West Brompton (LBC District)",
+      "lat": 51.4865578,
+      "lng": -0.1951464
+    },
+    {
+      "locId": "L12107410",
+      "name": "West Kensington (LBC District)",
+      "lat": 51.4912288,
+      "lng": -0.2064873
+    },
+    {
+      "locId": "L12107515",
+      "name": "Wormholt Park",
+      "lat": 51.5107328,
+      "lng": -0.2374219
+    },
+    {
+      "locId": "L12107670",
+      "name": "Sands End (LBC District)",
+      "lat": 51.4756164,
+      "lng": -0.185497
     },
     {
       "locId": "L12107769",
@@ -60,6 +192,12 @@
       "lng": -0.2379227
     },
     {
+      "locId": "L2058120",
+      "name": "Wormwood Scrubs LNR--Chats Paddock",
+      "lat": 51.5227232,
+      "lng": -0.2438879
+    },
+    {
       "locId": "L21101281",
       "name": "Shepherd's Bush Green",
       "lat": 51.503901,
@@ -70,6 +208,24 @@
       "name": "Hammersmith Cemetery / Magravine Cemetery",
       "lat": 51.4888122,
       "lng": -0.2159876
+    },
+    {
+      "locId": "L4602705",
+      "name": "Little Wormwood Scrubs",
+      "lat": 51.5227298,
+      "lng": -0.2285028
+    },
+    {
+      "locId": "L4699260",
+      "name": "Gwendwr Gardens",
+      "lat": 51.491328,
+      "lng": -0.2086772
+    },
+    {
+      "locId": "L57947424",
+      "name": "The Hurlingham Club (Private Access)",
+      "lat": 51.4669957,
+      "lng": -0.2039122
     },
     {
       "locId": "L8165956",

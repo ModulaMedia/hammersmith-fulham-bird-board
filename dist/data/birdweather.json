@@ -1,6 +1,6 @@
 {
   "source": "BirdWeather",
-  "updatedAt": "2026-12-21T13:16:51.189Z",
+  "updatedAt": "2026-12-21T13:31:46.813Z",
   "periodHours": 24,
   "confidenceThreshold": 0.7,
   "recordCount": 171,
@@ -15,6 +15,17 @@
     }
   ],
   "records": [
+    {
+      "id": "12885243509",
+      "species": "Eurasian Nuthatch",
+      "latin": "Sitta europaea",
+      "ebirdCode": "eurnut2",
+      "timestamp": "2026-12-21T13:29:45+00:00",
+      "confidence": 0.73,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
     {
       "id": "12884311788",
       "species": "European Robin",
@@ -1882,17 +1893,6 @@
       "timestamp": "2026-12-20T13:43:24+00:00",
       "confidence": 0.84,
       "certainty": "very_likely",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12868657178",
-      "species": "Mistle Thrush",
-      "latin": "Turdus viscivorus",
-      "ebirdCode": "misthr1",
-      "timestamp": "2026-12-20T13:28:04+00:00",
-      "confidence": 0.75,
-      "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
     }
