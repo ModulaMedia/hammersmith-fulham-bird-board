@@ -7,14 +7,14 @@
     "status": "partial",
     "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
     "firstObservationDate": "2026-12-07",
-    "lastObservationDate": "2026-12-13",
-    "sourceFeedUpdatedAt": "2026-12-21T13:31:44.778Z"
+    "lastObservationDate": "2026-12-25",
+    "sourceFeedUpdatedAt": "2026-12-26T11:47:47.040Z"
   },
   "totals": {
-    "reports": 87,
-    "species": 40,
-    "hotspots": 4,
-    "lastRecorded": "2026-12-13"
+    "reports": 95,
+    "species": 41,
+    "hotspots": 5,
+    "lastRecorded": "2026-12-25"
   },
   "hotspots": [
     {
@@ -1458,6 +1458,118 @@
       "hotspotId": "L8165956",
       "checklistId": "S416838738",
       "howMany": 1
+    },
+    {
+      "species": "Black-headed Gull",
+      "latin": "Chroicocephalus ridibundus",
+      "speciesCode": "bkhgul",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-25",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Phoenix School Farm",
+      "hotspotId": "L12106463",
+      "checklistId": "S419534527",
+      "howMany": 3
+    },
+    {
+      "species": "Blackbird",
+      "latin": "Turdus merula",
+      "speciesCode": "eurbla",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-25",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Phoenix School Farm",
+      "hotspotId": "L12106463",
+      "checklistId": "S419534527",
+      "howMany": 1
+    },
+    {
+      "species": "Blue Tit",
+      "latin": "Cyanistes caeruleus",
+      "speciesCode": "blutit",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-25",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Phoenix School Farm",
+      "hotspotId": "L12106463",
+      "checklistId": "S419534527",
+      "howMany": 3
+    },
+    {
+      "species": "Carrion Crow",
+      "latin": "Corvus corone",
+      "speciesCode": "carcro1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-25",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Phoenix School Farm",
+      "hotspotId": "L12106463",
+      "checklistId": "S419534527",
+      "howMany": 3
+    },
+    {
+      "species": "Common Raven",
+      "latin": "Corvus corax",
+      "speciesCode": "comrav",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-25",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Phoenix School Farm",
+      "hotspotId": "L12106463",
+      "checklistId": "S419534527",
+      "howMany": 1
+    },
+    {
+      "species": "Common Wood-Pigeon",
+      "latin": "Columba palumbus",
+      "speciesCode": "cowpig1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-25",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Phoenix School Farm",
+      "hotspotId": "L12106463",
+      "checklistId": "S419534527",
+      "howMany": 1
+    },
+    {
+      "species": "Great Black-backed Gull",
+      "latin": "Larus marinus",
+      "speciesCode": "gbbgul",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-25",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Phoenix School Farm",
+      "hotspotId": "L12106463",
+      "checklistId": "S419534527",
+      "howMany": 3
+    },
+    {
+      "species": "Jackdaw",
+      "latin": "Coloeus monedula",
+      "speciesCode": "eurjac",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-25",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Phoenix School Farm",
+      "hotspotId": "L12106463",
+      "checklistId": "S419534527",
+      "howMany": 3
     }
   ]
 }
