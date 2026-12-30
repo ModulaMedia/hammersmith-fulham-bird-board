@@ -1,6 +1,6 @@
 {
   "source": "eBird",
-  "updatedAt": "2026-12-28T14:35:33.268Z",
+  "updatedAt": "2026-12-30T12:58:02.575Z",
   "hotspots": [
     {
       "locId": "L939893",
@@ -72,7 +72,7 @@
       "lat": 51.5142239,
       "lng": -0.248918,
       "lastReported": "2026-11-28",
-      "recent30Days": true
+      "recent30Days": false
     },
     {
       "locId": "L12105691",
@@ -95,8 +95,8 @@
       "name": "Fulham Old Cemetery",
       "lat": 51.4803986,
       "lng": -0.215731,
-      "lastReported": "2026-11-14",
-      "recent30Days": false
+      "lastReported": "2026-12-29",
+      "recent30Days": true
     },
     {
       "locId": "L12105745",
@@ -7323,9 +7323,149 @@
       "hotspotId": "L12106898",
       "checklistId": "S419807135",
       "howMany": null
+    },
+    {
+      "species": "Carrion Crow",
+      "latin": "Corvus corone",
+      "speciesCode": "carcro1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Common Wood-Pigeon",
+      "latin": "Columba palumbus",
+      "speciesCode": "cowpig1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Coot",
+      "latin": "Fulica atra",
+      "speciesCode": "eurcoo",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Green-winged Teal",
+      "latin": "Anas crecca",
+      "speciesCode": "gnwtea",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Magpie",
+      "latin": "Pica pica",
+      "speciesCode": "eurmag1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Mallard",
+      "latin": "Anas platyrhynchos",
+      "speciesCode": "mallar3",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Moorhen",
+      "latin": "Gallinula chloropus",
+      "speciesCode": "commoo3",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Redwing",
+      "latin": "Turdus iliacus",
+      "speciesCode": "redwin",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Rock Pigeon",
+      "latin": "Columba livia",
+      "speciesCode": "rocpig",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
+    },
+    {
+      "species": "Rose-ringed Parakeet",
+      "latin": "Psittacula krameri",
+      "speciesCode": "rorpar",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-29",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Fulham Old Cemetery",
+      "hotspotId": "L12105744",
+      "checklistId": "S420885189",
+      "howMany": null
     }
   ],
-  "lastRunNewReports": 99,
+  "lastRunNewReports": 105,
   "lastRunNewNearbyReports": 0,
   "lastRunNearbyCandidates": 547
 }

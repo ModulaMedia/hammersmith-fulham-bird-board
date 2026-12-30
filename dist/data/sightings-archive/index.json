@@ -48,16 +48,16 @@
     },
     {
       "month": "2026-12",
-      "reports": 110,
+      "reports": 120,
       "species": 42,
-      "hotspots": 6,
-      "lastRecorded": "2026-12-26",
+      "hotspots": 7,
+      "lastRecorded": "2026-12-29",
       "coverage": {
         "status": "partial",
         "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
         "firstObservationDate": "2026-12-07",
-        "lastObservationDate": "2026-12-26",
-        "sourceFeedUpdatedAt": "2026-12-27T11:55:15.401Z"
+        "lastObservationDate": "2026-12-29",
+        "sourceFeedUpdatedAt": "2026-12-30T12:58:02.575Z"
       }
     }
   ]
