@@ -79,7 +79,7 @@ test('report aliases with the same hotspot ID use one list and preserve counts',
 test('lists remain usable when map library is unavailable',()=>{
   const e=environment();vm.runInContext('L=undefined;renderHotspotTotals(2026,1)',e.context);
   assert.match(e.root.innerHTML,/details class="entity-board hotspot-list"/);
-  assert.match(e.mapRoot.innerHTML,/Open a hotspot list below/);
+  assert.match(e.mapRoot.innerHTML,/Choose a location from the list below/);
 });
 test('ranking views use exclusive native concertinas instead of a dropdown',async()=>{
   const ui=await fs.readFile(new URL('../dist/bird-rankings.mjs',import.meta.url),'utf8');
@@ -88,7 +88,7 @@ test('ranking views use exclusive native concertinas instead of a dropdown',asyn
   assert.match(ui,/section\.addEventListener\('toggle'/);
   assert.match(ui,/other\.open = false/);
   assert.match(ui,/append\(control\('workspace'\)\)/);
-  assert.match(ui,/publicViews=\['borough'\]/);assert.ok(ui.includes('Most recorded'));assert.doesNotMatch(ui,/Least recorded|leastRecorded/i);
+  assert.match(ui,/publicViews=\['borough'\]/);assert.ok(ui.includes('Most reported'));assert.doesNotMatch(ui,/Least recorded|leastRecorded/i);
   for(const [,script]of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(script);
 });
 
@@ -102,17 +102,17 @@ test('only most recorded is published and opens by default, retaining search/sor
     if(!controls.has(id))controls.set(id,{value:id==='sort'?'rank':id==='month'?'10':'',innerHTML:'',textContent:'',querySelectorAll:()=>sections,addEventListener(){}});
     return controls.get(id);
   };
-  const context=vm.createContext({document:{querySelector:()=>({querySelector:selector=>control(selector.slice('#rankings-'.length))})},views,selectRows,validateRankings:value=>value,verifyRelease:async()=>{},fetch:async()=>({ok:true,text:async()=>JSON.stringify(data)}),Intl,Date});
-  vm.runInContext(ui.replace(/^import[^\n]+\n/,'').replace(/load\(\);\s*$/,''),context);
+  const context=vm.createContext({document:{querySelector:()=>({querySelector:selector=>control(selector.slice('#rankings-'.length))})},views,selectRows,displayName:globalThis.HFBirdNames.displayName,validateRankings:value=>value,verifyRelease:async()=>{},fetch:async()=>({ok:true,text:async()=>JSON.stringify(data)}),Intl,Date});
+  vm.runInContext(ui.replace(/^import[^\n]+\n/gm,'').replace(/load\(\);\s*$/,''),context);
   await vm.runInContext('load()',context);
   const borough=sections[0];assert.equal(borough.open,true);
   assert.doesNotMatch(control('overview').innerHTML,/Least recorded/i);
-  assert.match(control('rows').innerHTML,/^<tr><td class="rankings-number">1<\/td><td><span class="rankings-name">Rock Pigeon/);
+  assert.match(control('rows').innerHTML,/^<tr><td class="rankings-number">1<\/td><td><span class="rankings-name">Rock Dove \/ Feral Pigeon/);
   control('sort').value='name';vm.runInContext('render()',context);
   assert.match(control('explanation').textContent,/Sorted by common name/);
   borough.open=false;borough.toggle();borough.open=true;borough.toggle();
   assert.equal(control('sort').value,'rank');
-  assert.match(control('rows').innerHTML,/^<tr><td class="rankings-number">1<\/td><td><span class="rankings-name">Rock Pigeon/);
+  assert.match(control('rows').innerHTML,/^<tr><td class="rankings-number">1<\/td><td><span class="rankings-name">Rock Dove \/ Feral Pigeon/);
 });
 
 test('existing map adds public recorders distinctly and keeps hotspot selection unchanged',()=>{
@@ -133,5 +133,5 @@ test('marker sizes increase with collected reporting activity and zero is smalle
  const e=environment();const radii=vm.runInContext('[hotspotRadius(0,30),hotspotRadius(1,30),hotspotRadius(8,30),hotspotRadius(30,30)]',e.context);
  assert.ok(radii[0]<radii[1]&&radii[1]<radii[2]&&radii[2]<radii[3]);
  assert.equal(radii[3],16);
- assert.match(html,/Larger circles mean more reports \(not more individual birds\)/);
+ assert.match(html,/Bigger circles mean more reports, not more individual birds/);
 });

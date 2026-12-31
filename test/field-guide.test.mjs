@@ -8,7 +8,7 @@ const css=await read('dist/field-guide.css');
 test('field guide uses only the approved image manifest with exact scientific identity and visible credits',()=>{
  assert.match(html,/latestPhotos=validateImages\(await res.json\(\),createSpeciesLookup\(history\)\)/);
  assert.match(html,/latestPhotos.get\(g.latin\)/);
- assert.match(html,/Species photographs are illustrative, not photographs of these individual sightings/);
+ assert.match(html,/Photos show what each species looks like, not the actual sighting/);
  assert.match(html,/id="latest-photo-credits"/);
  assert.match(html,/photo.attribution/);
  assert.match(html,/photo.licenceUrl/);

@@ -8,7 +8,7 @@ test('public wording uses species for recent reports, while archive lists acknow
  assert.match(home,/Species reported<\/span>/);
  assert.match(home,/Species detected<\/span>/);
  assert.match(home,/data-label="Species detected"/);
- assert.match(home,/Identification confidence/);
+ assert.match(home,/How confident is the identification\?/);
  assert.match(home,/species and hybrids, with reports from/);
  assert.match(seasonal,/species and hybrids/);
  assert.match(rankings,/Species and hybrids recorded/);

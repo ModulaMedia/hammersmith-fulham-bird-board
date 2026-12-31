@@ -1,4 +1,5 @@
 // Shared by offline validation and the browser. Public aggregates only.
+import './bird-names.js';
 export const views = ['borough', 'recent', 'rising', 'leastRecorded', 'seasonal'];
 export const movements = ['Resident', 'Summer Visitor', 'Winter Visitor', 'Partial Migrant', 'Passage Migrant', 'Scarce / Irregular'];
 const categories = ['Top 25', 'General Species', 'Current Notable', 'Borough Mega', 'Borough Ghost', 'Most Wanted'];
@@ -115,7 +116,7 @@ export function selectRows(data, {view = 'borough', month = 1, search = '', sort
   const taxa = new Map(data.rankings.borough.map(r => [r.commonName, r]));
   const source = view === 'seasonal' ? data.rankings.seasonal[String(month)] : data.rankings[view];
   const query = search.trim().toLocaleLowerCase('en-GB');
-  const rows = source.map(r => ({...taxa.get(r.commonName), ...r})).filter(r => `${r.commonName} ${r.scientificName}`.toLocaleLowerCase('en-GB').includes(query));
+  const rows = source.map(r => ({...taxa.get(r.commonName), ...r})).filter(r => globalThis.HFBirdNames.searchText(r.commonName,r.scientificName).includes(query));
   if (sort === 'name') rows.sort(compareName);
   if (sort === 'records') rows.sort(descending);
   return rows;

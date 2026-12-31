@@ -5,9 +5,9 @@ import {createSpeciesLookup} from '../dist/bird-cards-data.mjs';
 import {validateFacts,factsMarkup} from '../dist/bird-facts.mjs';
 const read=name=>JSON.parse(fs.readFileSync(new URL(`../dist/data/${name}`,import.meta.url)));
 const data=read('bird-facts.json'),lookup=createSpeciesLookup(read('ebird-history.json'));
-test('five pilot identities reconcile, four sourced profiles and no parental hybrid measurements',()=>{
- const profiles=validateFacts(data,lookup);assert.equal(profiles.size,5);
- assert.equal([...profiles.values()].filter(p=>Object.keys(p.fields).length).length,4);
+test('fifteen identities reconcile, fourteen sourced profiles and no parental hybrid measurements',()=>{
+ const profiles=validateFacts(data,lookup);assert.equal(profiles.size,15);
+ assert.equal([...profiles.values()].filter(p=>Object.keys(p.fields).length).length,14);
  assert.deepEqual(profiles.get('Larus argentatus x fuscus').fields,{});
  assert.equal(factsMarkup(profiles.get('Larus argentatus x fuscus')),'');
 });

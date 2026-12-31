@@ -102,6 +102,7 @@ h1{margin:26px 0 8px;color:var(--forest);font-size:clamp(2rem,5vw,4.4rem);line-h
 </section>
 <footer class="footer">Source: <a href="https://ebird.org" target="_blank" rel="noreferrer">eBird</a>. Only valid reports from the WWT London Wetland Centre hotspot are shown. Each report represents a species or hybrid recorded on one checklist. Report totals are not counts of individual birds.</footer>
 </main>
+<script src="./bird-names.js"></script>
 <script>
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const dateNow=new Date(), currentMonth=dateNow.getMonth()+1, currentYear=dateNow.getFullYear();
@@ -115,7 +116,7 @@ function render(feed){
  const species=new Map(), checklists=new Set(); let individuals=0, counted=0;
  for(const record of records){
   const key=record.speciesCode||record.latin||record.species;
-  if(!species.has(key))species.set(key,{name:record.species,latin:record.latin||'',reports:0,individuals:0,counted:0,last:'',notable:false});
+  if(!species.has(key))species.set(key,{name:globalThis.HFBirdNames.displayName(record.species,record.latin),latin:record.latin||'',reports:0,individuals:0,counted:0,last:'',notable:false});
   const item=species.get(key); item.reports++;
   if(record.checklistId)checklists.add(record.checklistId);
   if(Number.isFinite(Number(record.howMany))&&record.howMany!==null&&record.howMany!==''){item.individuals+=Number(record.howMany);item.counted++;individuals+=Number(record.howMany);counted++}

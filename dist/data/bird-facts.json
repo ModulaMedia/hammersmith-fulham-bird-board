@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Five-taxon proof of concept",
+  "scope": "Verified introductory facts for fourteen species; existing detailed pilot profiles and hybrid placeholder retained",
   "workbook": {
     "filename": "HF_Bird_Top_Trumps_133_Rarity_Bird_Facts_Working.xlsx",
     "sha256": "6553e0e39f956305bbd53aa24dfbef13034fdba8f75febd197e577aeec602ff0",
@@ -496,6 +496,346 @@
       "reviewNotes": [
         "Workbook hybrid has no scientific name; exact unique common-name reconciliation only. No parental measurements assigned."
       ]
+    },
+    {
+      "scientificName": "Columba livia",
+      "commonName": "Rock Pigeon",
+      "fields": {
+        "identification": {
+          "value": "Look for a pigeon with a shimmering neck; individuals in towns vary greatly in colour.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/rock-dove-feral-pigeon",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "City streets, buildings and bridges; wild Rock Doves favour cliff ledges.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/rock-dove-feral-pigeon",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "A soft, rolling coo.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/rock-dove-feral-pigeon",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/rock-dove-feral-pigeon",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Corvus corone",
+      "commonName": "Carrion Crow",
+      "fields": {
+        "identification": {
+          "value": "Black all over, including its sturdy bill. Often seen singly or in pairs.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/carrion-crow",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Gardens, open ground and trees, including in towns.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/carrion-crow",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "A strong, repeated caw.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/carrion-crow",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/carrion-crow",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Columba palumbus",
+      "commonName": "Common Wood-Pigeon",
+      "fields": {
+        "identification": {
+          "value": "A large grey pigeon; adults have white patches on the neck and wings.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/woodpigeon",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Parks, gardens, woodland and farmland.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/woodpigeon",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "A rhythmic, low coo; the wings may clap as it takes off.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/woodpigeon",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/woodpigeon",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Pica pica",
+      "commonName": "Eurasian Magpie",
+      "fields": {
+        "identification": {
+          "value": "Black and white, with a long tail and blue-green gloss in bright light.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/magpie",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Gardens, hedges, woodland edges and scattered trees.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/magpie",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "A rapid, rattling chatter.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/magpie",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/magpie",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Psittacula krameri",
+      "commonName": "Rose-ringed Parakeet",
+      "fields": {
+        "identification": {
+          "value": "Bright green, with a red bill and a long pointed tail. Adult males have a neck ring.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/ring-necked-parakeet",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Established around London and other urban areas; look for flocks near trees.",
+          "status": "verified",
+          "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/ring-necked-parakeet",
+          "sourceTitle": "BTO BirdFacts",
+          "sourceSection": "Distribution and habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "Loud calls often reveal a flock before you see it.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/ring-necked-parakeet",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/ring-necked-parakeet",
+        "title": "RSPB identification guide"
+      }
+    },
+    {
+      "scientificName": "Turdus merula",
+      "commonName": "Eurasian Blackbird",
+      "fields": {
+        "identification": {
+          "value": "Adult males are black with a yellow-orange bill; females are mostly brown.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/blackbird",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Gardens, parks, hedges and woodland.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/blackbird",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "A rich, flowing song, often from a high perch.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/blackbird",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/blackbird",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Larus argentatus",
+      "commonName": "European Herring Gull",
+      "fields": {
+        "identification": {
+          "value": "Adults are big grey-and-white gulls with pink legs and a red spot on the yellow bill. Young birds are brown and mottled.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/herring-gull",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Urban rooftops, lakes, reservoirs, fields and coasts.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/herring-gull",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "A loud, carrying call; hear an example in the RSPB guide.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/herring-gull",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/herring-gull",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Cyanistes caeruleus",
+      "commonName": "Eurasian Blue Tit",
+      "fields": {
+        "identification": {
+          "value": "Look for a blue cap, yellow belly and white cheeks crossed by a dark eye stripe.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/blue-tit",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Gardens, trees, hedges and bird feeders.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/blue-tit",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "Listen for thin calls and a scratchy, scolding alarm note.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/blue-tit",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/blue-tit",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Chroicocephalus ridibundus",
+      "commonName": "Black-headed Gull",
+      "fields": {
+        "identification": {
+          "value": "Adults have a dark brown hood in summer; in winter look for a dark mark behind the eye and a reddish bill.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/black-headed-gull",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Towns, inland water, reedbeds and estuaries.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/black-headed-gull",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "A noisy, squawking call, especially in groups.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/black-headed-gull",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/black-headed-gull",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Troglodytes troglodytes",
+      "commonName": "Eurasian Wren",
+      "fields": {
+        "identification": {
+          "value": "Tiny, round and brown, with a short tail often pointing upwards.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/wren",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2026-12-31"
+        },
+        "habitat": {
+          "value": "Bushes, garden vegetation and dense undergrowth.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/wren",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Where and when to see them / habitat",
+          "checkedOn": "2026-12-31"
+        },
+        "call": {
+          "value": "A surprisingly powerful song with a rattling finish.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/wren",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Call and key features",
+          "checkedOn": "2026-12-31"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/wren",
+        "title": "RSPB identification guide and calls"
+      }
     }
   ]
 }

@@ -1,0 +1,64 @@
+// Local browser smoke tests for the public interface. No external services or writes.
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'../dist');
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.csv':'text/csv','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{
+ const route=new URL(req.url,'http://localhost').pathname;
+ const file=path.resolve(root,'.'+(route==='/'?'/index.html':route));
+ if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}
+ res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
+});
+async function verify(){
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  for(const width of [320,390,1280]){
+   const page=await browser.newPage({viewport:{width,height:850},serviceWorkers:'block'});
+   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+   await page.route('**/*',route=>route.request().url().startsWith(url+'/')?route.continue():route.abort());
+   await page.goto(url);await page.locator('#dashboard-summary .stat-tile').first().waitFor();
+   const nav=page.locator('#main-navigation a');
+   assert.deepEqual(await nav.allTextContents(),['Home','Recent sightings','Where to watch','Bird calls','Bird guide']);
+   assert(await nav.evaluateAll(items=>items.every(el=>{const a=el.getBoundingClientRect(),s=el.querySelector('span').getBoundingClientRect();return s.left>=a.left-1&&s.right<=a.right+1&&s.bottom<=a.bottom+1&&a.left>=0&&a.right<=innerWidth;})),'navigation fits '+width);
+   await page.getByRole('link',{name:'Bird guide',exact:true}).click();
+   await page.locator('#archive-pattern-rows .archive-row').first().waitFor();
+   await page.locator('#recorded-search').fill('Bank Swallow');
+   await page.locator('#archive-pattern-rows').getByRole('button',{name:'Sand Martin',exact:true}).waitFor();
+   await page.locator('#recorded-search').fill('Woodpigeon');
+   await page.getByRole('button',{name:'Woodpigeon',exact:true}).click();
+   await page.locator('.bird-card .bird-facts-primary').getByText('Identification tips',{exact:true}).waitFor();
+   assert(await page.locator('.bird-card .bird-facts-primary').getByText('Listen for',{exact:true}).isVisible());
+   assert(await page.getByRole('dialog').getByText('Where to look',{exact:true}).isVisible());
+   await page.getByRole('dialog').locator('.bird-card-close').click();
+   await page.getByRole('link',{name:'Birds by month',exact:true}).click();
+   await page.locator('#seasonal-taxon').locator('option').filter({hasText:'Ring-necked Parakeet'}).waitFor({state:'attached'});
+   await page.locator('#seasonal-taxon').selectOption('Psittacula krameri');
+   assert((await page.locator('#seasonal-chart').innerText()).includes('Ring-necked Parakeet'));
+   await page.getByRole('link',{name:'Most reported birds',exact:true}).click();
+   await page.locator('#rankings-search').fill('Rose-ringed Parakeet');
+   await page.locator('#rankings-rows').getByRole('button',{name:'Ring-necked Parakeet',exact:true}).waitFor();
+   await page.getByRole('link',{name:'Bird calls',exact:true}).click();
+   assert(await page.getByRole('heading',{name:'Bird calls'}).isVisible());
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Bird calls fits '+width);
+   assert((await page.locator('#panel-birdweather').innerText()).includes('have not been verified by a person'));
+   await page.getByRole('link',{name:'Where to watch',exact:true}).click();
+   await page.locator('#hotspot-map').waitFor();
+   assert(await page.getByRole('heading',{name:'Where to watch'}).isVisible());
+   await page.getByRole('link',{name:'Home',exact:true}).click();
+   assert(await page.locator('#dashboard-summary').isVisible());
+   assert.deepEqual(errors,[]);
+   await page.close();
+   console.log(width+'px: navigation, aliases, factfile, seasonal records, rankings, calls, map passed');
+  }
+  const page=await browser.newPage({viewport:{width:390,height:850},serviceWorkers:'block'});
+  await page.goto(url+'/species.html');await page.locator('#listing-rows tr').first().waitFor();
+  await page.locator('#listing-search').fill('Rose-ringed Parakeet');await page.getByRole('button',{name:'Ring-necked Parakeet',exact:true}).waitFor();
+  const credit=page.locator('#listing-rows .listing-photo-credit');assert(await credit.count());assert(!(await credit.evaluate(el=>el.open)));
+  await page.close();
+  console.log('Species listing: alias search and expandable photograph credit passed');
+ }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+}
+verify().catch(e=>{console.error(e);process.exitCode=1});

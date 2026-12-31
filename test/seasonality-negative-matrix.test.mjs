@@ -74,7 +74,7 @@ const validMetaText=await fs.readFile(path.join(root,'dist/data/seasonality_meta
 const validMeta=JSON.parse(validMetaText);
 async function browserLoad(metadata){
  const nodes=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{disabled:true,innerHTML:'',textContent:'',addEventListener(){},replaceChildren(){}});return nodes.get(id);};
- const context=vm.createContext({document:{querySelector:node},Intl,Date,Option:function(a,b){this.text=a;this.value=b;},validateRankings,verifyRelease,monthlyEvidenceMarkup,formatReportDate,fetch:async url=>({ok:true,text:async()=>url.endsWith('bird-rankings.json')?rankingRaw:url.endsWith('.csv')?calendarRaw:(metadata===validMeta?validMetaText:JSON.stringify(metadata))})});
+ const context=vm.createContext({document:{querySelector:node},Intl,Date,Option:function(a,b){this.text=a;this.value=b;},validateRankings,verifyRelease,monthlyEvidenceMarkup,formatReportDate,displayName:globalThis.HFBirdNames.displayName,fetch:async url=>({ok:true,text:async()=>url.endsWith('bird-rankings.json')?rankingRaw:url.endsWith('.csv')?calendarRaw:(metadata===validMeta?validMetaText:JSON.stringify(metadata))})});
  vm.runInContext(source,context);await vm.runInContext('load()',context);
  return {picker:node('#seasonal-taxon'),chart:node('#seasonal-chart'),coverage:node('#seasonal-coverage')};
 }

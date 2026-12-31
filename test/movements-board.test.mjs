@@ -8,7 +8,7 @@ test('home leads with latest sightings and historical monthly records replace pr
  assert.doesNotMatch(html,/id="(?:panel-movements|arrivals-board|departures-board|arrivals-rows|departures-rows)"|data-open-panel="panel-movements"/);
  assert.doesNotMatch(html,/>Arrivals &amp; Departures<|>Bird Arrivals<|>Bird Departures<|>Movements</);
  assert.ok(html.indexOf('id="sightings-overview"')<html.indexOf('id="panel-seasonal"'));
- assert.match(html,/Zero records do not mean a species was absent/);
+ assert.match(html,/A bird may still be present even if no one reported it/);
 });
 test('TV view only displays reported sightings and acoustic detections',()=>{
  const groupLine=html.split('\n').find(l=>l.includes('const groups=[{screen:'));

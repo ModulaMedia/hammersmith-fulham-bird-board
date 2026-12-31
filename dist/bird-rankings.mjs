@@ -1,10 +1,11 @@
+import {displayName} from './bird-cards-data.mjs';
 import {validateRankings, verifyRelease, selectRows, views} from './bird-rankings-data.mjs';
 
 const root = document.querySelector('#panel-rankings');
 const control = id => root.querySelector(`#rankings-${id}`);
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const publicViews=['borough'];
-const labels = {borough:'Most recorded', recent:'Recent Rankings', rising:'Rising Species', seasonal:'Seasonal Rankings'};
+const labels = {borough:'Most reported', recent:'Recent Rankings', rising:'Rising Species', seasonal:'Seasonal Rankings'};
 const number = n => n.toLocaleString('en-GB');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 let data, page = 0, activeView = 'borough';
@@ -16,6 +17,7 @@ function render() {
   const month = Number(control('month').value);
   control('month-label').hidden = view !== 'seasonal';
   const rows = selectRows(data, {view, month, search:control('search').value, sort:control('sort').value});
+  if(control('sort').value==='name')rows.sort((a,b)=>displayName(a.commonName,a.scientificName).localeCompare(displayName(b.commonName,b.scientificName),'en-GB'));
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1));
   const window = `${formatDate(data.recentWindow.start)}–${formatDate(data.recentWindow.end)} (365 days, inclusive)`;
   const explanations = {
@@ -34,7 +36,7 @@ function render() {
   const taxonLabel = rows.length === 1 ? 'entry' : 'entries';
   control('caption').textContent = `${labels[view]} · ${number(rows.length)} matching ${taxonLabel}. Scroll the table horizontally on small screens. Sorting changes the order, not each bird’s rank.`;
   control('rows').innerHTML = rows.slice(page * pageSize, (page + 1) * pageSize).map(r => {
-    const taxon = `<span class="rankings-name">${escape(r.commonName)}</span><span class="latin">${escape(r.scientificName)}</span>`;
+    const taxon = `<span class="rankings-name">${escape(displayName(r.commonName,r.scientificName))}</span><span class="latin">${escape(r.scientificName)}</span>`;
     const time = value => `<time datetime="${escape(value)}">${escape(formatDate(value))}</time>`;
     const delta = r.rankChange === null ? 'No recent records' : r.rankChange > 0 ? `+${r.rankChange}` : String(r.rankChange);
     const cells = view === 'borough' ? [r.rank, taxon, number(r.records), time(r.firstRecorded), time(r.lastRecorded)]
@@ -60,12 +62,12 @@ async function load() {
     const taxa = data.rankings.borough;
     const overview = [
       ['Species and hybrids recorded', number(data.coverage.taxonCount)],
-      ['Historical observation records', number(data.coverage.recordCount)],
-      ['Most reported bird', `${taxa[0].commonName} · ${number(taxa[0].records)}`],
+      ['Historical reports', number(data.coverage.recordCount)],
+      ['Most reported bird', `${displayName(taxa[0].commonName,taxa[0].scientificName)} · ${number(taxa[0].records)}`],
       ['Latest archive date', formatDate(data.archiveRange.last)]
     ];
     control('overview').innerHTML = overview.map(([term, value]) => `<div><dt>${escape(term)}</dt><dd>${escape(value)}</dd></div>`).join('');
-    control('coverage').textContent = `${data.source}: ${formatDate(data.archiveRange.first)}–${formatDate(data.archiveRange.last)}. Counts are observation records, not individual birds. Historical coverage and recording effort vary. Source release: ${data.generatedAt}.`;
+    control('coverage').textContent = `${data.source}: ${formatDate(data.archiveRange.first)}–${formatDate(data.archiveRange.last)}. Counts are observation records, not individual birds. Historical coverage and recording effort vary. `;
     control('views').innerHTML = publicViews.map(key => `<details class="rankings-view" name="bird-ranking-views" data-ranking-view="${key}"><summary>${labels[key]}</summary><div class="rankings-view-body"></div></details>`).join('');
     const sections = [...control('views').querySelectorAll('details')];
     function openRanking(section){
