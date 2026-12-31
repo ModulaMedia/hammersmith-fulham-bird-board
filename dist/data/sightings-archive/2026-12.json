@@ -7,14 +7,14 @@
     "status": "partial",
     "notice": "Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.",
     "firstObservationDate": "2026-12-07",
-    "lastObservationDate": "2026-12-29",
-    "sourceFeedUpdatedAt": "2026-12-30T12:58:02.575Z"
+    "lastObservationDate": "2026-12-30",
+    "sourceFeedUpdatedAt": "2026-12-31T13:17:16.113Z"
   },
   "totals": {
-    "reports": 120,
-    "species": 42,
+    "reports": 121,
+    "species": 43,
     "hotspots": 7,
-    "lastRecorded": "2026-12-29"
+    "lastRecorded": "2026-12-30"
   },
   "hotspots": [
     {
@@ -1920,6 +1920,20 @@
       "hotspotId": "L12105744",
       "checklistId": "S420885189",
       "howMany": null
+    },
+    {
+      "species": "Common Buzzard",
+      "latin": "Buteo buteo",
+      "speciesCode": "combuz1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-30",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S421201795",
+      "howMany": 1
     }
   ]
 }

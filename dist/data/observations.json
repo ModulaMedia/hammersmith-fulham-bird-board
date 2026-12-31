@@ -1,13 +1,13 @@
 {
   "source": "eBird",
-  "updatedAt": "2026-12-30T12:58:02.575Z",
+  "updatedAt": "2026-12-31T13:17:16.113Z",
   "hotspots": [
     {
       "locId": "L939893",
       "name": "Ravenscourt Park",
       "lat": 51.4966678,
       "lng": -0.2383518,
-      "lastReported": "2026-12-10",
+      "lastReported": "2026-12-30",
       "recent30Days": true
     },
     {
@@ -7463,9 +7463,23 @@
       "hotspotId": "L12105744",
       "checklistId": "S420885189",
       "howMany": null
+    },
+    {
+      "species": "Common Buzzard",
+      "latin": "Buteo buteo",
+      "speciesCode": "combuz1",
+      "year": 2026,
+      "month": 12,
+      "date": "2026-12-30",
+      "notable": false,
+      "reportType": "hotspot",
+      "hotspot": "Ravenscourt Park",
+      "hotspotId": "L939893",
+      "checklistId": "S421201795",
+      "howMany": 1
     }
   ],
-  "lastRunNewReports": 105,
+  "lastRunNewReports": 106,
   "lastRunNewNearbyReports": 0,
-  "lastRunNearbyCandidates": 547
+  "lastRunNearbyCandidates": 546
 }
