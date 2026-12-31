@@ -174,7 +174,7 @@ test('UI is isolated, semantic, keyboard accessible and contains no raw-feed int
   assert.match(html,/tabindex="0" role="region" aria-label="Scrollable bird rankings table"/);
   assert.match(html,/id="rankings-page-status" role="status" aria-live="polite"/);
   assert.match(ui,/validateRankings/);assert.match(ui,/verifyRelease/);
-  assert.match(ui,/No taxa match/);assert.match(ui,/Small samples/);
+  assert.match(ui,/No birds match/);assert.match(ui,/Small samples/);
   assert.doesNotMatch(ui,/observations\.json|api\.ebird|observer|checklistId/);
   assert.match(css,/overflow-x:auto/);assert.match(css,/@media\(max-width:620px\)/);
   assert.match(css,/:focus-visible/);

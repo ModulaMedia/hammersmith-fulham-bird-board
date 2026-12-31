@@ -15,10 +15,10 @@ async function load(){
   const rows=[...data.rankings.borough].sort((a,b)=>a.commonName.localeCompare(b.commonName));
   picker.replaceChildren(...rows.map(item=>new Option(item.commonName,item.scientificName)));
   const robin=rows.find(r=>r.scientificName==='Erithacus rubecula');if(robin)picker.value=robin.scientificName;
-  coverage.textContent='eBird borough archive: '+formatReportDate(data.archiveRange.first,{alwaysYear:true})+' to '+formatReportDate(data.archiveRange.last,{alwaysYear:true})+' · '+data.coverage.taxonCount+' taxa (including hybrids). The archive is incomplete and recording effort varies.';
+  coverage.textContent='eBird borough archive: '+formatReportDate(data.archiveRange.first,{alwaysYear:true})+' to '+formatReportDate(data.archiveRange.last,{alwaysYear:true})+' · '+data.coverage.taxonCount+' species and hybrids. The archive is incomplete and some months have more reports than others.';
   picker.disabled=false;render();
  }catch{
-  data=null;chart.innerHTML='';picker.disabled=true;coverage.textContent='The historical archive is unavailable. No seasonal values are estimated.';
+  data=null;chart.innerHTML='';picker.disabled=true;coverage.textContent='Historical sightings are unavailable at the moment.';
  }
 }
 load();

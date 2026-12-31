@@ -36,7 +36,7 @@ for(const [name,change] of Object.entries({unlicensed:p=>delete p.licenceUrl,unv
  assert.throws(()=>validateImages(data,lookup));
 });
 test('missing data, missing photograph, attribution and escaped names render safely',()=>{
- const row=lookup.resolve('Robin');const markup=cardMarkup({...row,lastRecorded:null});assert.match(markup,/Unavailable/);assert.match(markup,/No verified photograph/);assert.match(markup,/observation records/);assert.match(cardMarkup(null),/unavailable/);
+ const row=lookup.resolve('Robin');const markup=cardMarkup({...row,lastRecorded:null});assert.match(markup,/Unavailable/);assert.match(markup,/No verified photograph/);assert.match(markup,/Historical reports/);assert.match(cardMarkup(null),/unavailable/);
  assert(!cardMarkup({...row,commonName:'<script>'}).includes('<script>'));
  const photo=validateImages(manifest,lookup).get(row.scientificName);const m=cardMarkup(row,photo);assert(m.includes(photo.sourcePage));assert(m.includes(photo.licenceUrl));assert(m.includes('no crop'));
 });

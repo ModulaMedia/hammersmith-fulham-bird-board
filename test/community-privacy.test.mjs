@@ -19,7 +19,7 @@ test('community activity renders only aggregate reports, checklists, places and 
  const root={innerHTML:''};
  const ctx=vm.createContext({originalReports:[{...old,year:2026,month:12},{...old,year:2026,month:12,species:'Wren'}],document:{querySelector:()=>root}});
  vm.runInContext(source,ctx);vm.runInContext('renderObservers(2026,12)',ctx);
- assert.match(root.innerHTML,/2<\/strong><span>Species reports/);assert.match(root.innerHTML,/1<\/strong><span>Checklists represented/);
+ assert.match(root.innerHTML,/2<\/strong><span>Species reports/);assert.match(root.innerHTML,/1<\/strong><span>Checklists included/);
  assert.doesNotMatch(root.innerHTML,/TEST NAME|TEST-ID/);assert.match(html,/do not publish individual observer names/);
 });
 test('updater never persists observer identity fields',async()=>{

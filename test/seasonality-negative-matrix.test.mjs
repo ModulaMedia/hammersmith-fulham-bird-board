@@ -81,7 +81,7 @@ async function browserLoad(metadata){
 for(const status of ['FAILED','INCOMPLETE'])test('seasonal explorer suppresses '+status+' releases',async()=>{
  const result=await browserLoad({...validMeta,expected_board_status:status});
  assert.equal(result.picker.disabled,true);assert.equal(result.chart.innerHTML,'');
- assert.match(result.coverage.textContent,/historical archive is unavailable/);
+ assert.match(result.coverage.textContent,/Historical sightings are unavailable/);
 });
 test('seasonal explorer accepts matching validated release',async()=>{
  const result=await browserLoad(validMeta);assert.equal(result.picker.disabled,false);assert.match(result.chart.innerHTML,/Monthly observation records and years with records/);

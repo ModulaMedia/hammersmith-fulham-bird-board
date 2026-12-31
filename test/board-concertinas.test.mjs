@@ -109,7 +109,7 @@ test('only most recorded is published and opens by default, retaining search/sor
   assert.doesNotMatch(control('overview').innerHTML,/Least recorded/i);
   assert.match(control('rows').innerHTML,/^<tr><td class="rankings-number">1<\/td><td><span class="rankings-name">Rock Pigeon/);
   control('sort').value='name';vm.runInContext('render()',context);
-  assert.match(control('explanation').textContent,/Display override: common name/);
+  assert.match(control('explanation').textContent,/Sorted by common name/);
   borough.open=false;borough.toggle();borough.open=true;borough.toggle();
   assert.equal(control('sort').value,'rank');
   assert.match(control('rows').innerHTML,/^<tr><td class="rankings-number">1<\/td><td><span class="rankings-name">Rock Pigeon/);
@@ -121,9 +121,9 @@ test('existing map adds public recorders distinctly and keeps hotspot selection 
  assert.equal(e.markers.length,3);
  const recorder=e.markers[2];
  assert.equal(recorder.style.fillColor,'#b66b13');
- assert.match(recorder.popup,/3 automated detections · 2 taxa/);
+ assert.match(recorder.popup,/3 automated detections · 2 species detected/);
  assert.match(recorder.popup,/approximate location/);
- assert.match(recorder.popup,/not verified sightings/);
+ assert.match(recorder.popup,/not confirmed sightings/);
  recorder.events.keydown({key:'Enter',preventDefault(){}});
  assert.equal(recorder.popupOpened,true);
  assert.equal(e.boards.get('hotspot-L1').open,false);

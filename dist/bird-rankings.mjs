@@ -19,20 +19,20 @@ function render() {
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1));
   const window = `${formatDate(data.recentWindow.start)}–${formatDate(data.recentWindow.end)} (365 days, inclusive)`;
   const explanations = {
-    borough:'Historical archive records, highest first. Equal counts are ordered by the original validated common name; positions are distinct, not evidence of different abundance.',
-    recent:`Archive-relative recent records: ${window}. This is not a live last-year borough census. Taxa with zero records have no recent rank.`,
+    borough:'Birds with the most historical reports appear first. Birds with equal counts are listed alphabetically. This is not a measure of how many birds live locally.',
+    recent:`Archive-relative recent records: ${window}. This is not a live last-year borough census. Birds with no reports have no recent rank.`,
     rising:`Reporting position within ${window}, compared with all-time archive rank. Positive means positions gained; negative means lost. Small samples can move positions considerably. This is not population growth.`,
     seasonal:`${months[month - 1]} observations across all historical years in this archive, including partial years. Records and years with records measure reporting frequency, not abundance or detection probability.`
   };
   const sort = control('sort').value;
-  const displayOrder = sort === 'records' ? ' Display override: records, highest first.' : sort === 'name' ? ' Display override: common name A–Z.' : '';
+  const displayOrder = sort === 'records' ? ' Sorted by most reports.' : sort === 'name' ? ' Sorted by common name A–Z.' : '';
   control('explanation').textContent = explanations[view] + displayOrder;
-  const headers = view === 'borough' ? ['Borough rank', 'Taxon', 'Historical records', 'First recorded', 'Last recorded']
-    : view === 'seasonal' ? ['Month rank', 'Taxon', `${months[month - 1]} records`, 'Years with records', 'Seasonal classification']
-    : ['Recent rank', 'Taxon', '365-day records', 'All-time rank', 'Positions gained / lost', 'Last recorded'];
+  const headers = view === 'borough' ? ['Borough rank', 'Species or hybrid', 'Historical records', 'First recorded', 'Last recorded']
+    : view === 'seasonal' ? ['Month rank', 'Species or hybrid', `${months[month - 1]} records`, 'Years with records', 'Seasonal classification']
+    : ['Recent rank', 'Species or hybrid', '365-day records', 'All-time rank', 'Positions gained / lost', 'Last recorded'];
   control('head').innerHTML = `<tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join('')}</tr>`;
-  const taxonLabel = rows.length === 1 ? 'taxon' : 'taxa';
-  control('caption').textContent = `${labels[view]} · ${number(rows.length)} matching ${taxonLabel}. Scroll the table horizontally on small screens. Sorting changes display order, not canonical ranks.`;
+  const taxonLabel = rows.length === 1 ? 'entry' : 'entries';
+  control('caption').textContent = `${labels[view]} · ${number(rows.length)} matching ${taxonLabel}. Scroll the table horizontally on small screens. Sorting changes the order, not each bird’s rank.`;
   control('rows').innerHTML = rows.slice(page * pageSize, (page + 1) * pageSize).map(r => {
     const taxon = `<span class="rankings-name">${escape(r.commonName)}</span><span class="latin">${escape(r.scientificName)}</span>`;
     const time = value => `<time datetime="${escape(value)}">${escape(formatDate(value))}</time>`;
@@ -41,8 +41,8 @@ function render() {
       : view === 'seasonal' ? [r.rank ?? '—', taxon, number(r.records), number(r.yearsWithRecords), escape(r.movementType)]
       : [r.recentRank ?? '—', taxon, number(r.records), r.allTimeRank, delta, time(r.lastRecorded)];
     return `<tr>${cells.map((cell, i) => `<td${i === 0 || i === 2 ? ' class="rankings-number"' : ''}>${cell}</td>`).join('')}</tr>`;
-  }).join('') || `<tr><td colspan="${headers.length}">No taxa match that common or scientific name.</td></tr>`;
-  control('page-status').textContent = rows.length ? `${page * pageSize + 1}–${Math.min((page + 1) * pageSize, rows.length)} of ${number(rows.length)} ${taxonLabel}` : '0 matching taxa';
+  }).join('') || `<tr><td colspan="${headers.length}">No birds match that common or scientific name.</td></tr>`;
+  control('page-status').textContent = rows.length ? `${page * pageSize + 1}–${Math.min((page + 1) * pageSize, rows.length)} of ${number(rows.length)} ${taxonLabel}` : 'No matching entries';
   control('previous').disabled = page === 0;
   control('next').disabled = (page + 1) * pageSize >= rows.length;
 }
@@ -59,9 +59,9 @@ async function load() {
     await verifyRelease(data, metadata, calendar);
     const taxa = data.rankings.borough;
     const overview = [
-      ['Recorded taxa (includes hybrids)', number(data.coverage.taxonCount)],
+      ['Species and hybrids recorded', number(data.coverage.taxonCount)],
       ['Historical observation records', number(data.coverage.recordCount)],
-      ['Most recorded taxon', `${taxa[0].commonName} · ${number(taxa[0].records)}`],
+      ['Most reported bird', `${taxa[0].commonName} · ${number(taxa[0].records)}`],
       ['Latest archive date', formatDate(data.archiveRange.last)]
     ];
     control('overview').innerHTML = overview.map(([term, value]) => `<div><dt>${escape(term)}</dt><dd>${escape(value)}</dd></div>`).join('');
@@ -93,7 +93,7 @@ async function load() {
     control('controls').disabled = true;
     control('display').hidden = true;
     control('error').hidden = false;
-    control('error').textContent = 'Bird rankings are temporarily unavailable. A matching, validated archive release is required.';
+    control('error').textContent = 'Bird rankings are temporarily unavailable. Please try again later.';
   }
 }
 for (const id of ['month', 'sort']) control(id).addEventListener('change', () => {page = 0; render();});
