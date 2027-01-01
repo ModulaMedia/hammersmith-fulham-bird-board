@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "source": "eBird Basic Dataset, Hammersmith & Fulham historical archive",
   "archiveDateRange": {
     "first": "1963-01-12",
@@ -7,34 +7,106 @@
   },
   "totalContributors": 654,
   "minimumGroupSize": 5,
-  "bands": [
+  "rankings": [
     {
-      "minimumReports": 1000,
-      "maximumReports": null,
-      "contributors": 5,
-      "minimumSpecies": 60,
-      "maximumSpecies": 99
+      "reports": 8842,
+      "speciesReported": 90
     },
     {
-      "minimumReports": 400,
-      "maximumReports": 999,
-      "contributors": 5,
-      "minimumSpecies": 50,
-      "maximumSpecies": 79
+      "reports": 2457,
+      "speciesReported": 71
     },
     {
-      "minimumReports": 200,
-      "maximumReports": 399,
-      "contributors": 6,
-      "minimumSpecies": 40,
-      "maximumSpecies": 69
+      "reports": 2031,
+      "speciesReported": 85
     },
     {
-      "minimumReports": 100,
-      "maximumReports": 199,
-      "contributors": 9,
-      "minimumSpecies": 20,
-      "maximumSpecies": 59
+      "reports": 1994,
+      "speciesReported": 61
+    },
+    {
+      "reports": 1033,
+      "speciesReported": 69
+    },
+    {
+      "reports": 811,
+      "speciesReported": 66
+    },
+    {
+      "reports": 740,
+      "speciesReported": 70
+    },
+    {
+      "reports": 480,
+      "speciesReported": 58
+    },
+    {
+      "reports": 464,
+      "speciesReported": 68
+    },
+    {
+      "reports": 449,
+      "speciesReported": 50
+    },
+    {
+      "reports": 338,
+      "speciesReported": 60
+    },
+    {
+      "reports": 290,
+      "speciesReported": 58
+    },
+    {
+      "reports": 257,
+      "speciesReported": 42
+    },
+    {
+      "reports": 232,
+      "speciesReported": 58
+    },
+    {
+      "reports": 231,
+      "speciesReported": 40
+    },
+    {
+      "reports": 222,
+      "speciesReported": 43
+    },
+    {
+      "reports": 175,
+      "speciesReported": 42
+    },
+    {
+      "reports": 173,
+      "speciesReported": 53
+    },
+    {
+      "reports": 158,
+      "speciesReported": 29
+    },
+    {
+      "reports": 143,
+      "speciesReported": 43
+    },
+    {
+      "reports": 110,
+      "speciesReported": 38
+    },
+    {
+      "reports": 108,
+      "speciesReported": 41
+    },
+    {
+      "reports": 107,
+      "speciesReported": 29
+    },
+    {
+      "reports": 105,
+      "speciesReported": 36
+    },
+    {
+      "reports": 100,
+      "speciesReported": 33
     }
   ],
   "periods": []

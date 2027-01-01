@@ -1,20 +1,15 @@
-// Fixed, broad historical bands avoid publishing per-person ranks or counts.
-const thresholds=[1000,400,200,100,50,20,10];
+// Only report and species counts, no person identifiers or profile links.
 const exactKeys=(value,expected)=>value && Object.keys(value).sort().join('|')===expected.sort().join('|');
 const validRange=value=>exactKeys(value,['first','last'])&&/^\d{4}-\d{2}-\d{2}$/.test(value.first)&&/^\d{4}-\d{2}-\d{2}$/.test(value.last)&&value.first<=value.last;
-function validateBands(data,minGroup=5){
-  if(!Number.isInteger(data.totalContributors)||data.totalContributors<minGroup||!Array.isArray(data.bands))throw Error('Invalid grouped counts');
-  let previousFloor=Infinity,total=0;
-  for(const band of data.bands){
-    const low=band.minimumReports,high=band.maximumReports;
-    if(!exactKeys(band,['minimumReports','maximumReports','contributors','minimumSpecies','maximumSpecies'])||!thresholds.includes(low)||low>=previousFloor
-      ||(high===null?previousFloor!==Infinity:(!thresholds.includes(high+1)||high<low||high>=previousFloor))
-      ||!Number.isInteger(band.contributors)||band.contributors<minGroup
-      ||!Number.isInteger(band.minimumSpecies)||band.minimumSpecies<1||(band.minimumSpecies!==1&&band.minimumSpecies%10!==0)
-      ||!Number.isInteger(band.maximumSpecies)||band.maximumSpecies<band.minimumSpecies||band.maximumSpecies%10!==9)throw Error('Invalid reporting band');
-    previousFloor=low;total+=band.contributors;
+function validateRankings(data,minGroup=5){
+  if(!Number.isInteger(data.totalContributors)||data.totalContributors<minGroup||!Array.isArray(data.rankings)||data.rankings.length!==Math.min(25,data.totalContributors))throw Error('Invalid name-free rankings');
+  let previous=null;
+  for(const row of data.rankings){
+    if(!exactKeys(row,['reports','speciesReported'])||!Number.isInteger(row.reports)||row.reports<1
+      ||!Number.isInteger(row.speciesReported)||row.speciesReported<1||row.speciesReported>row.reports
+      ||(previous&&(previous.reports<row.reports||(previous.reports===row.reports&&previous.speciesReported<row.speciesReported))))throw Error('Invalid name-free row');
+    previous=row;
   }
-  if(total>data.totalContributors)throw Error('Reporting bands exceed total contributors');
 }
 function validPeriodDates(period){
   if(period.periodKey.includes('_')){
@@ -24,18 +19,18 @@ function validPeriodDates(period){
   return period.archiveDateRange.first.startsWith(period.periodKey)&&period.archiveDateRange.last.startsWith(period.periodKey);
 }
 export function validateCommunityReporting(data) {
-  if(!exactKeys(data,['schemaVersion','source','archiveDateRange','totalContributors','minimumGroupSize','bands','periods'])
-    ||data.schemaVersion!==4||data.source!=='eBird Basic Dataset, Hammersmith & Fulham historical archive'
-    ||!validRange(data.archiveDateRange)||data.minimumGroupSize!==5||!Array.isArray(data.periods))throw Error('Invalid grouped reporting summary');
-  validateBands(data);
+  if(!exactKeys(data,['schemaVersion','source','archiveDateRange','totalContributors','minimumGroupSize','rankings','periods'])
+    ||data.schemaVersion!==5||data.source!=='eBird Basic Dataset, Hammersmith & Fulham historical archive'
+    ||!validRange(data.archiveDateRange)||data.minimumGroupSize!==5||!Array.isArray(data.periods))throw Error('Invalid name-free reporting summary');
+  validateRankings(data);
   const keys=new Set();
   for(const period of data.periods){
-    if(!exactKeys(period,['periodKey','archiveDateRange','totalContributors','bands'])||!(/^[0-9]{4}$/.test(period.periodKey)||/^\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}$/.test(period.periodKey))
+    if(!exactKeys(period,['periodKey','archiveDateRange','totalContributors','rankings'])||!(/^[0-9]{4}$/.test(period.periodKey)||/^\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}$/.test(period.periodKey))
        ||keys.has(period.periodKey)||!validRange(period.archiveDateRange)
        ||!validPeriodDates(period)
        ||period.archiveDateRange.first<data.archiveDateRange.first||period.archiveDateRange.last>data.archiveDateRange.last
        ||period.totalContributors>data.totalContributors)throw Error('Invalid reporting period');
-    keys.add(period.periodKey);validateBands(period);
+    keys.add(period.periodKey);validateRankings(period);
   }
   return data;
 }
@@ -51,14 +46,9 @@ export function reportingPeriods(now=new Date()){
     {id:'this-year',key:String(year),label:'This year',first:year+'-01-01',last}
   ];
 }
-const bandsMarkup=bands=>{
-  const range=band=>number(band.minimumReports)+(band.maximumReports===null?'+':'–'+number(band.maximumReports));
-  let index=0;
-  const rows=bands.flatMap(band=>Array.from({length:band.contributors},()=>{
-    const label='Birder '+String(++index).padStart(2,'0');
-    return `<tr><th scope="row">${label}</th><td>${range(band)}</td><td>${number(band.minimumSpecies)}–${number(band.maximumSpecies)}</td></tr>`;
-  }));
-  return rows.length?`<div class="community-individuals"><table><caption>Most active birders · anonymised ranges</caption><thead><tr><th scope="col">Birder</th><th scope="col">Reports</th><th scope="col">Species / hybrids</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p>No reporting groups large enough to share anonymously.</p>';
+const rankingsMarkup=rankings=>{
+  const rows=rankings.map((row,index)=>`<tr><th scope="row">${index+1}</th><td>${number(row.reports)}</td><td>${number(row.speciesReported)}</td></tr>`);
+  return rows.length?`<div class="community-individuals"><table><caption>Top ${rankings.length} birders by reports</caption><thead><tr><th scope="col">Rank</th><th scope="col">Reports</th><th scope="col">Species / hybrids</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p>Not enough contributor records to show rankings.</p>';
 };
 export function communityPeriodMarkup(data,periodId='30days',now=new Date()){
   validateCommunityReporting(data);
@@ -71,13 +61,13 @@ export function communityPeriodMarkup(data,periodId='30days',now=new Date()){
   return `<p class="community-archive-meta">Contributor records · ${date(entry.archiveDateRange.first)} to ${date(entry.archiveDateRange.last)}</p>
   ${partial?`<p class="community-partial"><strong>Incomplete period.</strong> Only historic records in the dates above are included.</p>`:''}
   <p><strong>${number(entry.totalContributors)} birders</strong> contributed reports represented in these records.</p>
-  ${bandsMarkup(entry.bands)}<p class="community-archive-note">One species report per checklist and contributor. Each row represents one birder. Counts are shown as shared ranges; labels do not identify people or establish exact ranks.</p>`;
+  ${rankingsMarkup(entry.rankings)}<p class="community-archive-note">One species report per checklist and contributor. Names and account IDs are not shown. Species and hybrids are counted once per birder.</p>`;
 }
 function historicalMarkup(data){
   return `<p class="community-archive-meta">Historical archive · ${date(data.archiveDateRange.first)} to ${date(data.archiveDateRange.last)}</p>
   <p><strong>${number(data.totalContributors)} birders</strong> contributed reports represented in these records.</p>
-  ${bandsMarkup(data.bands)}
-  <p class="community-archive-note">One species report per checklist and contributor. Each row represents one birder. Counts are shown as shared ranges; labels do not identify people or establish exact ranks. These are historic reports, not a live leaderboard.</p>`;
+  ${rankingsMarkup(data.rankings)}
+  <p class="community-archive-note">One species report per checklist and contributor. Names and account IDs are not shown. Species and hybrids are counted once per birder. These are historic reports, not a live leaderboard.</p>`;
 }
 export function communityReportingMarkup(data){validateCommunityReporting(data);return historicalMarkup(data);}
 async function renderCommunityReporting(){

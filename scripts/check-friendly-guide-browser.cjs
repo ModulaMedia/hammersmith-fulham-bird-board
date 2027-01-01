@@ -113,8 +113,8 @@ async function verify(){
    assert((await page.locator('#community-report-range').innerText()).includes('Last 30 days'));
    await page.locator('#community-reporting-content .community-individuals').waitFor();
    assert.equal(await page.locator('.community-individuals tbody tr').count(),25);
-   assert((await page.locator('.community-individuals tbody tr').first().innerText()).includes('1,000+'));
-   assert((await page.locator('.community-individuals tbody tr').first().innerText()).includes('Birder 01'));
+   assert.equal(await page.locator('.community-individuals tbody tr:first-child th').innerText(),'1');
+   assert(Number((await page.locator('.community-individuals tbody tr:first-child td').first().innerText()).replace(/,/g,''))>=1000);
    assert((await page.locator('#community-reporting-content').innerText()).includes('654 birders'));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'community reporting fits '+width);
    await page.getByRole('link',{name:'Home',exact:true}).click();

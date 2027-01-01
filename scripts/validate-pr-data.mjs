@@ -27,7 +27,8 @@ const lookup=createSpeciesLookup(history);
 const {validateCommunityReporting}=await moduleAt('dist/community-reporting.mjs');
 const contributionSummary=validateCommunityReporting(await json('dist/data/community-reporting.json'));
 assert.deepEqual(contributionSummary.archiveDateRange,history.dataDateRange,'Community reporting archive range differs from historical species archive');
-assert(contributionSummary.bands.every(b=>b.minimumSpecies<=history.species.length));
+assert(contributionSummary.rankings.every(b=>b.speciesReported<=history.species.length));
+assert(contributionSummary.rankings.reduce((n,b)=>n+b.reports,0)<=history.recordCount);
 for(const image of validateImages(await json('dist/data/bird-images.json'),lookup).values())for(const key of ['imageUrl','smallImageUrl'])await fs.access(path.resolve(dist,image[key]));
 console.log('Published metadata schema, READY release hashes, rankings, species identities and verified photo assets pass.');
 for(const file of published.filter(f=>f.endsWith('.html'))){const html=await fs.readFile(file,'utf8');for(const match of html.matchAll(/(?:src|href)=["'](\.\/[^"'#?]+)["']/g)){if(match[1].includes('${'))continue;await fs.access(path.resolve(path.dirname(file),match[1]));}}

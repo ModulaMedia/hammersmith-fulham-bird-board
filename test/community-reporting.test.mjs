@@ -4,18 +4,21 @@ import fs from 'node:fs/promises';
 import {validateCommunityReporting,communityReportingMarkup,communityPeriodMarkup,reportingPeriods} from '../dist/community-reporting.mjs';
 const read=async name=>JSON.parse(await fs.readFile(new URL('../dist/data/'+name,import.meta.url),'utf8'));
 const data=await read('community-reporting.json'),history=await read('ebird-history.json');
-test('ranked reporting bands are grouped, accurate to the historical archive and non-identifying',()=>{
+test('individual counts have no names or identifiers and match archive coverage',()=>{
  assert.deepEqual(data.archiveDateRange,history.dataDateRange);
  assert.equal(data.totalContributors,654);
- assert.deepEqual(data.bands.map(b=>[b.minimumReports,b.maximumReports,b.contributors]),[[1000,null,5],[400,999,5],[200,399,6],[100,199,9]]);
+ assert.equal(data.rankings.length,25);
  assert.doesNotThrow(()=>validateCommunityReporting(data));
+ assert(data.rankings.every(b=>b.speciesReported<=history.species.length));
+ assert(data.rankings.reduce((n,b)=>n+b.reports,0)<=history.recordCount);
  const html=communityReportingMarkup(data);
- assert.match(html,/1,000\+/);assert.match(html,/Birder 01/);assert.equal((html.match(/<th scope="row">Birder /g)||[]).length,25);assert.match(html,/not a live leaderboard/);assert.match(html,/Reports/);assert.match(html,/Species \/ hybrids/);
- assert(data.bands.every(b=>b.minimumSpecies<=history.species.length));
- assert.doesNotMatch(html,/8842|8,842|2457|2,457|OBSERVER ID|checklistId|userId/);
+ assert.match(html,/Top 25 birders by reports/);
+ assert.equal((html.match(/<th scope="row">/g)||[]).length,25);
+ assert.match(html,/Species \/ hybrids/);
+ assert.doesNotMatch(html,/OBSERVER ID|checklistId|userId|href=/);
 });
-test('publishing small bands, individual identifiers or overcounts fails closed',()=>{
- for(const mutate of [d=>{d.bands[0].contributors=1},d=>{d.bands[0].observerId='private'},d=>{d.bands[0].contributors=700},d=>{d.individualCounts=[8842]},d=>{d.bands.reverse()},d=>{d.bands[0].exactReports=1234},d=>{d.bands[0].minimumSpecies=23}]){
+test('publishing individual identifiers, invalid counts or unsorted rankings fails closed',()=>{
+ for(const mutate of [d=>{d.rankings[0].observerId='private'},d=>{d.rankings[0].reports=0},d=>{d.rankings[0].speciesReported=0},d=>{d.rankings.reverse()},d=>{d.rankings.pop()}]){
   const copy=structuredClone(data);mutate(copy);assert.throws(()=>validateCommunityReporting(copy));
  }
 });
@@ -29,5 +32,5 @@ test('last 30 days and this year use London calendar dates and do not invent ran
  assert.match(communityPeriodMarkup(data,'30days',now),/Individual birder rankings are not available/);
  assert.match(communityPeriodMarkup(data,'this-year',now),/Individual birder rankings are not available/);
  assert.match(communityPeriodMarkup(data,'all',now),/654 birders/);
- assert(data.periods.every(p=>p.bands.every(b=>b.contributors>=5)));
+ assert(data.periods.every(p=>p.rankings.length>=5));
 });
