@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {createSpeciesLookup,validateImages} from '../dist/bird-cards-data.mjs';
+import {validateFacts} from '../dist/bird-facts.mjs';
+import {chooseWeeklyBird,chooseFeaturedPlaces,weeklyMarkup,topTenMarkup} from '../dist/home-editorial.mjs';
+const read=async name=>JSON.parse(await fs.readFile(new URL('../dist/data/'+name,import.meta.url),'utf8'));
+const history=await read('ebird-history.json'), lookup=createSpeciesLookup(history);
+const photos=validateImages(await read('bird-images.json'),lookup), facts=validateFacts(await read('bird-facts.json'),lookup);
+test('weekly feature is stable in a London calendar week and uses a verified image and profile',()=>{
+  const first=chooseWeeklyBird(lookup,photos,facts,new Date('2026-12-28T00:00:00Z'));
+  const last=chooseWeeklyBird(lookup,photos,facts,new Date('2027-01-03T23:59:59Z'));
+  const next=chooseWeeklyBird(lookup,photos,facts,new Date('2027-01-04T00:00:00Z'));
+  assert.equal(first.scientificName,last.scientificName);
+  assert.notEqual(first.scientificName,next.scientificName);
+  assert(photos.has(first.scientificName));assert(facts.get(first.scientificName).fields.identification);
+  const html=weeklyMarkup(first,photos.get(first.scientificName),facts.get(first.scientificName));
+  assert.match(html,/Bird of the week/);assert.match(html,/Photo and fact sources/);
+  assert.match(html,/data-bird-species/);assert.match(html,/Species photograph/);
+  assert.equal(chooseWeeklyBird(lookup,new Map(),facts,new Date()),null);
+});
+test('homepage top ten exactly matches existing historical borough rankings',async()=>{
+  const ranking=await read('bird-rankings.json');
+  assert.deepEqual(lookup.rows.slice(0,10).map(r=>[r.scientificName,r.records,r.rank]),ranking.rankings.borough.slice(0,10).map(r=>[r.scientificName,r.records,r.rank]));
+  const html=topTenMarkup(lookup,photos,history.dataDateRange);
+  assert.equal((html.match(/class="editorial-rank"/g)||[]).length,10);
+  assert.match(html,/not individual birds/);assert.match(html,/href="#rankings"/);
+});
+test('only three verified borough places are selected, no private or outside sites',async()=>{
+  const feed=await read('observations.json'), places=chooseFeaturedPlaces(feed);
+  assert.deepEqual(places.map(p=>p.id),['L1973820','L12106898','L939893']);
+  assert(places.every(p=>feed.hotspots.some(h=>h.locId===p.id)));
+  assert.deepEqual(chooseFeaturedPlaces({hotspots:[{locId:'L939896',name:'London Wetland Centre'}]}).map(p=>p.id),['L939893']);
+});

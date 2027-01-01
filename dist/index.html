@@ -193,16 +193,19 @@
 
     <dialog class="tv-dialog" id="tv-dialog" aria-labelledby="tv-title"><h2 id="tv-title">Show the bird board on a TV</h2><p>The site can prepare a full-screen display, but the browser controls casting to your TV.</p><ol><li>On a Samsung phone, swipe down twice and tap <strong>Smart View</strong> or <strong>Cast</strong>, then select your TV.</li><li>On a computer with Chrome, open the ⋮ menu, choose <strong>Cast</strong>, then select your TV and cast this tab.</li></ol><p>Make sure your phone or computer and TV are on the same Wi‑Fi network.</p><button id="start-tv" type="button">Start full-screen TV view</button><button id="close-tv" class="secondary" type="button">Close</button></dialog>
     <div class="tv-navigation" id="tv-navigation" hidden><button type="button" id="tv-prev" aria-label="Previous screen">←</button><span id="tv-screen-count">Screen 1</span><button type="button" id="tv-next" aria-label="Next screen">→</button><button class="tv-exit" type="button" id="tv-exit">Exit TV</button></div>
-<section class="sightings-overview latest-overview" id="sightings-overview" data-view="overview" tabindex="-1" aria-labelledby="sightings-overview-title">
+<section class="sightings-overview latest-overview" id="sightings-overview" data-view="overview" tabindex="-1" aria-label="Home">
       <section class="borough-intro" aria-label="Explore the borough"><p>From the grasslands of Wormwood Scrubs to the banks of the Thames, discover the birds and habitats of Hammersmith &amp; Fulham.</p><a class="borough-map-link" href="#map" data-route="map" data-show-habitats>Explore the habitat map <span aria-hidden="true">→</span></a></section>
+      <section id="weekly-bird" class="home-editorial" hidden aria-label="Bird of the week"></section>
+      <section class="notable-box home-editorial" id="overview-notables" hidden aria-labelledby="overview-notable-title"></section>
+      <section id="home-places" class="home-editorial" aria-label="Explore nearby"><div class="editorial-section-heading"><div><p class="editorial-kicker">Out and about</p><h2>Explore nearby</h2></div><a href="#map" data-route="map">Birdwatching map →</a></div><ul id="home-places-list" class="editorial-places"></ul></section>
+      <section id="home-top-ten" class="home-editorial" hidden aria-label="Most reported birds"></section>
       <p class="eyebrow">Local bird reports <span aria-hidden="true">·</span> eBird</p><h2 id="sightings-overview-title">Latest sightings</h2>
       <p id="latest-status" role="status">Loading the local reporting feed…</p>
-      <div id="dashboard-summary" class="dashboard-summary"></div>
-      <section class="notable-box" id="overview-notables" hidden aria-labelledby="overview-notable-title"></section>
       <div id="latest-sightings" class="latest-sightings" aria-live="polite"></div>
       <p class="photo-note" id="latest-photo-note" hidden>Photos show what each species looks like, not the actual sighting.</p>
       <details id="latest-photo-credits" class="latest-photo-credits" hidden><summary>Photograph credits</summary><ul></ul></details>
       <a class="overview-cta" href="#sightings" data-route="sightings">Explore all local sightings →</a>
+      <details id="home-monthly-figures" class="editorial-credits"><summary>This month’s figures</summary><div id="dashboard-summary" class="dashboard-summary"></div></details>
     </section>
     <nav class="explore-subnav" id="explore-subnav" aria-label="Bird guide sections" hidden>
       <a href="#explore" data-route="explore">Species guide</a>
@@ -326,14 +329,14 @@
     }
     return [...grouped.values()].sort((a,b)=>(order==="reports"?b.count-a.count:0)||b.latest.localeCompare(a.latest)||a.name.localeCompare(b.name));
   }
-  function notableSightingsMarkup(records,headingId,label,{limit=Infinity,showEmpty=true}={}){
+  function notableSightingsMarkup(records,headingId,label,{limit=Infinity,showEmpty=true,title="Unusual sightings"}={}){
     const rows=groupSightings(records.filter(r=>r.notable===true));
     if(!rows.length&&!showEmpty)return '';
     const context={
       'Larus michahellis':{text:'A scarce British gull, with a predominantly southern distribution. It can join mixed gull flocks inland in autumn and winter.',source:'https://www.bto.org/learn/about-birds/birdfacts/yellow-legged-gull',description:'Look for the adult’s vivid yellow legs, slate-grey back (darker than a Herring Gull) and yellow bill marked with red. Immature birds look different.',idSource:'https://www.rspb.org.uk/birds-and-wildlife/yellow-legged-gull/',idLabel:'RSPB'},
       'Larus cachinnans':{text:'A scarce visitor from continental Europe, most often encountered in Britain during autumn and winter. Its westward range expansion has brought it into British gull flocks.',source:'https://www.bto.org/learn/about-birds/birdfacts/caspian-gull',description:'Adults have a clean white head, an elongated pale bill and noticeably long wings.',idSource:'https://www.bto.org/learn/about-birds/birdfacts/caspian-gull',idLabel:'BTO'}
     };
-    return '<h3 id="'+headingId+'"><span class="notable-kicker">Field notes · '+esc(label)+'</span>Unusual sightings <span class="notable-badge">Flagged by eBird</span></h3>'+(rows.length?'<ul class="notable-stories">'+rows.slice(0,limit).map(g=>{
+    return '<h3 id="'+headingId+'"><span class="notable-kicker">Field notes · '+esc(label)+'</span>'+esc(title)+' <span class="notable-badge">Flagged by eBird</span></h3>'+(rows.length?'<ul class="notable-stories">'+rows.slice(0,limit).map(g=>{
       const photo=typeof latestPhotos!=='undefined'?latestPhotos.get(g.latin):null;
       const archive=typeof ebirdHistory!=='undefined'?ebirdHistory.species?.find(s=>s.scientificName===g.latin):null;
       const note=context[g.latin];
@@ -389,14 +392,13 @@
     const monthRows=originalReports.filter(r=>r.date?.slice(0,7)===monthKey);
     summary.innerHTML='<div class="stat-tile"><span class="stat-label">Species</span><strong>'+new Set(monthRows.map(r=>r.latin||r.species)).size+'</strong><span>This month</span></div><div class="stat-tile"><span class="stat-label">Reports</span><strong>'+monthRows.length+'</strong><span>This month</span></div><a class="stat-tile locations-tile" href="#map" data-route="map" aria-label="Locations reporting this month: view map"><span class="stat-label">Locations</span><strong>'+new Set(monthRows.map(r=>r.hotspotId||r.hotspot).filter(Boolean)).size+'</strong><span>This month · map <span aria-hidden="true">→</span></span></a>';
     const notable=document.querySelector('#overview-notables');
-    if(notable){notable.innerHTML=notableSightingsMarkup(monthRows,'overview-notable-title','This month',{limit:3,showEmpty:false});notable.hidden=!notable.innerHTML;}
-    const monthCounts=new Map(groupSightings(monthRows).map(g=>[g.latin||g.name,g.count]));
-    const shown=rows.slice(0,8);
+    if(notable){const end=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/London'}).formatToParts(new Date()).reduce((obj,p)=>(obj[p.type]=p.value,obj),{});const endDate=end.year+'-'+end.month+'-'+end.day;const start=new Date(Date.parse(endDate+'T00:00:00Z')-29*86400000).toISOString().slice(0,10);const recent=originalReports.filter(r=>r.date>=start&&r.date<=endDate);notable.innerHTML=notableSightingsMarkup(recent,'overview-notable-title','Last 30 days',{limit:2,showEmpty:true,title:'Worth a look'});if(recent.some(r=>r.notable===true))notable.innerHTML+='<p class="editorial-footnote">Reported sightings; birds may have moved on.</p>';notable.hidden=false;}
+    const shown=rows.slice(0,4);
     const credits=shown.filter(g=>latestPhotos.has(g.latin)).map(g=>latestPhotos.get(g.latin));
     list.innerHTML=shown.map(g=>{
       const photo=latestPhotos.get(g.latin);
       const picture=photo?'<figure class="sighting-photo"><img src="'+esc(photo.smallImageUrl)+'" alt="" width="88" height="88" loading="lazy" decoding="async"></figure>':'<figure class="sighting-photo sighting-photo-empty" aria-hidden="true"><img src="./icons/bird.svg" alt="" width="48" height="48"></figure>';
-      return '<article class="latest-report">'+picture+'<div class="sighting-identity">'+birdNameMarkup(g.name)+'<span class="latin">'+esc(g.latin)+'</span><small class="overview-report-count">'+(monthCounts.get(g.latin||g.name)||0)+' report'+((monthCounts.get(g.latin||g.name)||0)===1?'':'s')+' this month</small>'+(g.notable?'<small class="report-notable">Flagged as unusual by eBird</small>':'')+'</div><div class="sighting-detail"><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time><span>'+locationLinksMarkup(g)+'</span></div></article>';
+      return '<article class="latest-report">'+picture+'<div class="sighting-identity">'+birdNameMarkup(g.name)+'<span class="latin">'+esc(g.latin)+'</span>'+(g.notable?'<small class="report-notable">Flagged as unusual by eBird</small>':'')+'</div><div class="sighting-detail"><time datetime="'+esc(g.latest)+'">'+esc(reportDate(g.latest))+'</time><span>'+locationLinksMarkup(g)+'</span></div></article>';
     }).join('');
     const creditBox=document.querySelector('#latest-photo-credits');
     creditBox.hidden=!credits.length;document.querySelector('#latest-photo-note').hidden=!credits.length;
@@ -699,6 +701,7 @@
   loadEbirdHistory();
   </script>
   <script type="module" src="./bird-rankings.mjs"></script>
+  <script type="module" src="./home-editorial.mjs"></script>
   <script type="module" src="./bird-cards.mjs"></script>
   <script type="module" src="./dashboard.mjs"></script>
 </body>

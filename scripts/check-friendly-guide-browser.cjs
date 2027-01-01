@@ -19,7 +19,18 @@ async function verify(){
    const page=await browser.newPage({viewport:{width,height:850},serviceWorkers:'block'});
    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
    await page.route('**/*',route=>route.request().url().startsWith(url+'/')?route.continue():route.abort());
-   await page.goto(url);await page.locator('#dashboard-summary .stat-tile').first().waitFor();
+   await page.goto(url);await page.locator('#dashboard-summary .stat-tile').first().waitFor({state:'attached'});
+   await page.locator('#weekly-bird .weekly-feature').waitFor();
+   assert.equal(await page.locator('#home-top-ten .editorial-top-ten li').count(),10);
+   assert.equal(await page.locator('#home-places-list a').count(),3);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'homepage fits '+width);
+   await page.locator('#weekly-bird button[data-bird-species]').click();
+   await page.getByRole('dialog').locator('.bird-facts-primary').getByText('Identification tips',{exact:true}).waitFor();
+   await page.getByRole('dialog').locator('.bird-card-close').click();
+   await page.locator('#home-places-list a').first().click();
+   await page.locator('#hotspot-map').waitFor();
+   assert(await page.getByRole('heading',{name:'Birdwatching map'}).isVisible());
+   await page.getByRole('link',{name:'Home',exact:true}).click();
    const nav=page.locator('#main-navigation a');
    assert.deepEqual(await nav.allTextContents(),['Home','Recent sightings','Birdwatching map','Bird calls','Bird guide']);
    assert(await nav.evaluateAll(items=>items.every(el=>{const a=el.getBoundingClientRect(),s=el.querySelector('span').getBoundingClientRect();return s.left>=a.left-1&&s.right<=a.right+1&&s.bottom<=a.bottom+1&&a.left>=0&&a.right<=innerWidth;})),'navigation fits '+width);
@@ -67,6 +78,8 @@ async function verify(){
    await page.locator('#info-sources summary').filter({hasText:'Bird calls'}).click();
    assert.equal(await page.locator('#info-sources details[open]').count(),0);
    await page.getByRole('link',{name:'Home',exact:true}).click();
+   assert(!(await page.locator('#dashboard-summary').isVisible()));
+   await page.locator('#home-monthly-figures summary').click();
    assert(await page.locator('#dashboard-summary').isVisible());
    assert.deepEqual(errors,[]);
    await page.close();

@@ -422,3 +422,52 @@ html:not(.tv-mode) .bird-guide-link { margin:7px 0; }
 #info-sources :is(.source-explanation,.archive-sources)>summary{color:var(--field-pine);font-weight:650;cursor:pointer;padding:13px 4px;min-height:44px;box-sizing:border-box}
 #info-sources :is(.source-explanation,.archive-sources)>summary:focus-visible{outline:2px solid var(--field-pine);outline-offset:2px}
 #info-sources .source-explanation p{margin:0 4px 14px}
+
+/* A field-journal home: the photograph leads, the data supports it. */
+html:not(.tv-mode) .home-editorial{margin:0 0 34px;min-width:0}
+html:not(.tv-mode) .weekly-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--field-card);border:1px solid var(--field-line);border-radius:14px;overflow:hidden}
+html:not(.tv-mode) .weekly-photo{margin:0;position:relative;background:var(--field-tint);display:grid;align-items:center;min-width:0}
+html:not(.tv-mode) .weekly-photo img{display:block;width:100%;height:clamp(260px,36vw,440px);object-fit:contain}
+html:not(.tv-mode) .weekly-photo figcaption{position:absolute;bottom:0;right:0;padding:3px 8px;background:var(--field-card);font-size:.68rem;color:var(--field-muted)}
+html:not(.tv-mode) .weekly-copy{padding:clamp(18px,3.4vw,42px);align-self:center;min-width:0}
+html:not(.tv-mode) .editorial-kicker{margin:0;color:var(--field-pine);font-weight:750;text-transform:uppercase;letter-spacing:.09em;font-size:.71rem}
+html:not(.tv-mode) .weekly-copy h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:7px 0}
+html:not(.tv-mode) .weekly-latin{font-style:italic;color:var(--field-muted);font-size:.86rem;margin:0 0 17px}
+html:not(.tv-mode) .weekly-habitat{font-size:.9rem;color:var(--field-muted)}
+html:not(.tv-mode) .weekly-profile .bird-species-trigger{background:var(--field-pine);color:white!important;padding:10px 15px;border-radius:6px;font-weight:700;text-decoration:none}
+html:not(.tv-mode) .editorial-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+html:not(.tv-mode) .editorial-section-heading h2{margin:4px 0 6px;font-size:clamp(1.6rem,2.9vw,2.05rem)}
+html:not(.tv-mode) .editorial-section-heading>a{color:var(--field-pine);font-size:.86rem;font-weight:700;flex:none;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+html:not(.tv-mode) .editorial-places,html:not(.tv-mode) .editorial-top-ten{list-style:none;padding:0;margin:12px 0;display:grid;gap:12px}
+html:not(.tv-mode) .editorial-places{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:not(.tv-mode) .editorial-places li{min-width:0}
+html:not(.tv-mode) .editorial-places a{display:flex;flex-direction:column;gap:4px;position:relative;color:var(--field-ink);background:var(--field-tint);border:1px solid var(--field-line);border-radius:9px;padding:17px 37px 17px 17px;height:100%;text-decoration:none}
+html:not(.tv-mode) .editorial-place-label{font-size:.68rem;color:var(--field-pine);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+html:not(.tv-mode) .editorial-places strong{font-size:1.06rem;line-height:1.3;color:var(--field-pine)}
+html:not(.tv-mode) .editorial-places small{font-size:.79rem;color:var(--field-muted)}
+html:not(.tv-mode) .editorial-place-arrow{position:absolute;right:15px;top:50%;color:var(--field-pine);font-weight:700}
+html:not(.tv-mode) .editorial-places a:hover{border-color:var(--field-pine);background:#dce7d9}
+html:not(.tv-mode) .editorial-deck,html:not(.tv-mode) .editorial-footnote{color:var(--field-muted);font-size:.82rem;margin:0 0 9px}
+html:not(.tv-mode) .editorial-top-ten{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+html:not(.tv-mode) .editorial-top-ten li{min-width:0;background:var(--field-card);border:1px solid var(--field-line);border-radius:8px;overflow:hidden}
+html:not(.tv-mode) .editorial-thumb{margin:0;position:relative;background:var(--field-tint);height:100px}
+html:not(.tv-mode) .editorial-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+html:not(.tv-mode) .editorial-rank{position:absolute;top:6px;left:6px;border-radius:50%;background:var(--field-pine);color:white;min-width:25px;height:25px;text-align:center;line-height:25px;font-size:.74rem;font-weight:700}
+html:not(.tv-mode) .editorial-top-ten li>div{padding:8px 9px 12px}
+html:not(.tv-mode) .editorial-top-ten .bird-species-trigger{font-size:.87rem;font-weight:720;line-height:1.3;text-align:left;overflow-wrap:anywhere;color:var(--field-pine)}
+html:not(.tv-mode) .editorial-count{display:block;color:var(--field-muted);font-size:.75rem;font-variant-numeric:tabular-nums;margin-top:3px}
+html:not(.tv-mode) .editorial-credits{margin:6px 0;color:var(--field-muted);font-size:.77rem}
+html:not(.tv-mode) .editorial-credits summary{cursor:pointer;color:var(--field-pine);padding:8px 0}
+html:not(.tv-mode) .editorial-credits li{overflow-wrap:anywhere;margin:5px 0}
+html:not(.tv-mode) #home-monthly-figures{margin:8px 0 0}
+@media(max-width:740px){
+ html:not(.tv-mode) .weekly-feature{grid-template-columns:1fr}
+ html:not(.tv-mode) .weekly-photo img{height:clamp(190px,58vw,310px)}
+ html:not(.tv-mode) .home-editorial{margin-bottom:25px}
+ html:not(.tv-mode) .editorial-section-heading{align-items:flex-start;flex-direction:column;gap:0}
+ html:not(.tv-mode) .editorial-section-heading>a{padding:2px 0 5px}
+ html:not(.tv-mode) .editorial-places{grid-template-columns:1fr;gap:7px}
+ html:not(.tv-mode) .editorial-places a{padding:12px 36px 12px 13px}
+ html:not(.tv-mode) .editorial-top-ten{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ html:not(.tv-mode) .editorial-thumb{height:90px}
+}
