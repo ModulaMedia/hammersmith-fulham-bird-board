@@ -65,7 +65,10 @@ async function verify(){
    await page.getByRole('link',{name:'Bird calls',exact:true}).click();
    assert(await page.getByRole('heading',{name:'Bird calls'}).isVisible());
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Bird calls fits '+width);
-   assert((await page.locator('#panel-birdweather').innerText()).includes('have not been verified by a person'));
+   assert((await page.locator('#panel-birdweather').innerText()).includes('occasional errors are possible'));
+   await page.getByText(/Minimum confidence 85%/).waitFor();
+   const scores=await page.locator('#birdweather-rows .confidence').allTextContents();
+   assert(scores.every(v=>Number(v.match(/\d+/)?.[0])>=85));
    await page.getByRole('link',{name:'Birdwatching map',exact:true}).click();
    await page.locator('#hotspot-map').waitFor();
    assert(await page.getByRole('heading',{name:'Birdwatching map'}).isVisible());
