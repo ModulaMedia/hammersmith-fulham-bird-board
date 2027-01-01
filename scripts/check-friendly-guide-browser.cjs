@@ -21,7 +21,7 @@ async function verify(){
    await page.route('**/*',route=>route.request().url().startsWith(url+'/')?route.continue():route.abort());
    await page.goto(url);await page.locator('#dashboard-summary .stat-tile').first().waitFor();
    const nav=page.locator('#main-navigation a');
-   assert.deepEqual(await nav.allTextContents(),['Home','Recent sightings','Where to watch','Bird calls','Bird guide']);
+   assert.deepEqual(await nav.allTextContents(),['Home','Recent sightings','Birdwatching map','Bird calls','Bird guide']);
    assert(await nav.evaluateAll(items=>items.every(el=>{const a=el.getBoundingClientRect(),s=el.querySelector('span').getBoundingClientRect();return s.left>=a.left-1&&s.right<=a.right+1&&s.bottom<=a.bottom+1&&a.left>=0&&a.right<=innerWidth;})),'navigation fits '+width);
    await page.getByRole('link',{name:'Bird guide',exact:true}).click();
    await page.locator('#archive-pattern-rows .archive-row').first().waitFor();
@@ -38,15 +38,34 @@ async function verify(){
    await page.locator('#seasonal-taxon').selectOption('Psittacula krameri');
    assert((await page.locator('#seasonal-chart').innerText()).includes('Ring-necked Parakeet'));
    await page.getByRole('link',{name:'Most reported birds',exact:true}).click();
+   await page.locator('#rankings-rows tr').first().waitFor();
+   const rankLimit=page.locator('#rankings-limit');
+   assert.equal(await rankLimit.inputValue(),'10');
+   for(const count of [10,25,50,100]){
+    await rankLimit.selectOption(String(count));
+    assert.equal(await page.locator('#rankings-rows tr').count(),count);
+    assert.equal(await page.locator('#rankings-rows tr:last-child td:first-child').innerText(),String(count));
+   }
+   await rankLimit.selectOption('all');
+   assert.equal(await page.locator('#rankings-rows tr').count(),25);
+   assert(await page.locator('#rankings-next').isVisible());
    await page.locator('#rankings-search').fill('Rose-ringed Parakeet');
    await page.locator('#rankings-rows').getByRole('button',{name:'Ring-necked Parakeet',exact:true}).waitFor();
    await page.getByRole('link',{name:'Bird calls',exact:true}).click();
    assert(await page.getByRole('heading',{name:'Bird calls'}).isVisible());
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Bird calls fits '+width);
    assert((await page.locator('#panel-birdweather').innerText()).includes('have not been verified by a person'));
-   await page.getByRole('link',{name:'Where to watch',exact:true}).click();
+   await page.getByRole('link',{name:'Birdwatching map',exact:true}).click();
    await page.locator('#hotspot-map').waitFor();
-   assert(await page.getByRole('heading',{name:'Where to watch'}).isVisible());
+   assert(await page.getByRole('heading',{name:'Birdwatching map'}).isVisible());
+   await page.goto(url+'/#sources');
+   const sourceSections=page.locator('#info-sources details');
+   assert.equal(await sourceSections.count(),11);
+   assert.equal(await page.locator('#info-sources details[open]').count(),0);
+   await page.locator('#info-sources summary').filter({hasText:'Bird calls'}).click();
+   assert(await page.locator('#info-sources details[open] p').isVisible());
+   await page.locator('#info-sources summary').filter({hasText:'Bird calls'}).click();
+   assert.equal(await page.locator('#info-sources details[open]').count(),0);
    await page.getByRole('link',{name:'Home',exact:true}).click();
    assert(await page.locator('#dashboard-summary').isVisible());
    assert.deepEqual(errors,[]);

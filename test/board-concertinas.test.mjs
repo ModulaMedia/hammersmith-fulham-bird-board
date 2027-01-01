@@ -99,7 +99,7 @@ test('only most recorded is published and opens by default, retaining search/sor
   const controls=new Map();
   const sections=['borough'].map(view=>({open:false,dataset:{rankingView:view},querySelector:()=>({append(){}}),addEventListener(name,handler){this[name]=handler;}}));
   const control=id=>{
-    if(!controls.has(id))controls.set(id,{value:id==='sort'?'rank':id==='month'?'10':'',innerHTML:'',textContent:'',querySelectorAll:()=>sections,addEventListener(){}});
+    if(!controls.has(id))controls.set(id,{value:id==='sort'?'rank':(id==='month'||id==='limit')?'10':'',innerHTML:'',textContent:'',querySelectorAll:()=>sections,addEventListener(){}});
     return controls.get(id);
   };
   const context=vm.createContext({document:{querySelector:()=>({querySelector:selector=>control(selector.slice('#rankings-'.length))})},views,selectRows,displayName:globalThis.HFBirdNames.displayName,validateRankings:value=>value,verifyRelease:async()=>{},fetch:async()=>({ok:true,text:async()=>JSON.stringify(data)}),Intl,Date});

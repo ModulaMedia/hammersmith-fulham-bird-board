@@ -62,6 +62,16 @@ test('all five views retain the complete taxon universe including hybrids', () =
     assert.deepEqual(selectRows(committed, {view}).map(r => r.commonName).sort(), expected);
   }
 });
+test('top rankings filter by original report rank before searching or sorting', () => {
+  for (const top of [10,25,50,100]) {
+    const expected = committed.rankings.borough.slice(0, top);
+    assert.deepEqual(selectRows(committed, {top}).map(r => r.rank), expected.map(r => r.rank));
+    assert.deepEqual(selectRows(committed, {top, sort:'name'}).map(r => r.rank).sort((a,b)=>a-b), expected.map(r => r.rank));
+    assert.equal(selectRows(committed, {top, search:committed.rankings.borough[top].scientificName}).length, 0);
+  }
+  assert.equal(selectRows(committed).length, committed.coverage.taxonCount);
+  assert.throws(() => selectRows(committed, {top:11}));
+});
 test('rolling window includes both boundary days and excludes the preceding day', async t => {
   const f = await fixture(t);
   assert.equal(f.build().status, 0);

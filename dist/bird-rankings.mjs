@@ -9,14 +9,15 @@ const labels = {borough:'Most reported', recent:'Recent Rankings', rising:'Risin
 const number = n => n.toLocaleString('en-GB');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 let data, page = 0, activeView = 'borough';
-const pageSize = 25;
 const formatDate = value => new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(`${value}T00:00:00Z`));
 
 function render() {
   const view = activeView;
   const month = Number(control('month').value);
   control('month-label').hidden = view !== 'seasonal';
-  const rows = selectRows(data, {view, month, search:control('search').value, sort:control('sort').value});
+  const top = view === 'borough' && control('limit').value !== 'all' ? Number(control('limit').value) : null;
+  const pageSize = top ?? 25;
+  const rows = selectRows(data, {view, month, top, search:control('search').value, sort:control('sort').value});
   if(control('sort').value==='name')rows.sort((a,b)=>displayName(a.commonName,a.scientificName).localeCompare(displayName(b.commonName,b.scientificName),'en-GB'));
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1));
   const window = `${formatDate(data.recentWindow.start)}–${formatDate(data.recentWindow.end)} (365 days, inclusive)`;
@@ -34,7 +35,7 @@ function render() {
     : ['Recent rank', 'Species or hybrid', '365-day records', 'All-time rank', 'Positions gained / lost', 'Last recorded'];
   control('head').innerHTML = `<tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join('')}</tr>`;
   const taxonLabel = rows.length === 1 ? 'entry' : 'entries';
-  control('caption').textContent = `${labels[view]} · ${number(rows.length)} matching ${taxonLabel}. Scroll the table horizontally on small screens. Sorting changes the order, not each bird’s rank.`;
+  control('caption').textContent = `${top === null ? labels[view] : `Top ${top} most reported`} · ${number(rows.length)} matching ${taxonLabel}. Scroll the table horizontally on small screens. Sorting changes the order, not each bird’s rank.`;
   control('rows').innerHTML = rows.slice(page * pageSize, (page + 1) * pageSize).map(r => {
     const taxon = `<span class="rankings-name">${escape(displayName(r.commonName,r.scientificName))}</span><span class="latin">${escape(r.scientificName)}</span>`;
     const time = value => `<time datetime="${escape(value)}">${escape(formatDate(value))}</time>`;
@@ -45,6 +46,7 @@ function render() {
     return `<tr>${cells.map((cell, i) => `<td${i === 0 || i === 2 ? ' class="rankings-number"' : ''}>${cell}</td>`).join('')}</tr>`;
   }).join('') || `<tr><td colspan="${headers.length}">No birds match that common or scientific name.</td></tr>`;
   control('page-status').textContent = rows.length ? `${page * pageSize + 1}–${Math.min((page + 1) * pageSize, rows.length)} of ${number(rows.length)} ${taxonLabel}` : 'No matching entries';
+  control('previous').hidden = control('next').hidden = rows.length <= pageSize;
   control('previous').disabled = page === 0;
   control('next').disabled = (page + 1) * pageSize >= rows.length;
 }
@@ -98,7 +100,7 @@ async function load() {
     control('error').textContent = 'Bird rankings are temporarily unavailable. Please try again later.';
   }
 }
-for (const id of ['month', 'sort']) control(id).addEventListener('change', () => {page = 0; render();});
+for (const id of ['month', 'sort', 'limit']) control(id).addEventListener('change', () => {page = 0; render();});
 control('search').addEventListener('input', () => {page = 0; render();});
 control('previous').addEventListener('click', () => {page--; render();});
 control('next').addEventListener('click', () => {page++; render();});
