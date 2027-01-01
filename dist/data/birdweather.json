@@ -3,7 +3,7 @@
   "updatedAt": "2027-01-01T21:20:21.304Z",
   "periodHours": 24,
   "confidenceThreshold": 0.85,
-  "recordCount": 17,
+  "recordCount": 15,
   "truncated": false,
   "stations": [
     {
@@ -82,17 +82,6 @@
       "stationId": "30850"
     },
     {
-      "id": "13065782261",
-      "species": "Black Woodpecker",
-      "latin": "Dryocopus martius",
-      "ebirdCode": "blawoo1",
-      "timestamp": "2027-01-01T15:23:54+00:00",
-      "confidence": 0.93,
-      "certainty": "very_likely",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13064008074",
       "species": "Common Raven",
       "latin": "Corvus corax",
@@ -111,17 +100,6 @@
       "timestamp": "2027-01-01T12:52:08+00:00",
       "confidence": 0.93,
       "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13060509424",
-      "species": "Black Woodpecker",
-      "latin": "Dryocopus martius",
-      "ebirdCode": "blawoo1",
-      "timestamp": "2027-01-01T09:30:21+00:00",
-      "confidence": 0.87,
-      "certainty": "very_likely",
       "station": "New BirdPi",
       "stationId": "30850"
     },

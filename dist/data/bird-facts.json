@@ -836,6 +836,366 @@
         "url": "https://www.rspb.org.uk/birds-and-wildlife/wren",
         "title": "RSPB identification guide and calls"
       }
+    },
+    {
+      "scientificName": "Bucephala clangula",
+      "commonName": "Common Goldeneye",
+      "fields": {
+        "identification": {
+          "value": "Male Goldeneyes have a dark glossy head, yellow eyes and a round white cheek spot. Females have a brown head and grey body.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/goldeneye",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "Winter visitors arrive in Britain from northern Europe.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/goldeneye",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/goldeneye",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Turdus pilaris",
+      "commonName": "Fieldfare",
+      "fields": {
+        "identification": {
+          "value": "Look for a large thrush with a grey head and rump, brown back and spotted breast.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/fieldfare",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "Fieldfares visit Britain mainly in winter, often feeding in flocks on berries.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/fieldfare",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/fieldfare",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Spatula clypeata",
+      "commonName": "Northern Shoveler",
+      "fields": {
+        "identification": {
+          "value": "The broad, flat-tipped bill is distinctive. Males show green heads, pale breasts and chestnut sides.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/shoveler",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "Britain receives additional Shovelers from continental Europe during winter.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/shoveler",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/shoveler",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Aythya ferina",
+      "commonName": "Common Pochard",
+      "fields": {
+        "identification": {
+          "value": "Adult males have a russet head, dark breast and silvery-grey body. Females are much duller brown.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/pochard",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/pochard",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Tachybaptus ruficollis",
+      "commonName": "Little Grebe",
+      "fields": {
+        "identification": {
+          "value": "A tiny, rounded diving bird. In summer the dark chestnut face and throat contrast with a pale patch near the bill.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/little-grebe",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "Its bubbling, whinny-like call can reveal it before it is seen.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/little-grebe",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/little-grebe",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Podiceps cristatus",
+      "commonName": "Great Crested Grebe",
+      "fields": {
+        "identification": {
+          "value": "Long-necked diving bird with a distinctive double crest and reddish facial ruff in breeding plumage.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/great-crested-grebe",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "Pairs perform an elaborate courtship display on the water.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/great-crested-grebe",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/great-crested-grebe",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Tadorna tadorna",
+      "commonName": "Common Shelduck",
+      "fields": {
+        "identification": {
+          "value": "A goose-sized duck with a dark head, bright red bill and broad chestnut band across the body.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/shelduck",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/shelduck",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Milvus milvus",
+      "commonName": "Red Kite",
+      "fields": {
+        "identification": {
+          "value": "Look for a deeply forked tail, angular wings and pale patches beneath the wings.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/red-kite",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/red-kite",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Phylloscopus trochilus",
+      "commonName": "Willow Warbler",
+      "fields": {
+        "identification": {
+          "value": "A small grey-green warbler with pale underparts. Its song is the best way to distinguish it from a Chiffchaff.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/willow-warbler",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/willow-warbler",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Apus apus",
+      "commonName": "Common Swift",
+      "fields": {
+        "identification": {
+          "value": "In flight, look for dark plumage, curved narrow wings and a short forked tail.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/swift",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "Swifts spend the summer in Britain and head back towards Africa from late July.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/swift",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/swift",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Delichon urbicum",
+      "commonName": "Western House-Martin",
+      "fields": {
+        "identification": {
+          "value": "This aerial insect hunter has dark blue-black upperparts, a bright white belly and a conspicuous white rump.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/house-martin",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "House Martins migrate to Britain in spring and head back to Africa in autumn.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/house-martin",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/house-martin",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Saxicola rubetra",
+      "commonName": "Whinchat",
+      "fields": {
+        "identification": {
+          "value": "A small chat with a bold pale stripe above the eye, often seen perched on low vegetation.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/whinchat",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/whinchat",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Spinus spinus",
+      "commonName": "Eurasian Siskin",
+      "fields": {
+        "identification": {
+          "value": "A small finch with yellow wing and tail markings; adult males are particularly bright yellow-green.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/siskin",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "More Siskins arrive from continental Europe in winter.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/siskin",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/siskin",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Egretta garzetta",
+      "commonName": "Little Egret",
+      "fields": {
+        "identification": {
+          "value": "Look for a small white heron with dark legs, a dark bill and bright yellow feet.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/little-egret",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/little-egret",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Muscicapa striata",
+      "commonName": "Spotted Flycatcher",
+      "fields": {
+        "identification": {
+          "value": "Watch for a small bird launching from an exposed perch to catch flying insects, then returning to it.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/spotted-flycatcher",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/spotted-flycatcher",
+        "title": "RSPB identification guide and calls"
+      }
+    },
+    {
+      "scientificName": "Larus michahellis",
+      "commonName": "Yellow-legged Gull",
+      "fields": {
+        "identification": {
+          "value": "Adults resemble Herring Gulls but typically have yellow legs and a slightly darker grey back.",
+          "status": "verified",
+          "sourceUrl": "https://www.rspb.org.uk/birds-and-wildlife/yellow-legged-gull",
+          "sourceTitle": "RSPB species guide",
+          "sourceSection": "How to identify",
+          "checkedOn": "2027-01-01"
+        },
+        "memorableFact": {
+          "value": "British records peak in late summer as birds arrive from mainland Europe.",
+          "status": "verified",
+          "sourceUrl": "https://www.bto.org/learn/about-birds/birdfacts/yellow-legged-gull",
+          "sourceTitle": "BTO BirdFacts",
+          "sourceSection": "Species account / behaviour and seasonal movements",
+          "checkedOn": "2027-01-01"
+        }
+      },
+      "referenceGuide": {
+        "url": "https://www.rspb.org.uk/birds-and-wildlife/yellow-legged-gull",
+        "title": "RSPB identification guide and calls"
+      }
     }
   ]
 }

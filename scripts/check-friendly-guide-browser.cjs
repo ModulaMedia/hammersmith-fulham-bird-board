@@ -75,6 +75,8 @@ async function verify(){
    await page.getByText(/Minimum confidence 85%/).waitFor();
    const scores=await page.locator('#birdweather-rows .confidence').allTextContents();
    assert(scores.every(v=>Number(v.match(/\d+/)?.[0])>=85));
+   assert(!(await page.locator('#birdweather-rows').innerText()).includes('Black Woodpecker'));
+   assert(!(await page.locator('#birdweather-rows').innerText()).includes('verify identification'));
    await page.getByRole('link',{name:'Birdwatching map',exact:true}).click();
    await page.locator('#hotspot-map').waitFor();
    assert(await page.getByRole('heading',{name:'Birdwatching map'}).isVisible());

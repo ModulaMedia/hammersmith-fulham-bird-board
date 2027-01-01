@@ -1,5 +1,5 @@
 import {publicRecorder} from './birdweather-public-station.mjs';
-import {BIRDWEATHER_MIN_CONFIDENCE,meetsBirdWeatherConfidence} from '../dist/birdweather-confidence.mjs';
+import {BIRDWEATHER_MIN_CONFIDENCE,passesBirdWeatherScreen} from '../dist/birdweather-confidence.mjs';
 const endpoint = 'https://app.birdweather.com/graphql';
 const boundaryUrl = 'https://www.planning.data.gov.uk/entity/8600296.geojson';
 const outputPath = new URL('../dist/data/birdweather.json', import.meta.url);
@@ -82,7 +82,7 @@ while (hasNextPage && pages < maxPages) {
   if (hasNextPage && !after) throw new Error('BirdWeather pagination indicated more results without an end cursor.');
   pages++;
 }
-const records = [...all.values()].filter(record=>stations.has(record.stationId)&&meetsBirdWeatherConfidence(record)).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
+const records = [...all.values()].filter(record=>stations.has(record.stationId)&&passesBirdWeatherScreen(record)).sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
 const feed = {
   source: 'BirdWeather', updatedAt: new Date().toISOString(), periodHours: 24,
   confidenceThreshold, recordCount: records.length, truncated: hasNextPage, stations: [...stations.values()].sort((a,b)=>a.name.localeCompare(b.name)), records

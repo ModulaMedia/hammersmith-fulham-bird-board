@@ -6,18 +6,33 @@ import {validateFacts} from '../dist/bird-facts.mjs';
 import {chooseWeeklyBird,chooseFeaturedPlaces,weeklyMarkup,topTenMarkup} from '../dist/home-editorial.mjs';
 const read=async name=>JSON.parse(await fs.readFile(new URL('../dist/data/'+name,import.meta.url),'utf8'));
 const history=await read('ebird-history.json'), lookup=createSpeciesLookup(history);
+const rankings=await read('bird-rankings.json');
 const photos=validateImages(await read('bird-images.json'),lookup), facts=validateFacts(await read('bird-facts.json'),lookup);
 test('weekly feature is stable in a London calendar week and uses a verified image and profile',()=>{
-  const first=chooseWeeklyBird(lookup,photos,facts,new Date('2026-12-28T00:00:00Z'));
-  const last=chooseWeeklyBird(lookup,photos,facts,new Date('2027-01-03T23:59:59Z'));
-  const next=chooseWeeklyBird(lookup,photos,facts,new Date('2027-01-04T00:00:00Z'));
+  const first=chooseWeeklyBird(lookup,photos,facts,rankings,new Date('2026-12-28T00:00:00Z'));
+  const last=chooseWeeklyBird(lookup,photos,facts,rankings,new Date('2027-01-03T23:59:59Z'));
+  const next=chooseWeeklyBird(lookup,photos,facts,rankings,new Date('2027-01-04T00:00:00Z'));
   assert.equal(first.scientificName,last.scientificName);
+  assert.equal(first.scientificName,'Bucephala clangula');
+  assert.equal(first.month,1);assert.equal(first.monthRecords,2);assert.equal(first.yearsWithRecords,2);assert.equal(first.reportedMonths,1);
   assert.notEqual(first.scientificName,next.scientificName);
   assert(photos.has(first.scientificName));assert(facts.get(first.scientificName).fields.identification);
   const html=weeklyMarkup(first,photos.get(first.scientificName),facts.get(first.scientificName));
   assert.match(html,/Bird of the week/);assert.match(html,/Photo and fact sources/);
   assert.match(html,/data-bird-species/);assert.match(html,/Species photograph/);
-  assert.equal(chooseWeeklyBird(lookup,new Map(),facts,new Date()),null);
+  assert.equal(chooseWeeklyBird(lookup,new Map(),facts,rankings,new Date()),null);
+});
+test('every featured week in 2027 uses repeated reports for that calendar month and a less-reported or seasonal bird',()=>{
+  let previous=null;
+  for(let day=new Date('2027-01-03T12:00:00Z');day.getUTCFullYear()===2027;day.setUTCDate(day.getUTCDate()+7)){
+    const featured=chooseWeeklyBird(lookup,photos,facts,rankings,day);
+    assert(featured,day.toISOString());
+    assert.notEqual(featured.scientificName,previous);previous=featured.scientificName;
+    assert(featured.monthRecords>=2 && featured.yearsWithRecords>=2);
+    assert(featured.records<=100 || (featured.records<=350 && featured.share>=.2));
+    assert.equal(featured.month,day.getUTCMonth()+1);
+    assert(photos.has(featured.scientificName) && facts.get(featured.scientificName).fields.identification);
+  }
 });
 test('homepage top ten exactly matches existing historical borough rankings',async()=>{
   const ranking=await read('bird-rankings.json');

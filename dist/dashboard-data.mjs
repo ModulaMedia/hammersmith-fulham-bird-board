@@ -1,6 +1,6 @@
 import {createSpeciesLookup,ambiguousTaxon} from './bird-cards-data.mjs';
 import {sanitizeBoroughFeed} from './borough-hotspots.mjs';
-import {meetsBirdWeatherConfidence} from './birdweather-confidence.mjs';
+import {passesBirdWeatherScreen} from './birdweather-confidence.mjs';
 import {londonMonth,monthlyTotals} from './sightings-months.mjs';
 const migrants=new Set(['Summer Visitor','Winter Visitor','Partial Migrant','Passage Migrant']);
 export const heldTaxon = item => !item || item.scientificName==='Anas crecca' || item.commonName==='Green-winged Teal' || ambiguousTaxon(item.commonName) || ambiguousTaxon(item.scientificName);
@@ -13,7 +13,7 @@ export function buildDashboard({history,rankings,calendar=[],feed,seasonRecords=
   const publicIds=new Set(clean.hotspots.map(h=>h.locId));
   for(const item of eligible){
     const recent=reports.filter(r=>r.latin===item.scientificName).sort((a,b)=>a.date.localeCompare(b.date));
-    const acoustic=(birdweather.records||[]).filter(r=>r.latin===item.scientificName&&r.timestamp?.slice(0,7)===monthKey&&meetsBirdWeatherConfidence(r)).sort((a,b)=>String(a.timestamp).localeCompare(String(b.timestamp))).at(-1);
+    const acoustic=(birdweather.records||[]).filter(r=>r.latin===item.scientificName&&r.timestamp?.slice(0,7)===monthKey&&passesBirdWeatherScreen(r)).sort((a,b)=>String(a.timestamp).localeCompare(String(b.timestamp))).at(-1);
     const pattern=Array.from({length:12},(_,i)=>{const row=rankings.rankings.seasonal[String(i+1)]?.find(r=>r.commonName===item.commonName);return row?{records:row.records,years:row.yearsWithRecords}:null;});
     const entry={...item,pattern,recent,lastReport:recent.at(-1)?.date||null,acoustic:acoustic?.timestamp||null,route:null};
     result.byScientific.set(item.scientificName,entry);

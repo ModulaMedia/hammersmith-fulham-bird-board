@@ -544,3 +544,8 @@ html:not(.tv-mode) #panel-recorded .archive-row .bird-detail-link[data-card-deco
  html:not(.tv-mode) #panel-recorded .archive-last-recorded::before{color:var(--field-muted);font-size:.65rem;text-transform:none;letter-spacing:0;margin-bottom:1px}
  html:not(.tv-mode) #panel-recorded .archive-record-count::before{content:"Reports"}
 }
+
+html:not(.tv-mode) .weekly-evidence{padding:11px 13px;background:var(--field-tint);border-left:3px solid var(--field-pine);border-radius:0 5px 5px 0;font-size:.86rem;color:var(--field-ink);margin:14px 0}
+html:not(.tv-mode) .weekly-evidence strong{color:var(--field-pine)}
+html:not(.tv-mode) .weekly-evidence p{margin:3px 0}
+html:not(.tv-mode) .weekly-evidence small{font-size:.73rem;color:var(--field-muted)}
