@@ -1,6 +1,6 @@
 {
   "source": "BirdWeather",
-  "updatedAt": "2027-01-01T21:32:20.031Z",
+  "updatedAt": "2027-01-01T21:39:35.381Z",
   "periodHours": 24,
   "confidenceThreshold": 0.85,
   "recordCount": 15,
