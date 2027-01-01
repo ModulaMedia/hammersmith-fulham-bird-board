@@ -549,3 +549,5 @@ html:not(.tv-mode) .weekly-evidence{padding:11px 13px;background:var(--field-tin
 html:not(.tv-mode) .weekly-evidence strong{color:var(--field-pine)}
 html:not(.tv-mode) .weekly-evidence p{margin:3px 0}
 html:not(.tv-mode) .weekly-evidence small{font-size:.73rem;color:var(--field-muted)}
+
+html:not(.tv-mode) .hotspot-place-note{font-size:.85rem;line-height:1.5;color:var(--field-ink);border-left:3px solid var(--field-pine);background:var(--field-tint);border-radius:0 5px 5px 0;margin:10px 0;padding:10px 13px}

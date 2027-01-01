@@ -1,5 +1,5 @@
 import {publicRecorder} from './birdweather-public-station.mjs';
-import {BIRDWEATHER_MIN_CONFIDENCE,passesBirdWeatherScreen} from '../dist/birdweather-confidence.mjs';
+import {BIRDWEATHER_MIN_CONFIDENCE,passesBirdWeatherScreen,filterBirdWeatherFeed} from '../dist/birdweather-confidence.mjs';
 const endpoint = 'https://app.birdweather.com/graphql';
 const boundaryUrl = 'https://www.planning.data.gov.uk/entity/8600296.geojson';
 const outputPath = new URL('../dist/data/birdweather.json', import.meta.url);
@@ -88,5 +88,5 @@ const feed = {
   confidenceThreshold, recordCount: records.length, truncated: hasNextPage, stations: [...stations.values()].sort((a,b)=>a.name.localeCompare(b.name)), records
 };
 const fs = await import('node:fs/promises');
-await fs.writeFile(outputPath, JSON.stringify(feed, null, 2) + '\n');
+await fs.writeFile(outputPath, JSON.stringify(filterBirdWeatherFeed(feed), null, 2) + '\n');
 console.log(`Saved ${records.length} in-borough BirdWeather detections from the last 24 hours (confidence ≥ ${confidenceThreshold}; truncated=${hasNextPage}).`);

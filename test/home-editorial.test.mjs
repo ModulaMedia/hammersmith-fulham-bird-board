@@ -45,5 +45,8 @@ test('only three verified borough places are selected, no private or outside sit
   const feed=await read('observations.json'), places=chooseFeaturedPlaces(feed);
   assert.deepEqual(places.map(p=>p.id),['L1973820','L12106898','L939893']);
   assert(places.every(p=>feed.hotspots.some(h=>h.locId===p.id)));
+  assert.equal(places[0].name,'Wormwood Scrubs');
+  assert.equal(places[0].label,'Local Nature Reserve');
+  assert.match(places[0].description,/76 bird species across the Scrubs in 2024\/25/);
   assert.deepEqual(chooseFeaturedPlaces({hotspots:[{locId:'L939896',name:'London Wetland Centre'}]}).map(p=>p.id),['L939893']);
 });

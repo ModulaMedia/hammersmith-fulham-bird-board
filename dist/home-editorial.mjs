@@ -6,7 +6,7 @@ import {sanitizeBoroughFeed} from './borough-hotspots.mjs';
 // All cards are drawn from the validated public archive, verified photographs
 // and sourced profiles; the weekly choice is editorial, not a forecast.
 export const featuredPlaces = [
-  {id:'L1973820',label:'Open grassland',description:'Explore the Scrubs.'},
+  {id:'L1973820',title:'Wormwood Scrubs',label:'Local Nature Reserve',description:'Protected meadow, rough grassland, scrub and woodland. Surveys recorded 76 bird species across the Scrubs in 2024/25.'},
   {id:'L12106898',label:'By the Thames',description:'Discover riverside birdwatching.'},
   {id:'L939893',label:'Local park',description:'Take a closer look at familiar park birds.'}
 ];
@@ -55,7 +55,7 @@ export function chooseFeaturedPlaces(feed) {
   const {hotspots} = sanitizeBoroughFeed(feed);
   return featuredPlaces.flatMap(place=>{
     const hotspot=hotspots.find(h=>h.locId===place.id);
-    return hotspot ? [{...place,name:hotspot.name}] : [];
+    return hotspot ? [{...place,name:place.title||hotspot.name}] : [];
   });
 }
 

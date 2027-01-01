@@ -180,5 +180,11 @@
       "station": "New BirdPi",
       "stationId": "30850"
     }
-  ]
+  ],
+  "speciesFilter": {
+    "source": "London Bird Club / London Natural History Society",
+    "edition": "London Bird Report 2024, corrected 18 May 2026",
+    "checklistEntries": 373,
+    "sourceUrl": "https://lnhs.org.uk/images/publications/LBR2024/LBR2024_Checklist_Guide_Breeding-Criteria_CORRECTED-2026-05-18.pdf"
+  }
 }

@@ -23,6 +23,8 @@ async function verify(){
    await page.locator('#weekly-bird .weekly-feature').waitFor();
    assert.equal(await page.locator('#home-top-ten .editorial-top-ten li').count(),10);
    assert.equal(await page.locator('#home-places-list a').count(),3);
+   assert((await page.locator('#home-places-list a').first().textContent()).includes('Local Nature Reserve'));
+   assert((await page.locator('#home-places-list a').first().innerText()).includes('76 bird species'));
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'homepage fits '+width);
    await page.locator('#weekly-bird button[data-bird-species]').click();
    await page.getByRole('dialog').locator('.bird-facts-primary').getByText('Identification tips',{exact:true}).waitFor();
@@ -30,6 +32,7 @@ async function verify(){
    await page.locator('#home-places-list a').first().click();
    await page.locator('#hotspot-map').waitFor();
    assert(await page.getByRole('heading',{name:'Birdwatching map'}).isVisible());
+   assert((await page.locator('#hotspot-L1973820 .hotspot-place-note').textContent()).includes('76 bird species'));
    await page.getByRole('link',{name:'Home',exact:true}).click();
    const nav=page.locator('#main-navigation a');
    assert.deepEqual(await nav.allTextContents(),['Home','Recent sightings','Birdwatching map','Bird calls','Bird guide']);
@@ -72,6 +75,7 @@ async function verify(){
    assert(await page.getByRole('heading',{name:'Bird calls'}).isVisible());
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Bird calls fits '+width);
    assert((await page.locator('#panel-birdweather').innerText()).includes('occasional errors are possible'));
+   assert((await page.locator('#panel-birdweather').innerText()).includes('Only species on the London checklist are shown.'));
    await page.getByText(/Minimum confidence 85%/).waitFor();
    const scores=await page.locator('#birdweather-rows .confidence').allTextContents();
    assert(scores.every(v=>Number(v.match(/\d+/)?.[0])>=85));
