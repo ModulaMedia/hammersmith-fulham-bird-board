@@ -7,9 +7,11 @@ function validateBands(data,minGroup=5){
   let previousFloor=Infinity,total=0;
   for(const band of data.bands){
     const low=band.minimumReports,high=band.maximumReports;
-    if(!exactKeys(band,['minimumReports','maximumReports','contributors'])||!thresholds.includes(low)||low>=previousFloor
+    if(!exactKeys(band,['minimumReports','maximumReports','contributors','minimumSpecies','maximumSpecies'])||!thresholds.includes(low)||low>=previousFloor
       ||(high===null?previousFloor!==Infinity:(!thresholds.includes(high+1)||high<low||high>=previousFloor))
-      ||!Number.isInteger(band.contributors)||band.contributors<minGroup)throw Error('Invalid reporting band');
+      ||!Number.isInteger(band.contributors)||band.contributors<minGroup
+      ||!Number.isInteger(band.minimumSpecies)||band.minimumSpecies<1||(band.minimumSpecies!==1&&band.minimumSpecies%10!==0)
+      ||!Number.isInteger(band.maximumSpecies)||band.maximumSpecies<band.minimumSpecies||band.maximumSpecies%10!==9)throw Error('Invalid reporting band');
     previousFloor=low;total+=band.contributors;
   }
   if(total>data.totalContributors)throw Error('Reporting bands exceed total contributors');
@@ -23,7 +25,7 @@ function validPeriodDates(period){
 }
 export function validateCommunityReporting(data) {
   if(!exactKeys(data,['schemaVersion','source','archiveDateRange','totalContributors','minimumGroupSize','bands','periods'])
-    ||data.schemaVersion!==2||data.source!=='eBird Basic Dataset, Hammersmith & Fulham historical archive'
+    ||data.schemaVersion!==4||data.source!=='eBird Basic Dataset, Hammersmith & Fulham historical archive'
     ||!validRange(data.archiveDateRange)||data.minimumGroupSize!==5||!Array.isArray(data.periods))throw Error('Invalid grouped reporting summary');
   validateBands(data);
   const keys=new Set();
@@ -51,7 +53,12 @@ export function reportingPeriods(now=new Date()){
 }
 const bandsMarkup=bands=>{
   const range=band=>number(band.minimumReports)+(band.maximumReports===null?'+':'–'+number(band.maximumReports));
-  return bands.length?`<ol class="community-bands" aria-label="Most active reporting groups">${bands.map(band=>`<li><div><strong>${range(band)}</strong><span>species reports each</span></div><b>${number(band.contributors)} birders</b></li>`).join('')}</ol>`:'<p>No reporting groups large enough to share anonymously.</p>';
+  let index=0;
+  const rows=bands.flatMap(band=>Array.from({length:band.contributors},()=>{
+    const label='Birder '+String(++index).padStart(2,'0');
+    return `<tr><th scope="row">${label}</th><td>${range(band)}</td><td>${number(band.minimumSpecies)}–${number(band.maximumSpecies)}</td></tr>`;
+  }));
+  return rows.length?`<div class="community-individuals"><table><caption>Most active birders · anonymised ranges</caption><thead><tr><th scope="col">Birder</th><th scope="col">Reports</th><th scope="col">Species / hybrids</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p>No reporting groups large enough to share anonymously.</p>';
 };
 export function communityPeriodMarkup(data,periodId='30days',now=new Date()){
   validateCommunityReporting(data);
@@ -64,13 +71,13 @@ export function communityPeriodMarkup(data,periodId='30days',now=new Date()){
   return `<p class="community-archive-meta">Contributor records · ${date(entry.archiveDateRange.first)} to ${date(entry.archiveDateRange.last)}</p>
   ${partial?`<p class="community-partial"><strong>Incomplete period.</strong> Only historic records in the dates above are included.</p>`:''}
   <p><strong>${number(entry.totalContributors)} birders</strong> contributed reports represented in these records.</p>
-  ${bandsMarkup(entry.bands)}<p class="community-archive-note">One species report per checklist and contributor. Totals are grouped into reporting bands to protect identities.</p>`;
+  ${bandsMarkup(entry.bands)}<p class="community-archive-note">One species report per checklist and contributor. Each row represents one birder. Counts are shown as shared ranges; labels do not identify people or establish exact ranks.</p>`;
 }
 function historicalMarkup(data){
   return `<p class="community-archive-meta">Historical archive · ${date(data.archiveDateRange.first)} to ${date(data.archiveDateRange.last)}</p>
   <p><strong>${number(data.totalContributors)} birders</strong> contributed reports represented in these records.</p>
   ${bandsMarkup(data.bands)}
-  <p class="community-archive-note">One species report per checklist and contributor. Totals are grouped into reporting bands to protect identities. These are historic reports, not a live leaderboard.</p>`;
+  <p class="community-archive-note">One species report per checklist and contributor. Each row represents one birder. Counts are shown as shared ranges; labels do not identify people or establish exact ranks. These are historic reports, not a live leaderboard.</p>`;
 }
 export function communityReportingMarkup(data){validateCommunityReporting(data);return historicalMarkup(data);}
 async function renderCommunityReporting(){

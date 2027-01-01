@@ -4,8 +4,8 @@ import {validateRankings, verifyRelease, selectRows, views} from './bird-ranking
 const root = document.querySelector('#panel-rankings');
 const control = id => root.querySelector(`#rankings-${id}`);
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const publicViews=['borough'];
-const labels = {borough:'Most reported', recent:'Recent Rankings', rising:'Rising Species', seasonal:'Seasonal Rankings'};
+const publicViews=['borough','seasonal'];
+const labels = {borough:'All time', recent:'Recent Rankings', rising:'Rising Species', seasonal:'Monthly'};
 const number = n => n.toLocaleString('en-GB');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 let data, page = 0, activeView = 'borough';
@@ -15,9 +15,9 @@ function render() {
   const view = activeView;
   const month = Number(control('month').value);
   control('month-label').hidden = view !== 'seasonal';
-  const top = view === 'borough' && control('limit').value !== 'all' ? Number(control('limit').value) : null;
+  const top = ['borough','seasonal'].includes(view) && control('limit').value !== 'all' ? Number(control('limit').value) : null;
   const pageSize = top ?? 25;
-  const rows = selectRows(data, {view, month, top, search:control('search').value, sort:control('sort').value});
+  const rows = selectRows(data, {view, month, top, search:control('search').value, sort:control('sort').value}).filter(r=>view!=='seasonal'||r.records>0);
   if(control('sort').value==='name')rows.sort((a,b)=>displayName(a.commonName,a.scientificName).localeCompare(displayName(b.commonName,b.scientificName),'en-GB'));
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1));
   const window = `${formatDate(data.recentWindow.start)}–${formatDate(data.recentWindow.end)} (365 days, inclusive)`;
@@ -25,13 +25,13 @@ function render() {
     borough:'Birds with the most historical reports appear first. Birds with equal counts are listed alphabetically. This is not a measure of how many birds live locally.',
     recent:`Archive-relative recent records: ${window}. This is not a live last-year borough census. Birds with no reports have no recent rank.`,
     rising:`Reporting position within ${window}, compared with all-time archive rank. Positive means positions gained; negative means lost. Small samples can move positions considerably. This is not population growth.`,
-    seasonal:`${months[month - 1]} observations across all historical years in this archive, including partial years. Records and years with records measure reporting frequency, not abundance or detection probability.`
+    seasonal:`${months[month - 1]} reports across all years in our historical archive. These rankings show how often birds were reported, not how many are present today.`
   };
   const sort = control('sort').value;
   const displayOrder = sort === 'records' ? ' Sorted by most reports.' : sort === 'name' ? ' Sorted by common name A–Z.' : '';
   control('explanation').textContent = explanations[view] + displayOrder;
   const headers = view === 'borough' ? ['Borough rank', 'Species or hybrid', 'Historical records', 'First recorded', 'Last recorded']
-    : view === 'seasonal' ? ['Month rank', 'Species or hybrid', `${months[month - 1]} records`, 'Years with records', 'Seasonal classification']
+    : view === 'seasonal' ? ['Month rank', 'Species or hybrid', `${months[month - 1]} records`, 'Years with records']
     : ['Recent rank', 'Species or hybrid', '365-day records', 'All-time rank', 'Positions gained / lost', 'Last recorded'];
   control('head').innerHTML = `<tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join('')}</tr>`;
   const taxonLabel = rows.length === 1 ? 'entry' : 'entries';
@@ -41,7 +41,7 @@ function render() {
     const time = value => `<time datetime="${escape(value)}">${escape(formatDate(value))}</time>`;
     const delta = r.rankChange === null ? 'No recent records' : r.rankChange > 0 ? `+${r.rankChange}` : String(r.rankChange);
     const cells = view === 'borough' ? [r.rank, taxon, number(r.records), time(r.firstRecorded), time(r.lastRecorded)]
-      : view === 'seasonal' ? [r.rank ?? '—', taxon, number(r.records), number(r.yearsWithRecords), escape(r.movementType)]
+      : view === 'seasonal' ? [r.rank ?? '—', taxon, number(r.records), number(r.yearsWithRecords)]
       : [r.recentRank ?? '—', taxon, number(r.records), r.allTimeRank, delta, time(r.lastRecorded)];
     return `<tr>${cells.map((cell, i) => `<td${i === 0 || i === 2 ? ' class="rankings-number"' : ''}>${cell}</td>`).join('')}</tr>`;
   }).join('') || `<tr><td colspan="${headers.length}">No birds match that common or scientific name.</td></tr>`;
@@ -88,7 +88,7 @@ async function load() {
     }
     for (const section of sections) section.addEventListener('toggle',()=>openRanking(section));
     control('month').innerHTML = months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
-    control('month').value = String(new Date().getMonth() + 1);
+    control('month').value = new Intl.DateTimeFormat('en-GB',{month:'numeric',timeZone:'Europe/London'}).format(new Date());
     control('controls').disabled = false;
     control('display').hidden = false;
     control('error').hidden = true;

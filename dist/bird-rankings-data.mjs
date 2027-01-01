@@ -114,9 +114,9 @@ export async function verifyRelease(data, metadataText, calendarText) {
 export function selectRows(data, {view = 'borough', month = 1, search = '', sort = 'rank', top = null} = {}) {
   if (!views.includes(view) || !integer(month, 1) || month > 12) fail('invalid view/month');
   const taxa = new Map(data.rankings.borough.map(r => [r.commonName, r]));
-  if (top !== null && (view !== 'borough' || ![10,25,50,100].includes(top))) fail('invalid top ranking limit');
+  if (top !== null && (!['borough','seasonal'].includes(view) || ![10,25,50,100].includes(top))) fail('invalid top ranking limit');
   const source = view === 'seasonal' ? data.rankings.seasonal[String(month)] : data.rankings[view];
-  const ranked = top === null ? source : source.filter(r => r.rank <= top);
+  const ranked = top === null ? source : source.filter(r => r.rank !== null && r.rank <= top);
   const query = search.trim().toLocaleLowerCase('en-GB');
   const rows = ranked.map(r => ({...taxa.get(r.commonName), ...r})).filter(r => globalThis.HFBirdNames.searchText(r.commonName,r.scientificName).includes(query));
   if (sort === 'name') rows.sort(compareName);

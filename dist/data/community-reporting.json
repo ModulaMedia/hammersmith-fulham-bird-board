@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 4,
   "source": "eBird Basic Dataset, Hammersmith & Fulham historical archive",
   "archiveDateRange": {
     "first": "1963-01-12",
@@ -11,22 +11,30 @@
     {
       "minimumReports": 1000,
       "maximumReports": null,
-      "contributors": 5
+      "contributors": 5,
+      "minimumSpecies": 60,
+      "maximumSpecies": 99
     },
     {
       "minimumReports": 400,
       "maximumReports": 999,
-      "contributors": 5
+      "contributors": 5,
+      "minimumSpecies": 50,
+      "maximumSpecies": 79
     },
     {
       "minimumReports": 200,
       "maximumReports": 399,
-      "contributors": 6
+      "contributors": 6,
+      "minimumSpecies": 40,
+      "maximumSpecies": 69
     },
     {
       "minimumReports": 100,
       "maximumReports": 199,
-      "contributors": 9
+      "contributors": 9,
+      "minimumSpecies": 20,
+      "maximumSpecies": 59
     }
   ],
   "periods": []

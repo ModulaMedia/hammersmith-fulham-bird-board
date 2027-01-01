@@ -189,3 +189,10 @@ test('UI is isolated, semantic, keyboard accessible and contains no raw-feed int
   assert.match(css,/overflow-x:auto/);assert.match(css,/@media\(max-width:620px\)/);
   assert.match(css,/:focus-visible/);
 });
+
+test('monthly Top 10/25/50/100 is ranked only among positive reports for that calendar month',()=>{
+ for(const month of Array.from({length:12},(_,i)=>i+1)){
+  const expected=committed.rankings.seasonal[String(month)].filter(r=>r.records>0);
+  for(const top of [10,25,50,100])assert.deepEqual(selectRows(committed,{view:'seasonal',month,top}).map(r=>r.rank),expected.filter(r=>r.rank<=top).map(r=>r.rank));
+ }
+});
