@@ -104,7 +104,9 @@ river-reach markers, and restricted or check-access sites. Last eBird report
 dates are directory metadata, not evidence of continuous bird presence.
 
 Community activity is displayed as aggregate reporting counts, not per-person
-rankings. Observer names and other observer identity fields are excluded from
+rankings. A private archive calculation also publishes broad historical reporting bands
+with at least five contributors per band. Individual ranks, exact per-person counts and
+observer identifiers are never included in this derived summary. Observer names and other observer identity fields are excluded from
 current public feeds and future refreshes. Checklist counts describe represented
 checklists, not distinct contributors. Names are removed without changing the
 validated bird observation dates, taxa, locations or counts.

@@ -22,7 +22,11 @@ assert(validate(await json('dist/data/seasonality_metadata.json')),JSON.stringif
 const {validateRankings,verifyRelease}=await moduleAt('dist/bird-rankings-data.mjs');
 await verifyRelease(validateRankings(await json('dist/data/bird-rankings.json')),await read('dist/data/seasonality_metadata.json'),await read('dist/data/species_migration_calendar.csv'));
 const {createSpeciesLookup,validateImages}=await moduleAt('dist/bird-cards-data.mjs');
-const lookup=createSpeciesLookup(await json('dist/data/ebird-history.json'));
+const history=await json('dist/data/ebird-history.json');
+const lookup=createSpeciesLookup(history);
+const {validateCommunityReporting}=await moduleAt('dist/community-reporting.mjs');
+const contributionSummary=validateCommunityReporting(await json('dist/data/community-reporting.json'));
+assert.deepEqual(contributionSummary.archiveDateRange,history.dataDateRange,'Community reporting archive range differs from historical species archive');
 for(const image of validateImages(await json('dist/data/bird-images.json'),lookup).values())for(const key of ['imageUrl','smallImageUrl'])await fs.access(path.resolve(dist,image[key]));
 console.log('Published metadata schema, READY release hashes, rankings, species identities and verified photo assets pass.');
 for(const file of published.filter(f=>f.endsWith('.html'))){const html=await fs.readFile(file,'utf8');for(const match of html.matchAll(/(?:src|href)=["'](\.\/[^"'#?]+)["']/g)){if(match[1].includes('${'))continue;await fs.access(path.resolve(path.dirname(file),match[1]));}}

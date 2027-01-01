@@ -551,3 +551,23 @@ html:not(.tv-mode) .weekly-evidence p{margin:3px 0}
 html:not(.tv-mode) .weekly-evidence small{font-size:.73rem;color:var(--field-muted)}
 
 html:not(.tv-mode) .hotspot-place-note{font-size:.85rem;line-height:1.5;color:var(--field-ink);border-left:3px solid var(--field-pine);background:var(--field-tint);border-radius:0 5px 5px 0;margin:10px 0;padding:10px 13px}
+
+/* Historical contribution groups, deliberately not individual leaderboards. */
+html:not(.tv-mode) #panel-contributors .community-reporting{background:var(--field-card);color:var(--field-ink);padding:20px 22px;border-top:1px solid var(--field-line);border-radius:0 0 12px 12px}
+html:not(.tv-mode) #panel-contributors .community-reporting h2{margin:0 0 5px;color:var(--field-pine);font-size:1.4rem;line-height:1.2}
+html:not(.tv-mode) #panel-contributors .community-reporting p{font-size:.87rem;color:var(--field-muted);line-height:1.55;margin:7px 0 12px}
+html:not(.tv-mode) #panel-contributors .community-archive-meta{font-size:.76rem!important}
+html:not(.tv-mode) #panel-contributors .community-bands{list-style:none;padding:0;margin:15px 0;display:grid;gap:7px}
+html:not(.tv-mode) #panel-contributors .community-bands li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--field-tint);border:1px solid var(--field-line);border-radius:8px}
+html:not(.tv-mode) #panel-contributors .community-bands li strong{display:block;font-size:1.2rem;color:var(--field-pine);font-variant-numeric:tabular-nums}
+html:not(.tv-mode) #panel-contributors .community-bands li span{display:block;font-size:.76rem;color:var(--field-muted)}
+html:not(.tv-mode) #panel-contributors .community-bands li b{font-size:.91rem;color:var(--field-pine);white-space:nowrap;text-align:right}
+html:not(.tv-mode) #panel-contributors .community-reporting details{font-size:.8rem;color:var(--field-muted)}
+html:not(.tv-mode) #panel-contributors .community-reporting summary{font-weight:650;color:var(--field-pine);cursor:pointer;padding:7px 0}
+@media(max-width:760px){html:not(.tv-mode) #panel-contributors .community-reporting{padding:16px 12px}}
+
+html:not(.tv-mode) #panel-contributors #observer-rows{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html:not(.tv-mode) #panel-contributors #observer-rows>div{min-width:0;padding:12px}
+html:not(.tv-mode) #panel-contributors .community-credit{color:var(--field-muted);margin-top:10px}
+html:not(.tv-mode) #panel-contributors .community-reporting{border-radius:0}
+@media(max-width:760px){html:not(.tv-mode) #panel-contributors #observer-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}

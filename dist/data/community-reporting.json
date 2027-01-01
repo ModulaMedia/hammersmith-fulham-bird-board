@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": "eBird Basic Dataset, Hammersmith & Fulham historical archive",
+  "archiveDateRange": {
+    "first": "1963-01-12",
+    "last": "2026-09-28"
+  },
+  "totalContributors": 654,
+  "minimumGroupSize": 5,
+  "bands": [
+    {
+      "minimumReports": 1000,
+      "maximumReports": null,
+      "contributors": 5
+    },
+    {
+      "minimumReports": 400,
+      "maximumReports": 999,
+      "contributors": 5
+    },
+    {
+      "minimumReports": 200,
+      "maximumReports": 399,
+      "contributors": 6
+    },
+    {
+      "minimumReports": 100,
+      "maximumReports": 199,
+      "contributors": 9
+    }
+  ]
+}

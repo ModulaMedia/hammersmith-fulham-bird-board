@@ -93,6 +93,14 @@ async function verify(){
    assert(await page.locator('#info-sources details[open] p').isVisible());
    await page.locator('#info-sources summary').filter({hasText:'Bird calls'}).click();
    assert.equal(await page.locator('#info-sources details[open]').count(),0);
+   await page.locator('#utility-menu summary').click();
+   await page.getByRole('link',{name:'Community activity',exact:true}).click();
+   await page.locator('#community-reporting-content .community-bands').waitFor();
+   assert.equal(await page.locator('.community-bands li').count(),4);
+   assert((await page.locator('.community-bands li').first().innerText()).includes('1,000+'));
+   assert((await page.locator('.community-bands li').first().innerText()).includes('5 birders'));
+   assert((await page.locator('#community-reporting-content').innerText()).includes('654 birders'));
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'community reporting fits '+width);
    await page.getByRole('link',{name:'Home',exact:true}).click();
    assert(!(await page.locator('#dashboard-summary').isVisible()));
    await page.locator('#home-monthly-figures summary').click();
