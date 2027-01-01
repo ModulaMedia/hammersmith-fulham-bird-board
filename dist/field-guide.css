@@ -571,3 +571,11 @@ html:not(.tv-mode) #panel-contributors #observer-rows>div{min-width:0;padding:12
 html:not(.tv-mode) #panel-contributors .community-credit{color:var(--field-muted);margin-top:10px}
 html:not(.tv-mode) #panel-contributors .community-reporting{border-radius:0}
 @media(max-width:760px){html:not(.tv-mode) #panel-contributors #observer-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+html:not(.tv-mode) #panel-contributors .community-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0 14px;max-width:440px}
+html:not(.tv-mode) #panel-contributors .community-periods button{min-height:44px;padding:7px 5px;border:1px solid var(--field-line);border-radius:6px;color:var(--field-pine);background:var(--field-card);font:inherit;font-size:.83rem;font-weight:650;cursor:pointer}
+html:not(.tv-mode) #panel-contributors .community-periods button[aria-pressed="true"]{background:var(--field-pine);color:white;border-color:var(--field-pine)}
+html:not(.tv-mode) #panel-contributors .community-partial{padding:9px 12px;background:var(--field-ochre-tint);color:var(--field-ink)!important;border-left:3px solid var(--field-ochre);border-radius:0 5px 5px 0}
+@media(max-width:620px){html:not(.tv-mode) #panel-contributors .community-periods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+html:not(.tv-mode) #panel-contributors #community-report-range,html:not(.tv-mode) #panel-contributors #community-recent-contributors{color:var(--field-muted);font-size:.8rem;line-height:1.5;margin:8px 0}

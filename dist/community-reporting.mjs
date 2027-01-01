@@ -1,38 +1,98 @@
-// Only fixed reporting bands of at least five contributors are publishable.
-const thresholds=[[1000,null],[400,999],[200,399],[100,199]];
+// Fixed, broad historical bands avoid publishing per-person ranks or counts.
+const thresholds=[1000,400,200,100,50,20,10];
 const exactKeys=(value,expected)=>value && Object.keys(value).sort().join('|')===expected.sort().join('|');
-export function validateCommunityReporting(data) {
-  if(!exactKeys(data,['schemaVersion','source','archiveDateRange','totalContributors','minimumGroupSize','bands'])
-    ||data.schemaVersion!==1||data.source!=='eBird Basic Dataset, Hammersmith & Fulham historical archive'
-    ||!exactKeys(data.archiveDateRange,['first','last'])||!/^\d{4}-\d{2}-\d{2}$/.test(data.archiveDateRange.first)
-    ||!/^\d{4}-\d{2}-\d{2}$/.test(data.archiveDateRange.last)||data.archiveDateRange.first>data.archiveDateRange.last
-    ||!Number.isInteger(data.totalContributors)||data.totalContributors<5
-    ||data.minimumGroupSize!==5||!Array.isArray(data.bands))throw Error('Invalid grouped reporting summary');
-  let prior=-1,total=0;
+const validRange=value=>exactKeys(value,['first','last'])&&/^\d{4}-\d{2}-\d{2}$/.test(value.first)&&/^\d{4}-\d{2}-\d{2}$/.test(value.last)&&value.first<=value.last;
+function validateBands(data,minGroup=5){
+  if(!Number.isInteger(data.totalContributors)||data.totalContributors<minGroup||!Array.isArray(data.bands))throw Error('Invalid grouped counts');
+  let previousFloor=Infinity,total=0;
   for(const band of data.bands){
-    const index=thresholds.findIndex(([low,high])=>band.minimumReports===low&&band.maximumReports===high);
-    if(!exactKeys(band,['minimumReports','maximumReports','contributors'])||index<=prior||!Number.isInteger(band.contributors)||band.contributors<5)throw Error('Invalid reporting band');
-    prior=index;total+=band.contributors;
+    const low=band.minimumReports,high=band.maximumReports;
+    if(!exactKeys(band,['minimumReports','maximumReports','contributors'])||!thresholds.includes(low)||low>=previousFloor
+      ||(high===null?previousFloor!==Infinity:(!thresholds.includes(high+1)||high<low||high>=previousFloor))
+      ||!Number.isInteger(band.contributors)||band.contributors<minGroup)throw Error('Invalid reporting band');
+    previousFloor=low;total+=band.contributors;
   }
   if(total>data.totalContributors)throw Error('Reporting bands exceed total contributors');
+}
+function validPeriodDates(period){
+  if(period.periodKey.includes('_')){
+    const [start,end]=period.periodKey.split('_');
+    return Date.parse(end+'T00:00:00Z')-Date.parse(start+'T00:00:00Z')===29*86400000&&period.archiveDateRange.first>=start&&period.archiveDateRange.last<=end;
+  }
+  return period.archiveDateRange.first.startsWith(period.periodKey)&&period.archiveDateRange.last.startsWith(period.periodKey);
+}
+export function validateCommunityReporting(data) {
+  if(!exactKeys(data,['schemaVersion','source','archiveDateRange','totalContributors','minimumGroupSize','bands','periods'])
+    ||data.schemaVersion!==2||data.source!=='eBird Basic Dataset, Hammersmith & Fulham historical archive'
+    ||!validRange(data.archiveDateRange)||data.minimumGroupSize!==5||!Array.isArray(data.periods))throw Error('Invalid grouped reporting summary');
+  validateBands(data);
+  const keys=new Set();
+  for(const period of data.periods){
+    if(!exactKeys(period,['periodKey','archiveDateRange','totalContributors','bands'])||!(/^[0-9]{4}$/.test(period.periodKey)||/^\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}$/.test(period.periodKey))
+       ||keys.has(period.periodKey)||!validRange(period.archiveDateRange)
+       ||!validPeriodDates(period)
+       ||period.archiveDateRange.first<data.archiveDateRange.first||period.archiveDateRange.last>data.archiveDateRange.last
+       ||period.totalContributors>data.totalContributors)throw Error('Invalid reporting period');
+    keys.add(period.periodKey);validateBands(period);
+  }
   return data;
 }
 const number=value=>value.toLocaleString('en-GB');
 const date=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
-export function communityReportingMarkup(data){
-  validateCommunityReporting(data);
-  const range=band=>number(band.minimumReports)+(band.maximumReports===null?'+':'–'+number(band.maximumReports));
-  return `<p class="community-archive-meta">Historical archive · ${date(data.archiveDateRange.first)} to ${date(data.archiveDateRange.last)}</p>
-  <p><strong>${number(data.totalContributors)} birders</strong> contributed reports represented in the archive.</p>
-  <ol class="community-bands" aria-label="Most active reporting groups">${data.bands.map(band=>`<li><div><strong>${range(band)}</strong><span>species reports each</span></div><b>${number(band.contributors)} birders</b></li>`).join('')}</ol>
-  <p class="community-archive-note">One species report per checklist and contributor. To protect identities, totals are grouped into bands rather than individual rankings. These are historical records, not a live leaderboard.</p>`;
+export function reportingPeriods(now=new Date()){
+  const parts=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/London'}).formatToParts(now);
+  const val=type=>Number(parts.find(p=>p.type===type).value);
+  const year=val('year'),month=val('month'),day=val('day'),end=Date.UTC(year,month-1,day);
+  const last=new Date(end).toISOString().slice(0,10),first=new Date(end-29*86400000).toISOString().slice(0,10);
+  return [
+    {id:'30days',key:first+'_'+last,label:'Last 30 days',first,last},
+    {id:'this-year',key:String(year),label:'This year',first:year+'-01-01',last}
+  ];
 }
+const bandsMarkup=bands=>{
+  const range=band=>number(band.minimumReports)+(band.maximumReports===null?'+':'–'+number(band.maximumReports));
+  return bands.length?`<ol class="community-bands" aria-label="Most active reporting groups">${bands.map(band=>`<li><div><strong>${range(band)}</strong><span>species reports each</span></div><b>${number(band.contributors)} birders</b></li>`).join('')}</ol>`:'<p>No reporting groups large enough to share anonymously.</p>';
+};
+export function communityPeriodMarkup(data,periodId='30days',now=new Date()){
+  validateCommunityReporting(data);
+  if(periodId==='all')return historicalMarkup(data);
+  const period=reportingPeriods(now).find(item=>item.id===periodId);
+  if(!period)throw Error('Unknown reporting period');
+  const entry=data.periods.find(item=>item.periodKey===period.key);
+  if(!entry)return `<p class="community-archive-note">Individual birder rankings are not available for this period. The recent eBird feed does not provide stable observer identifiers.</p>`;
+  const partial=entry.archiveDateRange.first>period.first||entry.archiveDateRange.last<period.last;
+  return `<p class="community-archive-meta">Contributor records · ${date(entry.archiveDateRange.first)} to ${date(entry.archiveDateRange.last)}</p>
+  ${partial?`<p class="community-partial"><strong>Incomplete period.</strong> Only historic records in the dates above are included.</p>`:''}
+  <p><strong>${number(entry.totalContributors)} birders</strong> contributed reports represented in these records.</p>
+  ${bandsMarkup(entry.bands)}<p class="community-archive-note">One species report per checklist and contributor. Totals are grouped into reporting bands to protect identities.</p>`;
+}
+function historicalMarkup(data){
+  return `<p class="community-archive-meta">Historical archive · ${date(data.archiveDateRange.first)} to ${date(data.archiveDateRange.last)}</p>
+  <p><strong>${number(data.totalContributors)} birders</strong> contributed reports represented in these records.</p>
+  ${bandsMarkup(data.bands)}
+  <p class="community-archive-note">One species report per checklist and contributor. Totals are grouped into reporting bands to protect identities. These are historic reports, not a live leaderboard.</p>`;
+}
+export function communityReportingMarkup(data){validateCommunityReporting(data);return historicalMarkup(data);}
 async function renderCommunityReporting(){
-  const root=document.querySelector('#community-reporting-content');
+  const root=document.querySelector('#community-reporting-content'),recent=document.querySelector('#community-recent-contributors');
+  const controls=document.querySelector('#community-period-controls'),choices=reportingPeriods();
+  let active='30days',data=null;
+  function select(id){
+    const period=choices.find(choice=>choice.id===id);
+    if(!period)return;
+    active=id;
+    for(const button of controls.querySelectorAll('[data-community-period]'))button.setAttribute('aria-pressed',String(button.dataset.communityPeriod===id));
+    document.dispatchEvent(new CustomEvent('community-period-changed',{detail:period}));
+    if(data)recent.innerHTML=communityPeriodMarkup(data,id);
+  }
+  controls.querySelectorAll('[data-community-period]').forEach(button=>button.addEventListener('click',()=>select(button.dataset.communityPeriod)));
+  select(active);
   try{
     const response=await fetch('./data/community-reporting.json',{cache:'no-store'});
     if(!response.ok)throw Error('Unavailable');
-    root.innerHTML=communityReportingMarkup(await response.json());
-  }catch{root.textContent='Historical contribution summary is temporarily unavailable.';}
+    data=validateCommunityReporting(await response.json());
+    root.innerHTML=communityReportingMarkup(data);
+    recent.innerHTML=communityPeriodMarkup(data,active);
+  }catch{root.textContent='Historical contribution summary is temporarily unavailable.';recent.textContent='Individual contributor rankings are unavailable.';}
 }
 if(typeof document!=='undefined')renderCommunityReporting();

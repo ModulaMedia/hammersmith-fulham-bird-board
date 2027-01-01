@@ -95,6 +95,12 @@ async function verify(){
    assert.equal(await page.locator('#info-sources details[open]').count(),0);
    await page.locator('#utility-menu summary').click();
    await page.getByRole('link',{name:'Community activity',exact:true}).click();
+   await page.locator('#community-period-controls').waitFor();
+   await page.locator('[data-community-period=this-year]').click();
+   assert((await page.locator('[data-community-period=this-year]').getAttribute('aria-pressed'))==='true');
+   assert((await page.locator('#community-report-range').innerText()).includes('This year'));
+   await page.locator('[data-community-period="30days"]').click();
+   assert((await page.locator('#community-report-range').innerText()).includes('Last 30 days'));
    await page.locator('#community-reporting-content .community-bands').waitFor();
    assert.equal(await page.locator('.community-bands li').count(),4);
    assert((await page.locator('.community-bands li').first().innerText()).includes('1,000+'));

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "source": "eBird Basic Dataset, Hammersmith & Fulham historical archive",
   "archiveDateRange": {
     "first": "1963-01-12",
@@ -28,5 +28,6 @@
       "maximumReports": 199,
       "contributors": 9
     }
-  ]
+  ],
+  "periods": []
 }

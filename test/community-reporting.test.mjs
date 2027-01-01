@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {validateCommunityReporting,communityReportingMarkup} from '../dist/community-reporting.mjs';
+import {validateCommunityReporting,communityReportingMarkup,communityPeriodMarkup,reportingPeriods} from '../dist/community-reporting.mjs';
 const read=async name=>JSON.parse(await fs.readFile(new URL('../dist/data/'+name,import.meta.url),'utf8'));
 const data=await read('community-reporting.json'),history=await read('ebird-history.json');
 test('ranked reporting bands are grouped, accurate to the historical archive and non-identifying',()=>{
@@ -17,4 +17,16 @@ test('publishing small bands, individual identifiers or overcounts fails closed'
  for(const mutate of [d=>{d.bands[0].contributors=1},d=>{d.bands[0].observerId='private'},d=>{d.bands[0].contributors=700},d=>{d.individualCounts=[8842]},d=>{d.bands.reverse()}]){
   const copy=structuredClone(data);mutate(copy);assert.throws(()=>validateCommunityReporting(copy));
  }
+});
+
+test('last 30 days and this year use London calendar dates and do not invent rankings',()=>{
+ const now=new Date('2027-01-01T12:00:00Z');
+ const periods=reportingPeriods(now);
+ assert.deepEqual(periods.map(p=>p.id),['30days','this-year']);
+ assert.equal(periods[0].first,'2026-12-03');assert.equal(periods[0].last,'2027-01-01');
+ assert.equal(periods[1].first,'2027-01-01');assert.equal(periods[1].last,'2027-01-01');
+ assert.match(communityPeriodMarkup(data,'30days',now),/Individual birder rankings are not available/);
+ assert.match(communityPeriodMarkup(data,'this-year',now),/Individual birder rankings are not available/);
+ assert.match(communityPeriodMarkup(data,'all',now),/654 birders/);
+ assert(data.periods.every(p=>p.bands.every(b=>b.contributors>=5)));
 });

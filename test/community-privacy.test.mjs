@@ -17,10 +17,10 @@ test('current public snapshots contain no named observer fields and retained obs
 test('community activity renders only aggregate reports, checklists, places and taxa',()=>{
  const source=html.slice(html.indexOf('  function renderObservers('),html.indexOf('  function render(){'));
  const root={innerHTML:''};
- const ctx=vm.createContext({originalReports:[{...old,year:2026,month:12},{...old,year:2026,month:12,species:'Wren'}],document:{querySelector:()=>root}});
- vm.runInContext(source,ctx);vm.runInContext('renderObservers(2026,12)',ctx);
+ const ctx=vm.createContext({originalReports:[{...old,year:2026,month:12},{...old,year:2026,month:12,species:'Wren'},{...old,date:'2026-11-30',species:'Excluded'}],reportDate:v=>v,document:{querySelector:()=>root,addEventListener(){}}});
+ vm.runInContext(source,ctx);vm.runInContext("communityRange={label:'Last 30 days',first:'2026-12-01',last:'2026-12-30'};renderObservers()",ctx);
  assert.match(root.innerHTML,/2<\/strong><span>Species reports/);assert.match(root.innerHTML,/1<\/strong><span>Checklists included/);
- assert.doesNotMatch(root.innerHTML,/TEST NAME|TEST-ID/);assert.match(html,/do not publish individual observer names/);
+ assert.doesNotMatch(root.innerHTML,/TEST NAME|TEST-ID/);assert.match(html,/contributor identities remain private/);
 });
 test('updater never persists observer identity fields',async()=>{
  const code=await fs.readFile(new URL('../scripts/update-ebird.mjs',import.meta.url),'utf8');
