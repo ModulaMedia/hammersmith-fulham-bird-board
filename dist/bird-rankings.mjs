@@ -22,10 +22,10 @@ function render() {
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1));
   const window = `${formatDate(data.recentWindow.start)}–${formatDate(data.recentWindow.end)} (365 days, inclusive)`;
   const explanations = {
-    borough:'Birds with the most historical reports appear first. Birds with equal counts are listed alphabetically. This is not a measure of how many birds live locally.',
+    borough:'Birds with the most historical reports within Hammersmith & Fulham appear first. Birds with equal counts are listed alphabetically. This is not a measure of how many birds live locally.',
     recent:`Archive-relative recent records: ${window}. This is not a live last-year borough census. Birds with no reports have no recent rank.`,
     rising:`Reporting position within ${window}, compared with all-time archive rank. Positive means positions gained; negative means lost. Small samples can move positions considerably. This is not population growth.`,
-    seasonal:`${months[month - 1]} reports across all years in our historical archive. These rankings show how often birds were reported, not how many are present today.`
+    seasonal:`${months[month - 1]} reports within Hammersmith & Fulham across all years in our historical archive. These rankings show how often birds were reported, not how many are present today.`
   };
   const sort = control('sort').value;
   const displayOrder = sort === 'records' ? ' Sorted by most reports.' : sort === 'name' ? ' Sorted by common name A–Z.' : '';

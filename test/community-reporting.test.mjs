@@ -12,7 +12,7 @@ test('individual counts have no names or identifiers and match archive coverage'
  assert(data.rankings.every(b=>b.speciesReported<=history.species.length));
  assert(data.rankings.reduce((n,b)=>n+b.reports,0)<=history.recordCount);
  const html=communityReportingMarkup(data);
- assert.match(html,/Top 25 birders by reports/);
+ assert.match(html,/Top 25 birders by borough reports/);
  assert.equal((html.match(/<th scope="row">/g)||[]).length,25);
  assert.match(html,/Species \/ hybrids/);
  assert.doesNotMatch(html,/OBSERVER ID|checklistId|userId|href=/);

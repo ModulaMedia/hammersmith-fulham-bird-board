@@ -76,9 +76,9 @@ async function verify(){
    await page.locator('#rankings-month').selectOption('1');
    await rankLimit.selectOption('10');
    assert.equal(await page.locator('#rankings-rows tr').count(),10);
-   assert((await page.locator('#rankings-explanation').innerText()).includes('January reports across all years'));
+   assert((await page.locator('#rankings-explanation').innerText()).includes('January reports within Hammersmith & Fulham across all years'));
    await page.locator('#rankings-month').selectOption('7');
-   assert((await page.locator('#rankings-explanation').innerText()).includes('July reports across all years'));
+   assert((await page.locator('#rankings-explanation').innerText()).includes('July reports within Hammersmith & Fulham across all years'));
    await page.getByText('All time',{exact:true}).click();
    assert(!(await page.locator('#rankings-month').isVisible()));
    await page.getByRole('link',{name:'Bird calls',exact:true}).click();
@@ -106,6 +106,7 @@ async function verify(){
    await page.locator('#utility-menu summary').click();
    await page.getByRole('link',{name:'Community activity',exact:true}).click();
    await page.locator('#community-period-controls').waitFor();
+   assert((await page.locator('#panel-contributors .accordion-intro').innerText()).includes('within the London Borough of Hammersmith & Fulham only'));
    await page.locator('[data-community-period=this-year]').click();
    assert((await page.locator('[data-community-period=this-year]').getAttribute('aria-pressed'))==='true');
    assert((await page.locator('#community-report-range').innerText()).includes('This year'));

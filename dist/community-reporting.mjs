@@ -48,7 +48,7 @@ export function reportingPeriods(now=new Date()){
 }
 const rankingsMarkup=rankings=>{
   const rows=rankings.map((row,index)=>`<tr><th scope="row">${index+1}</th><td>${number(row.reports)}</td><td>${number(row.speciesReported)}</td></tr>`);
-  return rows.length?`<div class="community-individuals"><table><caption>Top ${rankings.length} birders by reports</caption><thead><tr><th scope="col">Rank</th><th scope="col">Reports</th><th scope="col">Species / hybrids</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p>Not enough contributor records to show rankings.</p>';
+  return rows.length?`<div class="community-individuals"><table><caption>Top ${rankings.length} birders by borough reports</caption><thead><tr><th scope="col">Rank</th><th scope="col">Reports</th><th scope="col">Species / hybrids</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p>Not enough contributor records to show rankings.</p>';
 };
 export function communityPeriodMarkup(data,periodId='30days',now=new Date()){
   validateCommunityReporting(data);
@@ -64,7 +64,7 @@ export function communityPeriodMarkup(data,periodId='30days',now=new Date()){
   ${rankingsMarkup(entry.rankings)}<p class="community-archive-note">One species report per checklist and contributor. Names and account IDs are not shown. Species and hybrids are counted once per birder.</p>`;
 }
 function historicalMarkup(data){
-  return `<p class="community-archive-meta">Historical archive · ${date(data.archiveDateRange.first)} to ${date(data.archiveDateRange.last)}</p>
+  return `<p class="community-archive-meta">Borough records · ${date(data.archiveDateRange.first)} to ${date(data.archiveDateRange.last)}</p>
   <p><strong>${number(data.totalContributors)} birders</strong> contributed reports represented in these records.</p>
   ${rankingsMarkup(data.rankings)}
   <p class="community-archive-note">One species report per checklist and contributor. Names and account IDs are not shown. Species and hybrids are counted once per birder. These are historic reports, not a live leaderboard.</p>`;
