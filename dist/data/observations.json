@@ -1,6 +1,6 @@
 {
   "source": "eBird",
-  "updatedAt": "2026-12-31T13:17:16.113Z",
+  "updatedAt": "2027-01-01T13:48:50.340Z",
   "hotspots": [
     {
       "locId": "L939893",
@@ -7479,7 +7479,7 @@
       "howMany": 1
     }
   ],
-  "lastRunNewReports": 106,
+  "lastRunNewReports": 103,
   "lastRunNewNearbyReports": 0,
-  "lastRunNearbyCandidates": 546
+  "lastRunNearbyCandidates": 541
 }
