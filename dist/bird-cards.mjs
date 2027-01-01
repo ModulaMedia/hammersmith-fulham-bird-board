@@ -33,7 +33,7 @@ function decorate() {
     button.type='button';button.className='bird-species-trigger';button.textContent=el.textContent;
     button.dataset.birdSpecies=item.scientificName;button.setAttribute('aria-haspopup','dialog');
     el.dataset.cardDecorated='true';
-    if(el.matches('a')) {el.before(button);el.textContent=' ↗';el.setAttribute('aria-label',`Search RSPB for ${button.textContent} (opens a new tab)`);}
+    if(el.matches('a')) {el.before(button);el.textContent=' ↗︎';el.setAttribute('aria-label',`Search RSPB for ${button.textContent} (opens a new tab)`);}
     else el.replaceWith(button);
   });
 }

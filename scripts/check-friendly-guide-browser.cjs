@@ -36,6 +36,12 @@ async function verify(){
    assert(await nav.evaluateAll(items=>items.every(el=>{const a=el.getBoundingClientRect(),s=el.querySelector('span').getBoundingClientRect();return s.left>=a.left-1&&s.right<=a.right+1&&s.bottom<=a.bottom+1&&a.left>=0&&a.right<=innerWidth;})),'navigation fits '+width);
    await page.getByRole('link',{name:'Bird guide',exact:true}).click();
    await page.locator('#archive-pattern-rows .archive-row').first().waitFor();
+   assert.equal(await page.locator('#main-navigation a[aria-current=page]').innerText(),'Bird guide');
+   assert.equal(await page.locator('#explore-subnav a[aria-current=page]').innerText(),'Species guide');
+   await page.locator('#archive-pattern-rows .archive-row').last().scrollIntoViewIfNeeded();
+   assert(await page.locator('#explore-subnav').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}),'guide tabs stay accessible '+width);
+   assert(await page.locator('#main-navigation').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}),'primary navigation stays accessible '+width);
+   await page.locator('#recorded-search').scrollIntoViewIfNeeded();
    await page.locator('#recorded-search').fill('Bank Swallow');
    await page.locator('#archive-pattern-rows').getByRole('button',{name:'Sand Martin',exact:true}).waitFor();
    await page.locator('#recorded-search').fill('Woodpigeon');
@@ -73,6 +79,7 @@ async function verify(){
    await page.locator('#hotspot-map').waitFor();
    assert(await page.getByRole('heading',{name:'Birdwatching map'}).isVisible());
    await page.goto(url+'/#sources');
+   assert.equal(await page.locator('#utility-menu a[aria-current=page]').textContent(),'About the data');
    const sourceSections=page.locator('#info-sources details');
    assert.equal(await sourceSections.count(),11);
    assert.equal(await page.locator('#info-sources details[open]').count(),0);

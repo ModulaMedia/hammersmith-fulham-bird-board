@@ -27,7 +27,7 @@ function fixture(){
  const window={listeners:{},addEventListener(n,fn){this.listeners[n]=fn},scrollTo(){}};
  const fitCalls=[],opened=[],clicks=[];
  const hotspot={matches:selector=>selector==='details.hotspot-list'};
- const context=vm.createContext({document:{querySelectorAll(selector){if(selector==='[data-view]')return views;if(selector.startsWith('#main-navigation'))return main;if(selector.startsWith('#explore-subnav'))return explore;return [...main,...explore,...secondary]},querySelector(selector){return selector==='#utility-menu'?utility:subnav},getElementById(id){return id==='hotspot-L8165956'?hotspot:null},addEventListener(n,fn){if(n==='click')clicks.push(fn)}},window,location,history,setTimeout(fn){fn()},fitHotspotMap(){fitCalls.push('fit')},focusHotspotMarker(id){opened.push(id);return true;},selectedMapHotspot:null,hotspotMap:{closePopup(){}},syncHotspotMarkers(){},openHotspotBoard(){throw Error("Location must focus map, not jump to species list")},render(){}});
+ const context=vm.createContext({document:{querySelectorAll(selector){if(selector==='[data-view]')return views;if(selector.startsWith('#main-navigation'))return main;if(selector.startsWith('#explore-subnav'))return explore;if(selector.startsWith('#utility-menu'))return secondary;return [...main,...explore,...secondary]},querySelector(selector){return selector==='#utility-menu'?utility:subnav},getElementById(id){return id==='hotspot-L8165956'?hotspot:null},addEventListener(n,fn){if(n==='click')clicks.push(fn)}},window,location,history,setTimeout(fn){fn()},fitHotspotMap(){fitCalls.push('fit')},focusHotspotMarker(id){opened.push(id);return true;},selectedMapHotspot:null,hotspotMap:{closePopup(){}},syncHotspotMarkers(){},openHotspotBoard(){throw Error("Location must focus map, not jump to species list")},render(){}});
  const source=html.slice(html.indexOf('  const appViews='),html.indexOf('  loadReports();',html.indexOf('  const appViews=')));
  vm.runInContext(source,context);
  return {views,main,explore,secondary,subnav,utility,context,location,window,fitCalls,opened,click:anchor=>clicks[0]({preventDefault(){},target:{closest:()=>anchor}})};
@@ -41,6 +41,7 @@ test('each route shows a single view, marks current navigation, fits map, and pr
   assert.equal(e.subnav.hidden,!['explore','seasonal','rankings'].includes(route));
   const expected=['seasonal','rankings'].includes(route)?'explore':route;
   assert.equal(e.main.find(x=>x.attrs['aria-current'])?.dataset.route,['contributors','sources'].includes(route)?undefined:expected);
+  assert.equal(e.secondary.find(x=>x.attrs['aria-current'])?.dataset.route,['contributors','sources'].includes(route)?route:undefined);
  }
  assert.equal(e.fitCalls.length,1);
  e.location.hash='#panel-hotspots';e.window.listeners.hashchange();assert.deepEqual(active(),['map']);
@@ -60,3 +61,5 @@ test('dynamic location links activate Map, history hash and matching hotspot det
  assert.deepEqual(e.opened,['hotspot-L8165956','hotspot-L8165956']);
  assert.equal(e.main[2].attrs['aria-current'],'page');
 });
+
+test('primary and contextual guide tabs use one navigation stack',()=>{const stack=html.slice(html.indexOf('id="navigation-stack"'),html.indexOf('class="month-context"'));assert.match(stack,/id="main-navigation"/);assert.match(stack,/id="explore-subnav"/);assert.match(html,/class="full-species-link"/);assert.match(html,/<details class="guide-list-details">/);});

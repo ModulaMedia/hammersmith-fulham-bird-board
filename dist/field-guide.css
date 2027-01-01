@@ -471,3 +471,76 @@ html:not(.tv-mode) #home-monthly-figures{margin:8px 0 0}
  html:not(.tv-mode) .editorial-top-ten{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  html:not(.tv-mode) .editorial-thumb{height:90px}
 }
+
+/* A single navigation system: primary routes + context-sensitive guide tabs.
+   Keep all five labels on every device, with the current location unmistakable. */
+html:not(.tv-mode) .navigation-stack{position:sticky;top:0;z-index:920;background:var(--field-paper);margin-bottom:20px;padding:0 0 8px}
+html:not(.tv-mode) .navigation-stack .app-nav{position:static;margin:0;padding:5px;gap:5px;border-radius:10px;box-shadow:0 4px 12px #28392c12}
+html:not(.tv-mode) .navigation-stack .app-nav a{min-height:48px;font-weight:650;font-size:.92rem;gap:8px;transition:background .12s,color .12s}
+html:not(.tv-mode) .navigation-stack .app-nav a[aria-current="page"]{background:var(--field-pine);color:#fff;border-radius:7px;box-shadow:none;font-weight:750}
+html:not(.tv-mode) .navigation-stack .app-nav a[aria-current="page"]:hover{background:#194633;color:#fff}
+html:not(.tv-mode) .navigation-stack .app-nav a:focus-visible,
+html:not(.tv-mode) .navigation-stack .explore-subnav a:focus-visible{outline:3px solid var(--field-ochre);outline-offset:-3px}
+html:not(.tv-mode) .navigation-stack .explore-subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0 0;padding:4px;background:var(--field-card);border:1px solid var(--field-line);border-radius:9px}
+html:not(.tv-mode) .navigation-stack .explore-subnav[hidden]{display:none!important}
+html:not(.tv-mode) .navigation-stack .explore-subnav a{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:44px;padding:7px 6px;border:1px solid transparent;border-radius:6px;color:var(--field-muted);font-size:.85rem;line-height:1.2;text-wrap:balance}
+html:not(.tv-mode) .navigation-stack .explore-subnav a:hover{background:var(--field-tint);color:var(--field-pine)}
+html:not(.tv-mode) .navigation-stack .explore-subnav a[aria-current="page"]{color:var(--field-pine);background:var(--field-tint);border-color:var(--field-pine);font-weight:750}
+html:not(.tv-mode) .utility-menu>summary{min-height:44px;gap:6px}
+html:not(.tv-mode) .utility-menu>summary svg{flex:none}
+html:not(.tv-mode) .utility-menu[open]>summary,
+html:not(.tv-mode) .utility-menu:has([aria-current="page"])>summary{background:var(--field-pine);color:white;border-color:var(--field-pine)}
+html:not(.tv-mode) .utility-menu .utility-links{padding:5px;border:1px solid var(--field-line);background:var(--field-card);border-radius:10px;min-width:218px;box-shadow:0 12px 24px #28392c26}
+html:not(.tv-mode) .utility-menu .utility-links [aria-current="page"]{background:var(--field-tint);color:var(--field-pine);font-weight:750}
+html:not(.tv-mode) .species-guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 4px}
+html:not(.tv-mode) .species-guide-heading .view-heading{padding:0;margin:0}
+html:not(.tv-mode) .full-species-link{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:700;color:var(--field-pine);padding:8px 12px;min-height:44px;border:1px solid var(--field-line);border-radius:7px;text-decoration:none;flex:none;background:var(--field-tint)}
+html:not(.tv-mode) .full-species-link:hover{border-color:var(--field-pine)}
+html:not(.tv-mode) .guide-list-details{margin:6px 0 16px;color:var(--field-muted);font-size:.8rem}
+html:not(.tv-mode) .guide-list-details summary{color:var(--field-pine);cursor:pointer;padding:7px 0}
+html:not(.tv-mode) .guide-list-details p{margin:4px 0}
+html:not(.tv-mode) #recorded-search{font-size:1rem;min-height:44px}
+html.tv-mode .navigation-stack{display:none!important}
+@media(min-width:761px){
+ html:not(.tv-mode){scroll-padding-top:130px}
+}
+@media(max-width:760px){
+ html:not(.tv-mode){scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ html:not(.tv-mode):has(#explore-subnav:not([hidden])){scroll-padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+ html:not(.tv-mode) .shell:has(#explore-subnav:not([hidden])){padding-bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+ html:not(.tv-mode) .navigation-stack{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;background:var(--field-card);border-top:1px solid var(--field-line);padding:5px max(5px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(5px,env(safe-area-inset-left,0px));display:flex;flex-direction:column-reverse;gap:5px;box-shadow:0 -5px 20px #28392c19}
+ html:not(.tv-mode) .navigation-stack .app-nav{position:static;padding:0;gap:2px;border:0;box-shadow:none;border-radius:0}
+ html:not(.tv-mode) .navigation-stack .app-nav a{font-size:clamp(.65rem,2.55vw,.76rem);line-height:1.15;min-height:64px;gap:5px;padding:6px 1px;justify-content:flex-start;overflow-wrap:normal}
+ html:not(.tv-mode) .navigation-stack .app-nav a svg{width:22px;height:22px}
+ html:not(.tv-mode) .navigation-stack .app-nav a span{max-width:100%;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+ html:not(.tv-mode) .navigation-stack .explore-subnav{margin:0;padding:0 0 4px;border:0;border-bottom:1px solid var(--field-line);border-radius:0;gap:4px;background:transparent}
+ html:not(.tv-mode) .navigation-stack .explore-subnav a{font-size:.77rem;min-height:42px;padding:5px 3px}
+ html:not(.tv-mode) .species-guide-heading{flex-wrap:wrap;gap:8px;padding:14px 12px 3px}
+ html:not(.tv-mode) .full-species-link{font-size:.8rem;min-height:44px;padding:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.tv-mode) .navigation-stack .app-nav a{transition:none}}
+/* Keep the preferred "Birdwatching map" label intact on narrow phones. */
+@media(max-width:360px){
+ html:not(.tv-mode) .navigation-stack .app-nav{grid-template-columns:.82fr 1.08fr 1.3fr .9fr .9fr}
+ html:not(.tv-mode) .navigation-stack .app-nav a[data-route="map"] span{overflow-wrap:normal}
+}
+/* The list is a reading experience, not a compressed spreadsheet. */
+html:not(.tv-mode) #panel-recorded .archive-grid,
+html:not(.tv-mode) #panel-recorded .archive-row{grid-template-columns:minmax(0,1.5fr) minmax(0,.65fr) minmax(0,.75fr);gap:12px;align-items:center}
+html:not(.tv-mode) #panel-recorded .archive-grid>span:nth-child(2),
+html:not(.tv-mode) #panel-recorded .archive-record-count{text-align:right}
+html:not(.tv-mode) #panel-recorded .archive-row .species{min-width:0;font-size:.94rem;line-height:1.35}
+html:not(.tv-mode) #panel-recorded .archive-row .latin{display:block;margin-top:3px;font-size:.76rem}
+html:not(.tv-mode) #panel-recorded .archive-record-count,
+html:not(.tv-mode) #panel-recorded .archive-last-recorded{font-size:.85rem;min-width:0;line-height:1.3}
+html:not(.tv-mode) #panel-recorded .archive-search{border:1px solid #aab9a9;border-radius:7px;padding:11px 13px;background:var(--field-card)}
+html:not(.tv-mode) #panel-recorded .archive-row .bird-detail-link[data-card-decorated]{font-size:.78rem;color:var(--field-muted)}
+@media(max-width:620px){
+ html:not(.tv-mode) #panel-recorded .archive-row{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);grid-template-rows:auto auto;gap:4px 10px;padding:12px 8px;align-items:center}
+ html:not(.tv-mode) #panel-recorded .archive-row .species{grid-column:1;grid-row:1 / 3;overflow-wrap:normal}
+ html:not(.tv-mode) #panel-recorded .archive-record-count{grid-column:2;grid-row:1;text-align:left}
+ html:not(.tv-mode) #panel-recorded .archive-last-recorded{grid-column:2;grid-row:2;text-align:left}
+ html:not(.tv-mode) #panel-recorded .archive-record-count::before,
+ html:not(.tv-mode) #panel-recorded .archive-last-recorded::before{color:var(--field-muted);font-size:.65rem;text-transform:none;letter-spacing:0;margin-bottom:1px}
+ html:not(.tv-mode) #panel-recorded .archive-record-count::before{content:"Reports"}
+}
