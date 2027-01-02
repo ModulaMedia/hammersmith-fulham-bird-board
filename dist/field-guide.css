@@ -685,3 +685,8 @@ html:not(.tv-mode) .hero .controls{gap:8px}
  html:not(.tv-mode) .hero:has(#install-button:not([hidden])){grid-template-columns:1fr}
  html:not(.tv-mode) .hero:has(#install-button:not([hidden])) .controls{flex-direction:row;justify-content:flex-end}
 }
+
+/* A more prominent H&F Birders badge, without crowding the phone masthead. */
+html:not(.tv-mode) .hero .brand-logo{width:86px;height:86px;flex:none}
+@media(max-width:760px){html:not(.tv-mode) .hero .brand-logo{width:66px;height:66px}}
+@media(max-width:360px){html:not(.tv-mode) .hero .brand-logo{width:57px;height:57px}}
