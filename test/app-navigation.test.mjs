@@ -76,3 +76,11 @@ test('compact homepage opens full content with a single tap and keeps details ou
   e.click(e.main[0]);assert.deepEqual(e.views.filter(v=>!v.hidden).map(v=>v.dataset.view),['overview']);
  }
 });
+
+test('header has accessible compact icon-only refresh and more controls',()=>{
+ const header=html.slice(html.indexOf('<header class="hero">'),html.indexOf('</header>'));
+ assert.match(header,/Run by H&amp;F Birders/);
+ assert.match(header,/id="refresh-guide"[^>]*aria-label="Refresh latest reports"/);
+ assert.match(header,/<summary aria-label="More options" title="More options"><svg/);
+ assert.doesNotMatch(header,/<span>Refresh<\/span>|>More <span/);
+});

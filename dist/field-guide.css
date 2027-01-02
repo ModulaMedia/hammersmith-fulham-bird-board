@@ -672,3 +672,16 @@ html:not(.tv-mode) .ward-shading-key{display:inline-block;width:34px;height:10px
 html:not(.tv-mode) .ward-map-legend a,html:not(.tv-mode) .ward-map-legend summary{color:var(--field-pine)}
 html:not(.tv-mode) .habitat-controls{flex-wrap:wrap}
 .bird-latest-local small{display:block;margin-top:3px;color:var(--field-muted);font-size:.77rem}
+
+/* Quiet, consistent utility controls: icon-only but labelled for accessibility. */
+html:not(.tv-mode) .hero .refresh-button,html:not(.tv-mode) .hero .utility-menu>summary{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;box-sizing:border-box;gap:0}
+html:not(.tv-mode) .hero .refresh-button svg,html:not(.tv-mode) .hero .utility-menu>summary svg{width:22px;height:22px;flex:none}
+html:not(.tv-mode) .hero .refresh-button:hover,html:not(.tv-mode) .hero .utility-menu:not([open])>summary:hover{background:var(--field-tint);border-color:var(--field-pine);color:var(--field-pine)}
+html:not(.tv-mode) .hero .refresh-button:focus-visible,html:not(.tv-mode) .hero .utility-menu>summary:focus-visible{outline:3px solid var(--field-ochre);outline-offset:2px}
+html:not(.tv-mode) .hero .controls{gap:8px}
+@media(max-width:760px){
+ html:not(.tv-mode) .hero{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+ html:not(.tv-mode) .hero .controls{flex-direction:column;align-self:start;align-items:center;justify-content:flex-start;gap:5px}
+ html:not(.tv-mode) .hero:has(#install-button:not([hidden])){grid-template-columns:1fr}
+ html:not(.tv-mode) .hero:has(#install-button:not([hidden])) .controls{flex-direction:row;justify-content:flex-end}
+}
