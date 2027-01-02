@@ -20,9 +20,11 @@ const observation = {comName:'Robin', sciName:'Erithacus rubecula', speciesCode:
 async function run(t, scenario) {
   const root = await mkdtemp(path.join(tmpdir(), 'hf-offline-pilot-'));
   t.after(()=>rm(root,{recursive:true,force:true}));
-  await mkdir(path.join(root,'scripts'));
+  await mkdir(path.join(root,'scripts/data'),{recursive:true});
   await mkdir(path.join(root,'dist/data'),{recursive:true});
   await writeFile(path.join(root,'scripts/update-ebird.mjs'),updater);
+  await writeFile(path.join(root,'scripts/personal-area-reporting.mjs'),await readFile(new URL('../scripts/personal-area-reporting.mjs',import.meta.url)));
+  await writeFile(path.join(root,'scripts/data/hf-wards.json'),await readFile(new URL('../scripts/data/hf-wards.json',import.meta.url)));
   await writeFile(path.join(root,'dist/borough-hotspots.mjs'),await readFile(new URL('../dist/borough-hotspots.mjs',import.meta.url),'utf8'));
   const before=JSON.stringify(seed,null,2)+'\n';
   const output=path.join(root,'dist/data/observations.json');
