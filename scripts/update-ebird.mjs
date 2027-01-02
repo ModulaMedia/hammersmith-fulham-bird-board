@@ -100,6 +100,29 @@ const nearbyObservations = (await mapLimit([...nearbyCenters,...wardSearchCentre
   return getJson(nearbyUrl, headers);
 })).flat();
 
+// A broad recent feed returns only one observation per species in each search
+// area. The species-specific endpoint returns the most recent observation at
+// each location, recovering local reports otherwise masked by nearby ones.
+// Pilot on Blackbird, the reported omission. Keep the request bounded and
+// apply the identical borough/approval/ward privacy filters below.
+const additionalSpeciesCodes = ['eurbla'];
+for (const speciesCode of additionalSpeciesCodes) {
+  const speciesUrl = new URL(`${apiRoot}/data/obs/geo/recent/${speciesCode}`);
+  speciesUrl.search = new URLSearchParams({
+    lat: '51.50', lng: '-0.22', dist: '6', back: '7',
+    hotspot: 'false', includeProvisional: 'false', maxResults: '10000', sppLocale: 'en'
+  });
+  try {
+    const speciesRows = await getJson(speciesUrl, headers);
+    if (!Array.isArray(speciesRows)) throw new Error('Unexpected species feed format');
+    nearbyObservations.push(...speciesRows.filter(row => row.speciesCode === speciesCode));
+    console.log(`Species-specific feed ${speciesCode}: ${speciesRows.length} candidates; borough and privacy filtering will follow.`);
+  } catch {
+    // Optional supplement must not interrupt the normal feed.
+    console.warn(`Species-specific supplement unavailable for ${speciesCode}.`);
+  }
+}
+
 async function mapLimit(items, limit, callback) {
   const output = new Array(items.length);
   let next = 0;
