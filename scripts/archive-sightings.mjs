@@ -1,12 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sanitizeBoroughFeed,isExcludedBoroughLocation} from '../dist/borough-hotspots.mjs';
+import {sanitizeBoroughFeed,isExcludedBoroughLocation,sanitisePersonalAreaRecord} from '../dist/borough-hotspots.mjs';
 import {validObservationDate,observationKey,monthlyTotals} from '../dist/sightings-months.mjs';
 
 const notice='Partial collected coverage, not a complete eBird census. Missing reports do not prove absence. The recent API is limited to a rolling 30-day window and may omit records.';
 const fields=['species','latin','speciesCode','year','month','date','notable','reportType','hotspot','hotspotId','checklistId','howMany'];
 function publicRecord(r) {
+  if(r?.reportType==='personal-area'){const clean=sanitisePersonalAreaRecord(r);if(!clean)throw Error('Invalid anonymous area report');return clean;}
   if(!r || !validObservationDate(r.date) || typeof r.species!=='string' || !r.species || !r.hotspot ||
      Number(r.year)!==Number(r.date.slice(0,4)) || Number(r.month)!==Number(r.date.slice(5,7))) throw Error('Invalid validated observation; archive unchanged.');
   return Object.fromEntries(fields.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]]));
@@ -20,7 +21,7 @@ export function buildMonthlyArchives(feed, previous = new Map()) {
     for(const raw of archive.records) {
       const r=publicRecord(raw);
       if(r.date.slice(0,7)!==month)throw Error('Wrong archive month; archive unchanged.');
-      if(!isExcludedBoroughLocation(r))grouped.get(month).set(observationKey(r),r);
+      if(!isExcludedBoroughLocation(r)&&r.reportType!=='other-location')grouped.get(month).set(observationKey(r),r);
     }
   }
   const clean=sanitizeBoroughFeed(feed);

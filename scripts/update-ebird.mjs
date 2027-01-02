@@ -1,5 +1,7 @@
 import {requiredBoroughHotspots, isExcludedBoroughLocation, sanitizeBoroughFeed} from "../dist/borough-hotspots.mjs";
 
+import {personalAreaReport,mergePersonalAreaRecords,wardSearchCentres} from "./personal-area-reporting.mjs";
+
 const apiKey = process.env.EBIRD_API_KEY;
 if (!apiKey) throw new Error('Set EBIRD_API_KEY in the GitHub Actions repository secrets.');
 
@@ -89,10 +91,10 @@ const nearbyCenters = [
   {lat: '51.51', lng: '-0.27'}, {lat: '51.51', lng: '-0.23'}, {lat: '51.51', lng: '-0.19'},
   {lat: '51.54', lng: '-0.27'}, {lat: '51.54', lng: '-0.23'}, {lat: '51.54', lng: '-0.19'}
 ];
-const nearbyObservations = (await mapLimit(nearbyCenters, 2, async center => {
+const nearbyObservations = (await mapLimit([...nearbyCenters,...wardSearchCentres], 3, async center => {
   const nearbyUrl = new URL(`${apiRoot}/data/obs/geo/recent`);
   nearbyUrl.search = new URLSearchParams({
-    ...center, dist: '3', back: '30', maxResults: '10000',
+    ...center, dist: center.dist||'3', back: '30', maxResults: '10000',
     includeProvisional: 'false', hotspot: 'false', detail: 'full', sppLocale: 'en'
   });
   return getJson(nearbyUrl, headers);
@@ -154,19 +156,11 @@ for (const observation of observations) {
 }
 
 for (const observation of nearbyObservations) {
-  if (!observation.locId || boroughHotspotIds.has(observation.locId) || isExcludedBoroughLocation(observation) || observation.locationPrivate === true || !Number.isFinite(Number(observation.lat)) || !Number.isFinite(Number(observation.lng))) continue;
-  if (observation.obsValid !== true || !inBorough(Number(observation.lng), Number(observation.lat), polygons)) continue;
-  const date = String(observation.obsDt).slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
-  const [year, month] = date.split('-').map(Number);
-  const record = {
-    species: normalizeCommonName(observation.comName, observation.sciName), latin: observation.sciName || '',
-    speciesCode: observation.speciesCode || '', year, month, date, notable: false,
-    reportType: 'other-location', hotspot: observation.locName || 'Other mapped location',
-    hotspotId: observation.locId, checklistId: observation.subId || null,
-    howMany: observation.howMany !== null && observation.howMany !== undefined && observation.howMany !== '' && Number.isFinite(Number(observation.howMany)) ? Number(observation.howMany) : null
-  };
-  byId.set(recordKey(record), record);
+  if (!observation.locId || boroughHotspotIds.has(observation.locId) || isExcludedBoroughLocation(observation)) continue;
+  const record=personalAreaReport(observation,normalizeCommonName,(lon,lat)=>inBorough(lon,lat,polygons));
+  if(!record)continue;
+  const key=recordKey(record);
+  byId.set(key,mergePersonalAreaRecords(byId.get(key),record));
   acceptedNearby++;
 }
 
@@ -181,4 +175,4 @@ const hotspotDirectory = boroughHotspots.map(hotspot => ({
 }));
 feed = sanitizeBoroughFeed({source: 'eBird', updatedAt: new Date().toISOString(), hotspots: hotspotDirectory, records, lastRunNewReports: accepted + acceptedNearby, lastRunNewNearbyReports: acceptedNearby, lastRunNearbyCandidates: nearbyObservations.length});
 await fs.writeFile(outputPath, `${JSON.stringify(feed, null, 2)}\n`);
-console.log(`Saved ${records.length} retained reports: ${accepted} new hotspot reports from ${reportingHotspots.length} recently active/required borough hotspots; directory has ${boroughHotspots.length} verified locations and ${acceptedNearby} recent reports from other mapped in-borough locations.`);
+console.log(`Saved ${records.length} retained reports: ${accepted} new hotspot reports from ${reportingHotspots.length} recently active/required borough hotspots; directory has ${boroughHotspots.length} verified locations and ${acceptedNearby} accepted non-hotspot observations grouped by borough ward/day/species.`);

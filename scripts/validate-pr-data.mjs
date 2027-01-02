@@ -34,9 +34,12 @@ console.log('Published metadata schema, READY release hashes, rankings, species 
 for(const file of published.filter(f=>f.endsWith('.html'))){const html=await fs.readFile(file,'utf8');for(const match of html.matchAll(/(?:src|href)=["'](\.\/[^"'#?]+)["']/g)){if(match[1].includes('${'))continue;await fs.access(path.resolve(path.dirname(file),match[1]));}}
 for(const folder of ['dist','scripts','test','tests']){let entries;try{entries=await files(path.join(root,folder));}catch(e){if(e.code==='ENOENT')continue;throw e;}for(const file of entries.filter(f=>/\.(?:mjs|cjs|js)$/.test(f))){execFileSync(process.execPath,['--check',file],{stdio:'pipe'});}}
 console.log('JavaScript syntax and literal HTML asset paths pass.');
+const {sanitisePersonalAreaRecord}=await moduleAt('dist/borough-hotspots.mjs');
+const assertSafePersonalRows=rows=>{for(const row of rows)if(row.reportType==='personal-area'){assert.deepEqual(row,sanitisePersonalAreaRecord(row),'Personal area record contains non-public fields or invalid location');}else assert.notEqual(row.reportType,'other-location','Raw non-hotspot record must not be published');};
 const personalFields=['observer','observerName','userDisplayName','userId','observerId'];
 for(const filename of ['dist/data/observations.json','dist/data/wetland-centre-observations.json']){
  const feed=await json(filename);
+ if(filename==='dist/data/observations.json')assertSafePersonalRows(feed.records);
  assert(feed.records.every(r=>personalFields.every(key=>!Object.hasOwn(r,key))),'Personal observer fields must not be published');
 }
 const directory=path.join(dist,'data/sightings-archive');let names;
@@ -49,6 +52,6 @@ if(names){
  const index=JSON.parse(await fs.readFile(path.join(directory,'index.json'),'utf8'));
  assert.equal(index.schemaVersion,1);assert.equal(index.source,'eBird');assert.equal(index.timeZone,'Europe/London');
  assert.deepEqual(index.months,[...rebuilt].map(([month,a])=>({month,...a.totals,coverage:a.coverage})),'Monthly index differs from retained records');
- for(const archive of prior.values())assert(archive.records.every(r=>personalFields.every(key=>!Object.hasOwn(r,key))),'Observer names must not appear in monthly archives');
+ for(const archive of prior.values()){assertSafePersonalRows(archive.records);assert(archive.records.every(r=>personalFields.every(key=>!Object.hasOwn(r,key))),'Observer names must not appear in monthly archives');}
  console.log(`${rebuilt.size} monthly archives reproduce in memory; totals/index/privacy pass. No files written.`);
 }else console.log('No monthly archives on this ref; archive checks not applicable.');

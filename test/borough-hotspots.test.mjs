@@ -21,10 +21,12 @@ test('WWT is excluded by ID and legacy names in both hotspot and nearby/retained
  assert.equal(feed.records.length,1);assert.equal(feed.records[0].hotspotId,raven.locId);
 });
 
-test('real updater queries inactive Ravenscourt, rejects outside/private/invalid reports and remains idempotent',async t=>{
+test('real updater queries inactive Ravenscourt, anonymises personal locations and rejects outside/invalid reports and remains idempotent',async t=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'hf-hotspot-refresh-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));
- for(const sub of ['scripts','dist/data'])await fs.mkdir(path.join(dir,sub),{recursive:true});
+ for(const sub of ['scripts/data','dist/data'])await fs.mkdir(path.join(dir,sub),{recursive:true});
  await fs.copyFile(new URL('../scripts/update-ebird.mjs',import.meta.url),path.join(dir,'scripts/update-ebird.mjs'));
+ await fs.copyFile(new URL('../scripts/personal-area-reporting.mjs',import.meta.url),path.join(dir,'scripts/personal-area-reporting.mjs'));
+ await fs.copyFile(new URL('../scripts/data/hf-wards.json',import.meta.url),path.join(dir,'scripts/data/hf-wards.json'));
  await fs.copyFile(new URL('../dist/borough-hotspots.mjs',import.meta.url),path.join(dir,'dist/borough-hotspots.mjs'));
  await fs.writeFile(path.join(dir,'dist/data/observations.json'),JSON.stringify({records:[{...record,hotspotId:'L939896',hotspot:'Old WWT name'}]}));
  const mock=`
@@ -37,7 +39,7 @@ test('real updater queries inactive Ravenscourt, rejects outside/private/invalid
   let data;
   if(u.hostname==='www.planning.data.gov.uk')data={type:'Polygon',coordinates:[[[-.3,51.46],[-.18,51.46],[-.18,51.55],[-.3,51.55],[-.3,51.46]]]};
   else if(u.pathname==='/v2/ref/hotspot/geo')data=u.searchParams.has('back')?[]:[raven,dormant,{locId:'L939896',name:'WWT London Wetland Centre',lat:51.48,lng:-.23}];
-  else if(u.pathname==='/v2/data/obs/geo/recent')data=[good,{...good,locId:'L939896',locName:'WWT London Wetland Centre'}, {...good,locId:'Lprivate',locationPrivate:true}];
+  else if(u.pathname==='/v2/data/obs/geo/recent')data=[good,{...good,locId:'L939896',locName:'WWT London Wetland Centre'}, {...good,locId:'Lprivate',locName:'SECRET HOME',subId:'SECRET CHECKLIST',userDisplayName:'SECRET PERSON',locationPrivate:true},{...good,locId:'Lprivate2',locName:'SECRET HOME 2',subId:'SECRET CHECKLIST 2',locationPrivate:true,howMany:3},{...good,locId:'Loutside',locationPrivate:true,lat:52},{...good,locId:'Linvalid',locationPrivate:true,obsValid:false}];
   else if(u.pathname.endsWith('/notable'))data=[];
   else if(u.pathname==='/v2/data/obs/L939893/recent')data=[good,good,{...good,subId:'S101'},{...good,subId:'Sbad',obsValid:false},{...good,subId:'Soutside',lat:52}];
   else throw Error('Unexpected request '+u.pathname);
@@ -49,8 +51,9 @@ test('real updater queries inactive Ravenscourt, rejects outside/private/invalid
   const result=spawnSync(process.execPath,['--import',path.join(dir,'mock.mjs'),path.join(dir,'scripts/update-ebird.mjs')],{encoding:'utf8',env:{...process.env,EBIRD_API_KEY:'fixture-only'}});
   assert.equal(result.status,0,result.stderr);
   const feed=JSON.parse(await fs.readFile(path.join(dir,'dist/data/observations.json'),'utf8'));
-  assert.deepEqual(feed.hotspots,[{...raven,lastReported:null,recent30Days:false},{locId:'L9000',name:'Dormant Park',lat:51.48,lng:-.22,lastReported:'2026-01-15',recent30Days:false}]);assert.equal(feed.records.length,2);
-  assert(feed.records.every(r=>r.hotspotId===raven.locId&&r.reportType==='hotspot'));
+  assert.deepEqual(feed.hotspots,[{...raven,lastReported:null,recent30Days:false},{locId:'L9000',name:'Dormant Park',lat:51.48,lng:-.22,lastReported:'2026-01-15',recent30Days:false}]);assert.equal(feed.records.length,3);
+  assert.equal(feed.records.filter(r=>r.hotspotId===raven.locId&&r.reportType==='hotspot').length,2);
+  const personal=feed.records.find(r=>r.reportType==='personal-area');assert.equal(personal.hotspot,'Ravenscourt ward');assert.equal(personal.howMany,3);assert.equal(personal.hotspotId,null);assert.equal(personal.checklistId,null);assert(!JSON.stringify(feed).includes('SECRET'));assert(!JSON.stringify(feed).includes('Lprivate'));
  }
  const requests=await fs.readFile(path.join(dir,'requests'),'utf8');assert.match(requests,/\/v2\/data\/obs\/L939893\/recent/);assert.doesNotMatch(requests,/\/v2\/data\/obs\/L9000\/recent/);
 });

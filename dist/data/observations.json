@@ -7477,6 +7477,34 @@
       "hotspotId": "L939893",
       "checklistId": "S421201795",
       "howMany": 1
+    },
+    {
+      "species": "Coal Tit",
+      "latin": "Periparus ater",
+      "speciesCode": "coatit2",
+      "year": 2027,
+      "month": 1,
+      "date": "2027-01-02",
+      "notable": false,
+      "reportType": "personal-area",
+      "hotspot": "Grove ward",
+      "hotspotId": null,
+      "checklistId": null,
+      "howMany": 1
+    },
+    {
+      "species": "Common Wood-Pigeon",
+      "latin": "Columba palumbus",
+      "speciesCode": "cowpig1",
+      "year": 2027,
+      "month": 1,
+      "date": "2027-01-02",
+      "notable": false,
+      "reportType": "personal-area",
+      "hotspot": "Grove ward",
+      "hotspotId": null,
+      "checklistId": null,
+      "howMany": 2
     }
   ],
   "lastRunNewReports": 103,
