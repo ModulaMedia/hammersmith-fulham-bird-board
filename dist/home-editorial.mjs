@@ -83,13 +83,25 @@ export async function renderHomeEditorial() {
     let photos=new Map(),facts=new Map();
     try {photos=validateImages(await read('bird-images.json'),lookup);} catch {}
     top.innerHTML=topTenMarkup(lookup,photos,history.dataDateRange);top.hidden=false;
+    const leading=lookup.rows[0],rankPrimary=document.querySelector('#tile-ranks-primary');
+    if(leading&&rankPrimary)rankPrimary.textContent=name(leading)+' leads the archive';
     try {facts=validateFacts(await read('bird-facts.json'),lookup);} catch {}
     try {
       const rankings=validateRankings(await read('bird-rankings.json'));
       if(rankings.archiveRange.last!==history.dataDateRange.last||rankings.coverage.recordCount!==history.recordCount)throw Error('Archive dates or counts differ');
       const featured=chooseMonthlyBird(lookup,photos,facts,rankings);
-      if(featured){weekly.innerHTML=monthlyMarkup(featured,photos.get(featured.scientificName),facts.get(featured.scientificName));weekly.hidden=false;}
-    } catch {weekly.hidden=true;}
+      if(featured){
+        const photo=photos.get(featured.scientificName);
+        weekly.innerHTML=monthlyMarkup(featured,photo,facts.get(featured.scientificName));weekly.hidden=false;
+        const monthName=new Intl.DateTimeFormat('en-GB',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2020,featured.month-1,1)));
+        const tileName=document.querySelector('#tile-monthly-name'),tileDetail=document.querySelector('#tile-monthly-detail'),tileImage=document.querySelector('#tile-monthly-image'),unavailable=document.querySelector('#monthly-feature-unavailable');
+        if(tileName)tileName.textContent=name(featured);
+        if(tileDetail)tileDetail.textContent=monthName+' · Discover this seasonal bird';
+        if(tileImage)tileImage.src=photo.smallImageUrl||photo.imageUrl;
+        if(unavailable)unavailable.hidden=true;
+      }else document.querySelector('#monthly-feature-unavailable').textContent='No monthly feature is available.';
+
+    } catch {weekly.hidden=true;const msg=document.querySelector('#monthly-feature-unavailable');if(msg)msg.textContent='Monthly feature unavailable.';}
   } catch { top.hidden=true; weekly.hidden=true; }
 }
 if(typeof document!=='undefined')renderHomeEditorial();

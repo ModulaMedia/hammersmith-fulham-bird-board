@@ -587,3 +587,59 @@ html:not(.tv-mode) .refresh-button{display:inline-flex;align-items:center;gap:5p
 html:not(.tv-mode) .bird-latest-local{margin:14px 0 12px;padding:12px 14px;border-radius:8px;border:1px solid var(--field-line);background:var(--field-tint)}html:not(.tv-mode) .bird-latest-local h3{font-size:1rem;color:var(--field-pine);margin:0 0 4px}html:not(.tv-mode) .bird-latest-local p{font-size:.86rem;color:var(--field-ink);margin:0;line-height:1.45}html:not(.tv-mode) .bird-latest-local strong{color:var(--field-pine)}
 
 .tv-mode #audio-period-controls{display:none}
+
+/* Compact field-guide cover: one glance at the latest reports, one tap to details. */
+html:not(.tv-mode) .compact-home .home-purpose{margin:0 0 14px;color:var(--field-muted);font-size:.88rem;line-height:1.5;max-width:88ch}
+html:not(.tv-mode) .home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+html:not(.tv-mode) .home-grid .home-tile{min-width:0;min-height:142px;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:15px;border:1px solid var(--field-line);border-radius:13px;background:var(--field-card);color:var(--field-ink);text-decoration:none;overflow:hidden;box-shadow:0 2px 8px #28392c0a;transition:border-color .15s,background .15s}
+html:not(.tv-mode) .home-grid .home-tile:hover{border-color:var(--field-pine);background:var(--field-tint)}
+html:not(.tv-mode) .home-grid .home-tile:focus-visible{outline:3px solid var(--field-pine);outline-offset:3px}
+html:not(.tv-mode) .home-grid .tile-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:4px;color:var(--field-pine);font-size:1.04rem;line-height:1}
+html:not(.tv-mode) .home-grid .tile-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html:not(.tv-mode) .compact-home .home-tile h2{margin:3px 0 0;font:750 clamp(1rem,1.65vw,1.28rem)/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--field-pine);letter-spacing:-.02em;text-wrap:balance}
+html:not(.tv-mode) .home-grid .tile-primary{margin:0;font-size:.92rem;font-weight:650;line-height:1.32;color:var(--field-ink);overflow-wrap:anywhere}
+html:not(.tv-mode) .home-grid .tile-detail{margin:0;color:var(--field-muted);font-size:.75rem;line-height:1.36}
+html:not(.tv-mode) .home-grid .tile-kicker{font-weight:750;text-transform:uppercase;letter-spacing:.065em;font-size:.65rem;line-height:1.3;color:var(--field-pine)}
+html:not(.tv-mode) .home-grid .tile-action{font-size:.75rem;font-weight:700;color:var(--field-pine);margin-top:auto}
+html:not(.tv-mode) .home-grid .tile-monthly{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:stretch;gap:0;background:var(--field-pine);color:#fff;padding:0}
+html:not(.tv-mode) .home-grid .month-card-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:17px 13px 15px 19px}
+html:not(.tv-mode) .home-grid .tile-monthly h2{color:#fff;font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.12}
+html:not(.tv-mode) .home-grid .tile-monthly .tile-kicker,html:not(.tv-mode) .home-grid .tile-monthly .tile-detail,html:not(.tv-mode) .home-grid .tile-monthly .tile-action{color:#fff}
+html:not(.tv-mode) .home-grid .tile-monthly:hover{background:#184a39}
+html:not(.tv-mode) .home-grid .tile-monthly img{display:block;width:100%;height:100%;max-height:180px;min-height:142px;object-fit:contain;background:#e4e9dc}
+html:not(.tv-mode) .home-grid .tile-notable .tile-top{color:#795522}
+html:not(.tv-mode) .home-grid .tile-roost{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:stretch;gap:7px;background:var(--field-tint)}
+html:not(.tv-mode) .home-grid .roost-card-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+html:not(.tv-mode) .home-grid .tile-roost img{width:100%;height:100%;max-height:110px;object-fit:contain;align-self:center;border-radius:6px}
+html:not(.tv-mode) .home-grid .tile-roost h2{font-size:.98rem;text-wrap:initial}
+html:not(.tv-mode) .home-about{margin:10px 0 0;color:var(--field-muted);font-size:.76rem}
+html:not(.tv-mode) .home-about summary{cursor:pointer;min-height:34px;display:list-item;padding:8px 0;color:var(--field-pine)}
+html:not(.tv-mode) .home-about p{margin:0 0 6px;line-height:1.5}
+html:not(.tv-mode) .app-view.feature-view{padding:14px!important;background:transparent!important;border:0!important}
+html:not(.tv-mode) .feature-view .home-editorial{margin:0 0 12px}
+html:not(.tv-mode) .feature-back{display:inline-block;margin:0 0 12px;color:var(--field-pine);font-size:.86rem;font-weight:700;text-decoration:none;padding:7px 0}
+html:not(.tv-mode) .feature-extra{margin:12px 14px;border-top:1px solid var(--field-line);padding:8px 0;color:var(--field-ink)}
+html:not(.tv-mode) .feature-extra summary{cursor:pointer;color:var(--field-pine);font-weight:700;font-size:.86rem;padding:8px 0}
+html.tv-mode .feature-extra,html.tv-mode .feature-view{display:none!important}
+@media(max-width:860px){
+ html:not(.tv-mode) .home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ html:not(.tv-mode) .home-grid .home-tile{min-height:114px;padding:11px;gap:4px;border-radius:11px}
+ html:not(.tv-mode) .home-grid .tile-top svg{width:20px;height:20px}
+ html:not(.tv-mode) .compact-home .home-tile h2{font-size:1.04rem;line-height:1.16;margin:3px 0 0}
+ html:not(.tv-mode) .home-grid .tile-primary{font-size:.83rem;line-height:1.28}
+ html:not(.tv-mode) .home-grid .tile-detail{font-size:.72rem}
+ html:not(.tv-mode) .home-grid .tile-monthly{padding:0;gap:0;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ html:not(.tv-mode) .home-grid .month-card-copy{padding:13px;gap:5px}
+ html:not(.tv-mode) .home-grid .tile-monthly h2{font-size:1.55rem}
+ html:not(.tv-mode) .home-grid .tile-monthly img{min-height:120px;max-height:140px}
+ html:not(.tv-mode) .home-grid .tile-roost{grid-template-columns:minmax(0,1fr) 44px;gap:5px}
+ html:not(.tv-mode) .home-grid .tile-roost h2{font-size:.88rem;line-height:1.2}
+ html:not(.tv-mode) .home-grid .tile-roost img{max-height:76px}
+ html:not(.tv-mode) .compact-home .home-purpose{font-size:.80rem;margin-bottom:11px}
+}
+@media(max-width:350px){
+ html:not(.tv-mode) .home-grid .tile-roost{grid-template-columns:1fr}
+ html:not(.tv-mode) .home-grid .tile-roost img{display:none}
+ html:not(.tv-mode) .home-grid .home-tile{padding:9px}
+ html:not(.tv-mode) .home-grid .tile-monthly{padding:0}
+}

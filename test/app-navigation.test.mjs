@@ -18,7 +18,7 @@ test('mobile navigation is fixed at the bottom with safe-area space; desktop is 
  assert.match(css,/\[data-view\]\[hidden\],#explore-subnav\[hidden\]\{display:none!important\}/);
 });
 function fixture(){
- const routes=['overview','sightings','map','birdweather','explore','seasonal','rankings','contributors','sources'];
+ const routes=['overview','sightings','map','birdweather','explore','seasonal','rankings','contributors','sources','monthly-bird','notables','scrubs-roost'];
  const views=routes.map(route=>({dataset:{view:route},hidden:route!=='overview',focus(){this.focused=true}}));
  const link=route=>({dataset:{route},attrs:{},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},addEventListener(name,fn){this[name]=fn}});
  const main=routes.slice(0,5).map(link),explore=['explore','seasonal','rankings'].map(link),secondary=['contributors','sources'].map(link);
@@ -35,11 +35,11 @@ function fixture(){
 test('each route shows a single view, marks current navigation, fits map, and preserves old links',()=>{
  const e=fixture();const active=()=>e.views.filter(v=>!v.hidden).map(v=>v.dataset.view);
  assert.deepEqual(active(),['overview']);assert.equal(e.main[0].attrs['aria-current'],'page');
- for(const route of ['sightings','map','birdweather','explore','seasonal','rankings','contributors','sources']){
+ for(const route of ['sightings','map','birdweather','explore','seasonal','rankings','contributors','sources','monthly-bird','notables','scrubs-roost']){
   vm.runInContext('showView('+JSON.stringify(route)+')',e.context);
   assert.deepEqual(active(),[route]);
   assert.equal(e.subnav.hidden,!['explore','seasonal','rankings'].includes(route));
-  const expected=['seasonal','rankings'].includes(route)?'explore':route;
+  const expected=['seasonal','rankings'].includes(route)?'explore':['monthly-bird','notables','scrubs-roost'].includes(route)?'overview':route;
   assert.equal(e.main.find(x=>x.attrs['aria-current'])?.dataset.route,['contributors','sources'].includes(route)?undefined:expected);
   assert.equal(e.secondary.find(x=>x.attrs['aria-current'])?.dataset.route,['contributors','sources'].includes(route)?route:undefined);
  }
@@ -63,3 +63,16 @@ test('dynamic location links activate Map, history hash and matching hotspot det
 });
 
 test('primary and contextual guide tabs use one navigation stack',()=>{const stack=html.slice(html.indexOf('id="navigation-stack"'),html.indexOf('class="month-context"'));assert.match(stack,/id="main-navigation"/);assert.match(stack,/id="explore-subnav"/);assert.match(html,/class="full-species-link"/);assert.match(html,/<details class="guide-list-details">/);});
+
+test('compact homepage opens full content with a single tap and keeps details out of the home view',()=>{
+ const home=html.slice(html.indexOf('id="sightings-overview"'),html.indexOf('id="panel-monthly-bird"'));
+ const tileRoutes=[...home.matchAll(/<a class="home-tile[^"]*"[^>]*data-route="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(tileRoutes,['sightings','notables','monthly-bird','map','birdweather','rankings','scrubs-roost']);
+ assert.doesNotMatch(home,/id="latest-sightings"|id="overview-notables"|id="home-top-ten"|id="scrubs-parakeet-roost"|id="weekly-bird"/);
+ const e=fixture();
+ for(const route of tileRoutes){
+  e.click({dataset:{route}});assert.equal(e.location.hash,'#'+route);
+  assert.deepEqual(e.views.filter(v=>!v.hidden).map(v=>v.dataset.view),[route]);
+  e.click(e.main[0]);assert.deepEqual(e.views.filter(v=>!v.hidden).map(v=>v.dataset.view),['overview']);
+ }
+});
