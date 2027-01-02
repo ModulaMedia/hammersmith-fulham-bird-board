@@ -35,7 +35,7 @@ async function verify(){
    assert((await page.locator('#hotspot-L1973820 .hotspot-place-note').textContent()).includes('76 bird species'));
    await page.getByRole('link',{name:'Home',exact:true}).click();
    const nav=page.locator('#main-navigation a');
-   assert.deepEqual(await nav.allTextContents(),['Home','Recent sightings','Birdwatching map','Bird calls','Bird guide']);
+   assert.deepEqual(await nav.allTextContents(),['Home','Recent sightings','Birdwatching map','Audio detections','Bird guide']);
    assert(await nav.evaluateAll(items=>items.every(el=>{const a=el.getBoundingClientRect(),s=el.querySelector('span').getBoundingClientRect();return s.left>=a.left-1&&s.right<=a.right+1&&s.bottom<=a.bottom+1&&a.left>=0&&a.right<=innerWidth;})),'navigation fits '+width);
    await page.getByRole('link',{name:'Bird guide',exact:true}).click();
    await page.locator('#archive-pattern-rows .archive-row').first().waitFor();
@@ -81,9 +81,9 @@ async function verify(){
    assert((await page.locator('#rankings-explanation').innerText()).includes('July reports within Hammersmith & Fulham across all years'));
    await page.getByText('All time',{exact:true}).click();
    assert(!(await page.locator('#rankings-month').isVisible()));
-   await page.getByRole('link',{name:'Bird calls',exact:true}).click();
-   assert(await page.getByRole('heading',{name:'Bird calls'}).isVisible());
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Bird calls fits '+width);
+   await page.getByRole('link',{name:'Audio detections',exact:true}).click();
+   assert(await page.getByRole('heading',{name:'Audio detections'}).isVisible());
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Audio detections fits '+width);
    assert((await page.locator('#panel-birdweather').innerText()).includes('occasional errors are possible'));
    assert((await page.locator('#panel-birdweather').innerText()).includes('Only species on the London checklist are shown.'));
    await page.getByText(/Minimum confidence 85%/).waitFor();
@@ -99,9 +99,9 @@ async function verify(){
    const sourceSections=page.locator('#info-sources details');
    assert.equal(await sourceSections.count(),11);
    assert.equal(await page.locator('#info-sources details[open]').count(),0);
-   await page.locator('#info-sources summary').filter({hasText:'Bird calls'}).click();
+   await page.locator('#info-sources summary').filter({hasText:'Audio detections'}).click();
    assert(await page.locator('#info-sources details[open] p').isVisible());
-   await page.locator('#info-sources summary').filter({hasText:'Bird calls'}).click();
+   await page.locator('#info-sources summary').filter({hasText:'Audio detections'}).click();
    assert.equal(await page.locator('#info-sources details[open]').count(),0);
    await page.locator('#utility-menu summary').click();
    await page.getByRole('link',{name:'Community activity',exact:true}).click();
