@@ -4,20 +4,14 @@ import {validateRankings} from './bird-rankings-data.mjs';
 import {sanitizeBoroughFeed} from './borough-hotspots.mjs';
 
 // All cards are drawn from the validated public archive, verified photographs
-// and sourced profiles; the weekly choice is editorial, not a forecast.
+// and sourced profiles; the monthly choice is editorial, not a forecast.
 export const featuredPlaces = [
   {id:'L1973820',title:'Wormwood Scrubs',label:'Local Nature Reserve',description:'Protected meadow, rough grassland, scrub and woodland. Surveys recorded 76 bird species across the Scrubs in 2024/25.'},
   {id:'L12106898',label:'By the Thames',description:'Discover riverside birdwatching.'},
   {id:'L939893',label:'Local park',description:'Take a closer look at familiar park birds.'}
 ];
-const mondayEpoch = Date.UTC(1970,0,5);
-export function chooseWeeklyBird(lookup, photos, facts, rankings, now = new Date()) {
-  const localDate = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
-  const date = type => Number(localDate.find(p=>p.type===type).value);
-  const week = Math.floor((Date.UTC(date('year'),date('month')-1,date('day'))-mondayEpoch)/604800000);
-  // The Sunday of this London calendar week anchors the month, so a week
-  // crossing a month boundary never changes its featured species midweek.
-  const sunday = new Date(mondayEpoch+week*604800000+6*86400000);
+export function chooseMonthlyBird(lookup, photos, facts, rankings, now = new Date()) {
+  const month = Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',month:'numeric'}).format(now));
   const pools=new Map(), rankedByName=new Map(rankings.rankings.borough.map(row=>[row.commonName,row]));
   const candidatesForMonth=month=>{
     if(pools.has(month))return pools.get(month);
@@ -37,17 +31,13 @@ export function chooseWeeklyBird(lookup, photos, facts, rankings, now = new Date
     pools.set(month,candidates);
     return candidates;
   };
-  // Anchor the schedule to the first Sunday of the year and avoid repeating
-  // the previous week's bird even at a month boundary.
-  const firstSunday=new Date(Date.UTC(sunday.getUTCFullYear(),0,1));
-  firstSunday.setUTCDate(1+(7-firstSunday.getUTCDay())%7);
+  // Choose the strongest local seasonal candidate for each London calendar
+  // month. Avoid an adjacent repeat when another supported candidate exists.
   let selected=null;
-  for(let cursor=firstSunday;cursor<=sunday;cursor.setUTCDate(cursor.getUTCDate()+7)){
-    const candidates=candidatesForMonth(cursor.getUTCMonth()+1);
+  for(let current=1;current<=month;current++){
+    const candidates=candidatesForMonth(current);
     if(!candidates.length){selected=null;continue;}
-    let index=Math.floor((cursor.getUTCDate()-1)/7)%candidates.length;
-    if(candidates.length>1&&candidates[index].scientificName===selected?.scientificName)index=(index+1)%candidates.length;
-    selected=candidates[index];
+    selected=candidates.find(row=>row.scientificName!==selected?.scientificName)||candidates[0];
   }
   return selected;
 }
@@ -68,13 +58,13 @@ const read = async name => {
   if(!response.ok)throw Error('Data unavailable');
   return response.json();
 };
-export function weeklyMarkup(row, photo, profile) {
+export function monthlyMarkup(row, photo, profile) {
   const tip=profile.fields.identification, extra=profile.fields.memorableFact || profile.fields.habitat;
   const monthName=new Intl.DateTimeFormat('en-GB',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2020,row.month-1,1)));
   const evidence=row.reportedMonths===1
     ? `${row.monthRecords} reports across ${row.yearsWithRecords} years, all in ${monthName} in our local archive.`
     : `${row.monthRecords} of ${row.records} historical borough reports were in ${monthName}, across ${row.yearsWithRecords} years.`;
-  return `<article class="weekly-feature"><header class="weekly-heading"><p class="editorial-kicker">Bird of the week · ${e(monthName)}</p><h2>${e(name(row))}</h2><p class="weekly-latin">${e(row.scientificName)}</p></header><figure class="weekly-photo"><img src="${e(photo.imageUrl)}" alt="${e(name(row))}" width="${photo.width}" height="${photo.height}" decoding="async"><figcaption>Species photograph</figcaption></figure><div class="weekly-copy"><p>${e(tip.value)}</p>${extra ? `<p class="weekly-habitat">${e(extra.value)}</p>`:''}<div class="weekly-evidence"><strong>Why this bird?</strong><p>${e(evidence)}</p><small>Historical reports, not a guarantee of a sighting.</small></div><p class="weekly-profile">${button(row,'Discover this bird →')}</p><details class="editorial-credits"><summary>Photo and fact sources</summary><ul>${credit(photo)}<li><a href="${e(tip.sourceUrl)}" target="_blank" rel="noreferrer">${e(tip.sourceTitle)}</a>${extra&&extra.sourceUrl!==tip.sourceUrl ? ` · <a href="${e(extra.sourceUrl)}" target="_blank" rel="noreferrer">${e(extra.sourceTitle)}</a>`:''}</li><li>Local monthly evidence: eBird historical borough archive. <a href="#seasonal" data-route="seasonal">Birds by month</a></li></ul></details></div></article>`;
+  return `<article class="weekly-feature"><header class="weekly-heading"><p class="editorial-kicker">Bird of the month · ${e(monthName)}</p><h2>${e(name(row))}</h2><p class="weekly-latin">${e(row.scientificName)}</p></header><figure class="weekly-photo"><img src="${e(photo.imageUrl)}" alt="${e(name(row))}" width="${photo.width}" height="${photo.height}" decoding="async"></figure><div class="weekly-copy"><p>${e(tip.value)}</p>${extra ? `<p class="weekly-habitat">${e(extra.value)}</p>`:''}<div class="weekly-evidence"><strong>Why this bird?</strong><p>${e(evidence)}</p><small>Historical reports, not a guarantee of a sighting.</small></div><p class="weekly-profile">${button(row,'Discover this bird →')}</p><details class="editorial-credits"><summary>Photo and fact sources</summary><ul>${credit(photo)}<li><a href="${e(tip.sourceUrl)}" target="_blank" rel="noreferrer">${e(tip.sourceTitle)}</a>${extra&&extra.sourceUrl!==tip.sourceUrl ? ` · <a href="${e(extra.sourceUrl)}" target="_blank" rel="noreferrer">${e(extra.sourceTitle)}</a>`:''}</li><li>Local monthly evidence: eBird historical borough archive. <a href="#seasonal" data-route="seasonal">Birds by month</a></li></ul></details></div></article>`;
 }
 export function topTenMarkup(lookup, photos, archiveDateRange) {
   const rows=lookup.rows.slice(0,10), shownPhotos=rows.map(row=>photos.get(row.scientificName)).filter(Boolean);
@@ -97,8 +87,8 @@ export async function renderHomeEditorial() {
     try {
       const rankings=validateRankings(await read('bird-rankings.json'));
       if(rankings.archiveRange.last!==history.dataDateRange.last||rankings.coverage.recordCount!==history.recordCount)throw Error('Archive dates or counts differ');
-      const featured=chooseWeeklyBird(lookup,photos,facts,rankings);
-      if(featured){weekly.innerHTML=weeklyMarkup(featured,photos.get(featured.scientificName),facts.get(featured.scientificName));weekly.hidden=false;}
+      const featured=chooseMonthlyBird(lookup,photos,facts,rankings);
+      if(featured){weekly.innerHTML=monthlyMarkup(featured,photos.get(featured.scientificName),facts.get(featured.scientificName));weekly.hidden=false;}
     } catch {weekly.hidden=true;}
   } catch { top.hidden=true; weekly.hidden=true; }
 }

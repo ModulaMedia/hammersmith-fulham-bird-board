@@ -428,7 +428,6 @@ html:not(.tv-mode) .home-editorial{margin:0 0 34px;min-width:0}
 html:not(.tv-mode) .weekly-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--field-card);border:1px solid var(--field-line);border-radius:14px;overflow:hidden}
 html:not(.tv-mode) .weekly-photo{margin:0;position:relative;background:var(--field-tint);display:grid;align-items:center;min-width:0}
 html:not(.tv-mode) .weekly-photo img{display:block;width:100%;height:clamp(260px,36vw,440px);object-fit:contain}
-html:not(.tv-mode) .weekly-photo figcaption{position:absolute;bottom:0;right:0;padding:3px 8px;background:var(--field-card);font-size:.68rem;color:var(--field-muted)}
 html:not(.tv-mode) .weekly-copy{padding:clamp(18px,3.4vw,42px);align-self:center;min-width:0}
 html:not(.tv-mode) .editorial-kicker{margin:0;color:var(--field-pine);font-weight:750;text-transform:uppercase;letter-spacing:.09em;font-size:.71rem}
 html:not(.tv-mode) .weekly-heading{grid-column:1 / -1;padding:clamp(16px,2.8vw,30px) clamp(18px,3.4vw,42px);border-bottom:1px solid var(--field-line)}
