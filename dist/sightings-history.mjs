@@ -1,6 +1,6 @@
 import {formatReportDate} from './report-dates.mjs';
 import {validObservationDate,monthlyTotals} from './sightings-months.mjs';
-import {rollingPeriod,periodRecords,feedStatus} from './sightings-periods.mjs';
+import {rollingPeriod,periodRecords} from './sightings-periods.mjs';
 import {sanitizeBoroughFeed} from './borough-hotspots.mjs';
 export function setupSightingsHistory({feed,onSelect,available=true,now}) {
   const buttons=[...document.querySelectorAll('[data-period]')],status=document.querySelector('#sightings-coverage'),label=document.querySelector('#sightings-month-label');
@@ -8,8 +8,8 @@ export function setupSightingsHistory({feed,onSelect,available=true,now}) {
   async function choose(id){
     const clock=now||new Date(),token=++request,period=rollingPeriod(id,clock);
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===id)));
-    label.textContent=`${formatReportDate(period.start,{now:clock})} – ${formatReportDate(period.end,{now:clock})} · Europe/London`;
-    status.textContent='Loading collected sightings…';
+    label.textContent=period.start===period.end?formatReportDate(period.end,{now:clock}):`${formatReportDate(period.start,{now:clock})} – ${formatReportDate(period.end,{now:clock})}`;
+    status.textContent='Loading sightings…';
     onSelect({period,feed:{...feed,records:[]},loading:true});
     const missing=[],archives=await Promise.all(period.months.map(async month=>{
       try{
@@ -23,7 +23,11 @@ export function setupSightingsHistory({feed,onSelect,available=true,now}) {
     if(token!==request)return;
     const records=periodRecords(period,archives,sanitizeBoroughFeed(feed).records),totals=monthlyTotals(records);
     const unavailable=!available&&!records.length&&missing.length===period.months.length;
-    status.textContent=`${feedStatus(feed,available,clock)} ${globalThis.navigator?.onLine===false?'Offline: cached records may be out of date. ':''}Partial collected coverage, not a complete eBird census. ${missing.length?`Archives unavailable for ${missing.sort().join(', ')}; retained feed records are used where available. `:''}${totals.reports} collected reports · ${totals.species} species${totals.lastRecorded?` · latest observation ${formatReportDate(totals.lastRecorded,{now:clock})}`:''}. BirdWeather remains a separate recent-detections feed; WWT is outside the borough.`;
+    const stamp=Date.parse(feed.updatedAt),reliable=Number.isFinite(stamp)&&stamp<=clock.getTime()+300000;
+    const counts=`${totals.reports} report${totals.reports===1?'':'s'} · ${totals.species} species`;
+    const updated=reliable?new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(stamp)).replace(', ', ' at '):null;
+    const note=globalThis.navigator?.onLine===false?'Offline · saved sightings':!available?'Update unavailable':!reliable?'Update time unavailable':clock.getTime()-stamp>48*3600000?'Update overdue':'';
+    status.textContent=[counts,updated?`Updated ${updated}`:null,note||null,missing.length?'Some reports may be missing':null].filter(Boolean).join(' · ');
     onSelect({period,feed:{...feed,records},totals,unavailable});
   }
   buttons.forEach(button=>button.addEventListener('click',()=>choose(button.dataset.period)));
