@@ -88,7 +88,7 @@ test('ranking views use exclusive native concertinas instead of a dropdown',asyn
   assert.match(ui,/section\.addEventListener\('toggle'/);
   assert.match(ui,/other\.open = false/);
   assert.match(ui,/append\(control\('workspace'\)\)/);
-  assert.match(ui,/publicViews=\['borough'\]/);assert.ok(ui.includes('Most reported'));assert.doesNotMatch(ui,/Least recorded|leastRecorded/i);
+  assert.match(ui,/publicViews=\['borough','seasonal'\]/);assert.ok(ui.includes('All time')&&ui.includes('Monthly'));assert.doesNotMatch(ui,/Least recorded|leastRecorded/i);
   for(const [,script]of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(script);
 });
 
