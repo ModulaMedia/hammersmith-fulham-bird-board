@@ -84,3 +84,21 @@ test('header has accessible compact icon-only refresh and more controls',()=>{
  assert.match(header,/<summary aria-label="More options" title="More options"><svg/);
  assert.doesNotMatch(header,/<span>Refresh<\/span>|>More <span/);
 });
+
+test('phone layout moves the one navigation into an in-flow bottom row and restores desktop placement',async()=>{
+ const css=await fs.readFile(new URL('../dist/field-guide.css',import.meta.url),'utf8');
+ const source=html.match(/<script>\s*\/\/ iOS standalone WebKit[\s\S]*?<\/script>/)?.[0].replace(/^<script>\s*|<\/script>$/g,'');
+ assert(source);
+ const shell={},body={},classes=new Set(),nav={parentNode:shell};
+ body.append=n=>{n.parentNode=body;};
+ const anchor={after:n=>{n.parentNode=shell;}};
+ let change,match={matches:true,addEventListener:(name,fn)=>{change=fn;}};
+ const document={body,getElementById:id=>id==='navigation-stack'?nav:anchor,documentElement:{classList:{add:x=>classes.add(x),remove:x=>classes.delete(x)}}};
+ vm.runInNewContext(source,{document,window:{matchMedia:()=>match}});
+ assert.equal(nav.parentNode,body);assert(classes.has('mobile-app-frame'));
+ match.matches=false;change();assert.equal(nav.parentNode,shell);assert(!classes.has('mobile-app-frame'));
+ match.matches=true;change();assert.equal(nav.parentNode,body);
+ assert.match(css,/mobile-app-frame[^}]*body\{display:flex;flex-direction:column;height:100vh;height:100dvh/);
+ assert.match(css,/body>\.navigation-stack\{position:relative;inset:auto;flex:0 0 auto/);
+ assert.match(css,/mobile-app-frame[^}]*\.shell\{flex:1 1 auto;min-height:0;width:100%;overflow-y:auto/);
+});

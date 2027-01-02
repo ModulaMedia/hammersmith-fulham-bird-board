@@ -719,3 +719,66 @@ html:not(.tv-mode) #panel-rankings .rankings-table .rankings-name{color:var(--fi
 html:not(.tv-mode) #panel-rankings .rankings-pagination button{background:var(--field-card);border:1px solid var(--field-line);border-radius:6px;color:var(--field-pine);min-height:44px}
 @media(max-width:900px){html:not(.tv-mode) #panel-rankings .ranking-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html:not(.tv-mode) #panel-rankings .ranking-card-image{height:clamp(100px,19vw,160px)}}
 @media(max-width:620px){html:not(.tv-mode) #panel-rankings .ranking-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html:not(.tv-mode) #panel-rankings .ranking-card-image{height:clamp(88px,29vw,145px)}html:not(.tv-mode) #panel-rankings .rankings-view-body{padding:0 8px 10px}html:not(.tv-mode) #panel-rankings .ranking-card-copy{padding:8px 8px 10px}}
+
+/* Audio detections: the results lead, explanation is available on demand. */
+html:not(.tv-mode) #panel-birdweather .board-head{padding:13px 16px;gap:10px;border-radius:11px 11px 0 0}
+html:not(.tv-mode) #panel-birdweather .board-head .board-icon{width:36px;height:36px;display:grid;place-items:center;flex:none}
+html:not(.tv-mode) #panel-birdweather .board-head h2{font-size:clamp(1.3rem,3.2vw,1.9rem);line-height:1.15;margin:0}
+html:not(.tv-mode) #panel-birdweather .board-head p{margin:4px 0 0;font-size:.76rem;line-height:1.3}
+html:not(.tv-mode) #audio-period-controls{padding:12px 14px 5px;background:transparent}
+html:not(.tv-mode) #audio-period-controls .sightings-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;border:1px solid var(--field-line);border-radius:9px;background:var(--field-paper);margin:0;max-width:530px}
+html:not(.tv-mode) #audio-period-controls button{min-width:0;min-height:42px;white-space:nowrap;margin:0;padding:5px 4px;border:1px solid transparent;border-radius:6px;font-size:.84rem;background:transparent;line-height:1.15}
+html:not(.tv-mode) #audio-period-controls button[aria-pressed=true]{background:var(--field-pine);color:#fff;border-color:var(--field-pine)}
+html:not(.tv-mode) #panel-birdweather .birdweather-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding:7px 14px 4px;margin:0}
+html:not(.tv-mode) #panel-birdweather .birdweather-meta strong{color:var(--field-ink);font-size:1.12rem;letter-spacing:-.015em}
+html:not(.tv-mode) #panel-birdweather .birdweather-meta small{font-size:.7rem;color:var(--field-muted)}
+html:not(.tv-mode) #panel-birdweather .audio-context{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin:0;padding:3px 14px 8px}
+html:not(.tv-mode) #panel-birdweather .audio-context p{font-size:.72rem;color:var(--field-muted);margin:0}
+html:not(.tv-mode) #panel-birdweather .audio-context a{font-size:.75rem;font-weight:650;color:var(--field-pine);padding:5px 0}
+html:not(.tv-mode) #panel-birdweather .sightings-grid,html:not(.tv-mode) #panel-birdweather .birdweather-row{grid-template-columns:minmax(0,1.55fr) minmax(0,1.05fr) minmax(0,1fr) minmax(0,.75fr);gap:12px;align-items:center}
+html:not(.tv-mode) #panel-birdweather .birdweather-row{padding:9px 14px}
+html:not(.tv-mode) #panel-birdweather .audio-species{display:flex;align-items:center;gap:9px;min-width:0}
+html:not(.tv-mode) #panel-birdweather .audio-identity{display:block;min-width:0}
+html:not(.tv-mode) #panel-birdweather .audio-identity .latin{display:block;font-size:.72rem}
+html:not(.tv-mode) #panel-birdweather .audio-bird-photo{display:block;width:61px;height:55px;flex:none;overflow:hidden;border-radius:7px;background:var(--field-tint)}
+html:not(.tv-mode) #panel-birdweather .audio-bird-photo img{width:100%;height:100%;object-fit:contain;display:block}
+html:not(.tv-mode) #panel-birdweather .audio-count strong{display:block;font-size:.89rem;color:var(--field-pine)}
+html:not(.tv-mode) #panel-birdweather .audio-count small{display:block;color:var(--field-muted);font-size:.68rem;line-height:1.2;margin-top:2px}
+html:not(.tv-mode) #panel-birdweather .audio-confidence{font-size:.78rem}
+html:not(.tv-mode) #panel-birdweather .audio-about{border-top:1px solid var(--field-line);margin:0 14px;padding:8px 0;color:var(--field-muted);font-size:.78rem}
+html:not(.tv-mode) #panel-birdweather .audio-about summary{cursor:pointer;color:var(--field-pine);font-weight:650;padding:4px 0}
+html:not(.tv-mode) #panel-birdweather .audio-about p{margin:6px 0;line-height:1.5}
+html:not(.tv-mode) #panel-birdweather .audio-about li{margin:4px 0;overflow-wrap:anywhere}
+html.tv-mode #panel-birdweather .audio-context,html.tv-mode #panel-birdweather .audio-about,html.tv-mode #panel-birdweather .audio-bird-photo{display:none!important}
+html.tv-mode #panel-birdweather .audio-count small,html.tv-mode #panel-birdweather .audio-count strong{display:block}
+html.tv-mode #panel-birdweather .birdweather-meta small{margin-left:10px}
+@media(max-width:620px){
+ html:not(.tv-mode) #panel-birdweather .board-head{padding:10px 13px}
+ html:not(.tv-mode) #audio-period-controls{padding:9px 10px 3px}
+ html:not(.tv-mode) #audio-period-controls button{font-size:.78rem}
+ html:not(.tv-mode) #panel-birdweather .birdweather-meta{padding:6px 11px 3px;gap:1px 8px;align-items:center}
+ html:not(.tv-mode) #panel-birdweather .birdweather-meta strong{font-size:1.03rem}
+ html:not(.tv-mode) #panel-birdweather .audio-context{padding:4px 11px 7px;gap:3px 8px}
+ html:not(.tv-mode) #panel-birdweather .sightings-grid{display:none}
+ html:not(.tv-mode) #panel-birdweather .birdweather-row{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);grid-template-areas:"identity count" "last confidence";gap:4px 8px;padding:9px 11px;min-width:0}
+ html:not(.tv-mode) #panel-birdweather .birdweather-row>[data-label]::before{display:none!important}
+ html:not(.tv-mode) #panel-birdweather .audio-species{grid-area:identity;gap:6px;font-size:.86rem;line-height:1.23}
+ html:not(.tv-mode) #panel-birdweather .audio-bird-photo{width:47px;height:45px}
+ html:not(.tv-mode) #panel-birdweather .audio-identity .latin{font-size:.64rem;margin-top:1px}
+ html:not(.tv-mode) #panel-birdweather .audio-count{grid-area:count;text-align:right;min-width:0}
+ html:not(.tv-mode) #panel-birdweather .audio-count strong{font-size:.81rem}
+ html:not(.tv-mode) #panel-birdweather .audio-count small{font-size:.64rem;overflow-wrap:anywhere}
+ html:not(.tv-mode) #panel-birdweather .audio-last-detected{grid-area:last;font-size:.7rem;color:var(--field-muted)}
+ html:not(.tv-mode) #panel-birdweather .audio-confidence{grid-area:confidence;text-align:right;font-size:.71rem}
+}
+
+/* Mobile app frame: navigation never overlays scrolling content. This avoids
+   iOS home-screen WebKit's position:fixed viewport offset after scrolling. */
+@media(max-width:760px){
+ html.mobile-app-frame:not(.tv-mode){height:100%;overflow:hidden}
+ html.mobile-app-frame:not(.tv-mode) body{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+ html.mobile-app-frame:not(.tv-mode) .shell{flex:1 1 auto;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding: max(16px,env(safe-area-inset-top,0px)) 14px 18px;scroll-padding:12px;background:var(--field-paper)}
+ html.mobile-app-frame:not(.tv-mode) body:has(#explore-subnav:not([hidden])) .shell{padding-bottom:18px}
+ html.mobile-app-frame:not(.tv-mode) body>.navigation-stack{position:relative;inset:auto;flex:0 0 auto;width:100%;margin:0;z-index:920;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+ html.mobile-app-frame:not(.tv-mode) .navigation-stack .app-nav{position:static;inset:auto}
+}
