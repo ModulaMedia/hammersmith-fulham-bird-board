@@ -1,9 +1,9 @@
 {
   "source": "BirdWeather",
-  "updatedAt": "2027-01-01T21:39:35.381Z",
+  "updatedAt": "2027-01-02T11:56:36.840Z",
   "periodHours": 24,
   "confidenceThreshold": 0.85,
-  "recordCount": 15,
+  "recordCount": 29,
   "truncated": false,
   "stations": [
     {
@@ -15,6 +15,237 @@
     }
   ],
   "records": [
+    {
+      "id": "13079613599",
+      "species": "Redwing",
+      "latin": "Turdus iliacus",
+      "ebirdCode": "redwin",
+      "timestamp": "2027-01-02T11:53:52+00:00",
+      "confidence": 0.88,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13079270536",
+      "species": "Eurasian Magpie",
+      "latin": "Pica pica",
+      "ebirdCode": "eurmag1",
+      "timestamp": "2027-01-02T11:13:24+00:00",
+      "confidence": 0.86,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078751404",
+      "species": "Eurasian Blue Tit",
+      "latin": "Cyanistes caeruleus",
+      "ebirdCode": "blutit",
+      "timestamp": "2027-01-02T10:12:43+00:00",
+      "confidence": 0.91,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078747564",
+      "species": "Eurasian Blue Tit",
+      "latin": "Cyanistes caeruleus",
+      "ebirdCode": "blutit",
+      "timestamp": "2027-01-02T10:12:18+00:00",
+      "confidence": 0.88,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078743414",
+      "species": "Eurasian Blue Tit",
+      "latin": "Cyanistes caeruleus",
+      "ebirdCode": "blutit",
+      "timestamp": "2027-01-02T10:11:48+00:00",
+      "confidence": 0.91,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078741033",
+      "species": "Eurasian Blue Tit",
+      "latin": "Cyanistes caeruleus",
+      "ebirdCode": "blutit",
+      "timestamp": "2027-01-02T10:11:44+00:00",
+      "confidence": 0.91,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078737034",
+      "species": "Eurasian Blue Tit",
+      "latin": "Cyanistes caeruleus",
+      "ebirdCode": "blutit",
+      "timestamp": "2027-01-02T10:11:14+00:00",
+      "confidence": 0.94,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078729026",
+      "species": "Eurasian Blue Tit",
+      "latin": "Cyanistes caeruleus",
+      "ebirdCode": "blutit",
+      "timestamp": "2027-01-02T10:10:24+00:00",
+      "confidence": 0.85,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078453731",
+      "species": "Tawny Owl",
+      "latin": "Strix aluco",
+      "ebirdCode": "tawowl1",
+      "timestamp": "2027-01-02T09:40:12+00:00",
+      "confidence": 0.85,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078298543",
+      "species": "House Sparrow",
+      "latin": "Passer domesticus",
+      "ebirdCode": "houspa",
+      "timestamp": "2027-01-02T09:23:53+00:00",
+      "confidence": 0.9,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078293086",
+      "species": "House Sparrow",
+      "latin": "Passer domesticus",
+      "ebirdCode": "houspa",
+      "timestamp": "2027-01-02T09:23:22+00:00",
+      "confidence": 0.89,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078211413",
+      "species": "European Goldfinch",
+      "latin": "Carduelis carduelis",
+      "ebirdCode": "eurgol",
+      "timestamp": "2027-01-02T09:14:53+00:00",
+      "confidence": 0.9,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078197606",
+      "species": "Rose-ringed Parakeet",
+      "latin": "Psittacula krameri",
+      "ebirdCode": "rorpar",
+      "timestamp": "2027-01-02T09:13:32+00:00",
+      "confidence": 0.91,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13078162835",
+      "species": "Rose-ringed Parakeet",
+      "latin": "Psittacula krameri",
+      "ebirdCode": "rorpar",
+      "timestamp": "2027-01-02T09:09:58+00:00",
+      "confidence": 0.9,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13077772490",
+      "species": "Rose-ringed Parakeet",
+      "latin": "Psittacula krameri",
+      "ebirdCode": "rorpar",
+      "timestamp": "2027-01-02T08:30:47+00:00",
+      "confidence": 0.94,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13077311831",
+      "species": "Redwing",
+      "latin": "Turdus iliacus",
+      "ebirdCode": "redwin",
+      "timestamp": "2027-01-02T07:45:39+00:00",
+      "confidence": 0.94,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13077307340",
+      "species": "Redwing",
+      "latin": "Turdus iliacus",
+      "ebirdCode": "redwin",
+      "timestamp": "2027-01-02T07:45:08+00:00",
+      "confidence": 0.87,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13076854547",
+      "species": "Redwing",
+      "latin": "Turdus iliacus",
+      "ebirdCode": "redwin",
+      "timestamp": "2027-01-02T06:55:12+00:00",
+      "confidence": 0.94,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13076388204",
+      "species": "Tawny Owl",
+      "latin": "Strix aluco",
+      "ebirdCode": "tawowl1",
+      "timestamp": "2027-01-02T05:39:20+00:00",
+      "confidence": 0.91,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13075040040",
+      "species": "Tawny Owl",
+      "latin": "Strix aluco",
+      "ebirdCode": "tawowl1",
+      "timestamp": "2027-01-02T01:34:43+00:00",
+      "confidence": 0.89,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
+    {
+      "id": "13073730890",
+      "species": "Tawny Owl",
+      "latin": "Strix aluco",
+      "ebirdCode": "tawowl1",
+      "timestamp": "2027-01-01T22:48:32+00:00",
+      "confidence": 0.86,
+      "certainty": "almost_certain",
+      "station": "New BirdPi",
+      "stationId": "30850"
+    },
     {
       "id": "13072250530",
       "species": "Common Buzzard",
@@ -99,83 +330,6 @@
       "ebirdCode": "eurnut2",
       "timestamp": "2027-01-01T12:52:08+00:00",
       "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13057732016",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-01T02:42:40+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13057707713",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-01T02:37:55+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13056496489",
-      "species": "Eurasian Coot",
-      "latin": "Fulica atra",
-      "ebirdCode": "eurcoo",
-      "timestamp": "2026-12-31T23:30:08+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13056471080",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-31T23:27:32+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13055929703",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-31T22:36:49+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13055862421",
-      "species": "Common Crane",
-      "latin": "Grus grus",
-      "ebirdCode": "comcra",
-      "timestamp": "2026-12-31T22:31:08+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13055835350",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-31T22:29:00+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
