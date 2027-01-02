@@ -431,8 +431,9 @@ html:not(.tv-mode) .weekly-photo img{display:block;width:100%;height:clamp(260px
 html:not(.tv-mode) .weekly-photo figcaption{position:absolute;bottom:0;right:0;padding:3px 8px;background:var(--field-card);font-size:.68rem;color:var(--field-muted)}
 html:not(.tv-mode) .weekly-copy{padding:clamp(18px,3.4vw,42px);align-self:center;min-width:0}
 html:not(.tv-mode) .editorial-kicker{margin:0;color:var(--field-pine);font-weight:750;text-transform:uppercase;letter-spacing:.09em;font-size:.71rem}
-html:not(.tv-mode) .weekly-copy h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:7px 0}
-html:not(.tv-mode) .weekly-latin{font-style:italic;color:var(--field-muted);font-size:.86rem;margin:0 0 17px}
+html:not(.tv-mode) .weekly-heading{grid-column:1 / -1;padding:clamp(16px,2.8vw,30px) clamp(18px,3.4vw,42px);border-bottom:1px solid var(--field-line)}
+html:not(.tv-mode) .weekly-heading h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:7px 0}
+html:not(.tv-mode) .weekly-latin{font-style:italic;color:var(--field-muted);font-size:.86rem;margin:0}
 html:not(.tv-mode) .weekly-habitat{font-size:.9rem;color:var(--field-muted)}
 html:not(.tv-mode) .weekly-profile .bird-species-trigger{background:var(--field-pine);color:white!important;padding:10px 15px;border-radius:6px;font-weight:700;text-decoration:none}
 html:not(.tv-mode) .editorial-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}

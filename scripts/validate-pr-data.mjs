@@ -36,6 +36,13 @@ for(const folder of ['dist','scripts','test','tests']){let entries;try{entries=a
 console.log('JavaScript syntax and literal HTML asset paths pass.');
 const {sanitisePersonalAreaRecord}=await moduleAt('dist/borough-hotspots.mjs');
 const assertSafePersonalRows=rows=>{for(const row of rows)if(row.reportType==='personal-area'){assert.deepEqual(row,sanitisePersonalAreaRecord(row),'Personal area record contains non-public fields or invalid location');}else assert.notEqual(row.reportType,'other-location','Raw non-hotspot record must not be published');};
+execFileSync(process.execPath,['scripts/build-audio-evidence.mjs','--check'],{stdio:'pipe'});
+const audio=await json('dist/data/birdweather.json');
+const {passesLocalBirdWeatherScreen}=await moduleAt('dist/birdweather-confidence.mjs');
+if(audio.localPlausibility){
+ assert.equal(audio.recordCount,audio.records.length);
+ assert(audio.records.every(passesLocalBirdWeatherScreen),'Unusual or low-confidence audio identifications must not enter the published snapshot');
+}
 const personalFields=['observer','observerName','userDisplayName','userId','observerId'];
 for(const filename of ['dist/data/observations.json','dist/data/wetland-centre-observations.json']){
  const feed=await json(filename);

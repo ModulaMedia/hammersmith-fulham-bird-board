@@ -18,7 +18,7 @@ test('weekly feature is stable in a London calendar week and uses a verified ima
   assert.notEqual(first.scientificName,next.scientificName);
   assert(photos.has(first.scientificName));assert(facts.get(first.scientificName).fields.identification);
   const html=weeklyMarkup(first,photos.get(first.scientificName),facts.get(first.scientificName));
-  assert.match(html,/Bird of the week/);assert.match(html,/Photo and fact sources/);
+  assert.match(html,/Bird of the week/);assert(html.indexOf("Bird of the week")<html.indexOf("<img"));assert(html.indexOf("<h2>")<html.indexOf("<img"));assert.match(html,/Photo and fact sources/);
   assert.match(html,/data-bird-species/);assert.match(html,/Species photograph/);
   assert.equal(chooseWeeklyBird(lookup,new Map(),facts,rankings,new Date()),null);
 });

@@ -10,6 +10,8 @@ on:
       - 'scripts/archive-sightings.mjs'
       - 'scripts/update-wetland-ebird.mjs'
       - 'scripts/update-birdweather.mjs'
+      - 'dist/local-audio-evidence.mjs'
+      - 'dist/birdweather-confidence.mjs'
       - '.github/workflows/update-ebird.yml'
   schedule:
     - cron: '0 10,17 * * *'
@@ -63,6 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f scripts/data/birdweather-review.json ]; then git add scripts/data/birdweather-review.json; fi
           git add dist/data/observations.json dist/data/birdweather.json dist/data/wetland-centre-observations.json dist/data/sightings-archive/*.json
           git diff --cached --quiet || git commit -m "Refresh bird observation feeds"
           # A concurrent main update rejects this push; never force or discard it.
@@ -84,5 +87,6 @@ jobs:
           path: |
             dist/data/observations.json
             dist/data/birdweather.json
+            scripts/data/birdweather-review.json
             dist/data/wetland-centre-observations.json
             dist/data/sightings-archive/*.json

@@ -3,7 +3,7 @@
   "updatedAt": "2027-01-02T12:42:42.752Z",
   "periodHours": 720,
   "confidenceThreshold": 0.85,
-  "recordCount": 1188,
+  "recordCount": 961,
   "truncated": false,
   "stations": [
     {
@@ -115,17 +115,6 @@
       "stationId": "30850"
     },
     {
-      "id": "13078453731",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-02T09:40:12+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13078298543",
       "species": "House Sparrow",
       "latin": "Passer domesticus",
@@ -225,61 +214,6 @@
       "stationId": "30850"
     },
     {
-      "id": "13076388204",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-02T05:39:20+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13075040040",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-02T01:34:43+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13073730890",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-01T22:48:32+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13072250530",
-      "species": "Common Buzzard",
-      "latin": "Buteo buteo",
-      "ebirdCode": "combuz1",
-      "timestamp": "2027-01-01T21:06:54+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13071871649",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-01T20:44:53+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13071174585",
       "species": "Eurasian Jay",
       "latin": "Garrulus glandarius",
@@ -313,56 +247,12 @@
       "stationId": "30850"
     },
     {
-      "id": "13069512054",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-01T18:32:39+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13064008074",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2027-01-01T14:01:46+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13062518723",
       "species": "Eurasian Nuthatch",
       "latin": "Sitta europaea",
       "ebirdCode": "eurnut2",
       "timestamp": "2027-01-01T12:52:08+00:00",
       "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13057732016",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-01T02:42:40+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13057707713",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2027-01-01T02:37:55+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -379,100 +269,12 @@
       "stationId": "30850"
     },
     {
-      "id": "13056471080",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-31T23:27:32+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13055929703",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-31T22:36:49+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13055862421",
-      "species": "Common Crane",
-      "latin": "Grus grus",
-      "ebirdCode": "comcra",
-      "timestamp": "2026-12-31T22:31:08+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13055835350",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-31T22:29:00+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13053637721",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-31T20:09:40+00:00",
-      "confidence": 0.94,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13052132955",
       "species": "Eurasian Bullfinch",
       "latin": "Pyrrhula pyrrhula",
       "ebirdCode": "eurbul",
       "timestamp": "2026-12-31T18:42:24+00:00",
       "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13049844183",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-31T16:31:44+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13049429594",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-31T16:10:44+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13048895904",
-      "species": "Eurasian Curlew",
-      "latin": "Numenius arquata",
-      "ebirdCode": "eurcur",
-      "timestamp": "2026-12-31T15:44:49+00:00",
-      "confidence": 0.86,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -500,34 +302,12 @@
       "stationId": "30850"
     },
     {
-      "id": "13048396319",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-31T15:20:14+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13046659394",
       "species": "Great Tit",
       "latin": "Parus major",
       "ebirdCode": "gretit1",
       "timestamp": "2026-12-31T13:53:36+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13046260579",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-31T13:34:00+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -654,17 +434,6 @@
       "stationId": "30850"
     },
     {
-      "id": "13043800916",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-31T10:02:33+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13043535430",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
@@ -720,50 +489,6 @@
       "stationId": "30850"
     },
     {
-      "id": "13042544688",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-31T07:48:32+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13042459411",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-31T07:40:15+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13041191426",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-31T04:25:47+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13039095142",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-30T22:57:18+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13037535917",
       "species": "Great Spotted Woodpecker",
       "latin": "Dendrocopos major",
@@ -775,55 +500,11 @@
       "stationId": "30850"
     },
     {
-      "id": "13035500337",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-30T19:06:18+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13035447963",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-30T19:03:11+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13033830802",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-30T17:27:33+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13029328179",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
       "ebirdCode": "grywag",
       "timestamp": "2026-12-30T13:34:06+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13029294515",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-30T13:32:27+00:00",
       "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
@@ -940,83 +621,6 @@
       "stationId": "30850"
     },
     {
-      "id": "13025325719",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-30T07:10:20+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13025300931",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-30T07:06:53+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13025282721",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-30T07:04:19+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13025274392",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-30T07:03:16+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13023692212",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-30T02:08:32+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13022859865",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-29T23:38:45+00:00",
-      "confidence": 0.97,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13022095355",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-29T22:17:42+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13014608304",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
@@ -1034,17 +638,6 @@
       "ebirdCode": "lottit1",
       "timestamp": "2026-12-29T15:08:51+00:00",
       "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13014296494",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-29T14:53:57+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -1166,17 +759,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-29T10:41:42+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13010248807",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-29T10:13:00+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -1380,17 +962,6 @@
       "stationId": "30850"
     },
     {
-      "id": "13009386616",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-29T08:35:14+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "13009372524",
       "species": "Great Tit",
       "latin": "Parus major",
@@ -1408,17 +979,6 @@
       "ebirdCode": "grywag",
       "timestamp": "2026-12-29T08:17:53+00:00",
       "confidence": 0.94,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13008952808",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-29T07:51:15+00:00",
-      "confidence": 0.89,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -1446,111 +1006,12 @@
       "stationId": "30850"
     },
     {
-      "id": "13008637894",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-29T07:21:21+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13008630412",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-29T07:20:44+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13008501524",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-29T07:07:56+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13008493294",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-29T07:07:12+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13007498815",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-29T04:16:35+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "13000411783",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T17:03:40+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12998581076",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-28T15:23:06+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12997384638",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T14:16:43+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12997216052",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
       "ebirdCode": "grywag",
       "timestamp": "2026-12-28T14:07:03+00:00",
       "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12996649760",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-28T13:34:30+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -1584,28 +1045,6 @@
       "ebirdCode": "eurnut2",
       "timestamp": "2026-12-28T12:31:15+00:00",
       "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12995283384",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T11:53:39+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12995055779",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T11:22:23+00:00",
-      "confidence": 0.86,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -1666,67 +1105,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12994100378",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T09:21:30+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12994067856",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T09:17:57+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12993882931",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T08:57:18+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12993813534",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T08:49:44+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12993558095",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
       "ebirdCode": "grywag",
       "timestamp": "2026-12-28T08:22:58+00:00",
       "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12993463392",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T08:13:35+00:00",
-      "confidence": 0.88,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -1809,89 +1193,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12993377617",
-      "species": "Dunlin",
-      "latin": "Calidris alpina",
-      "ebirdCode": "dunlin",
-      "timestamp": "2026-12-28T08:04:48+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12993359781",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-28T08:03:02+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12992918735",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-28T07:17:06+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12991163652",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-28T02:01:52+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12991102726",
       "species": "Redwing",
       "latin": "Turdus iliacus",
       "ebirdCode": "redwin",
       "timestamp": "2026-12-28T01:49:51+00:00",
       "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12989693066",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-27T22:41:59+00:00",
-      "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12986400541",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-27T19:12:21+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12982432161",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T15:50:46+00:00",
-      "confidence": 0.92,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -2337,45 +1644,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12978557396",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T12:46:27+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12977961220",
       "species": "Eurasian Nuthatch",
       "latin": "Sitta europaea",
       "ebirdCode": "eurnut2",
       "timestamp": "2026-12-27T12:09:32+00:00",
       "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12977404268",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T11:13:10+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12977347417",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T11:06:18+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -2458,17 +1732,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12975585685",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T07:59:24+00:00",
-      "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12975551092",
       "species": "European Goldfinch",
       "latin": "Carduelis carduelis",
@@ -2480,56 +1743,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12975498469",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T07:51:16+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12975330743",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T07:35:19+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12975324711",
       "species": "European Robin",
       "latin": "Erithacus rubecula",
       "ebirdCode": "eurrob1",
       "timestamp": "2026-12-27T07:34:47+00:00",
       "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12975270666",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T07:29:40+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12975027768",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-27T07:03:17+00:00",
-      "confidence": 0.88,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -2563,17 +1782,6 @@
       "ebirdCode": "eurrob1",
       "timestamp": "2026-12-26T19:13:23+00:00",
       "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12967926486",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-26T18:15:38+00:00",
-      "confidence": 0.9,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -2711,17 +1919,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12959662007",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-26T08:39:54+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12959625297",
       "species": "European Goldfinch",
       "latin": "Carduelis carduelis",
@@ -2788,34 +1985,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12958608802",
-      "species": "Black Redstart",
-      "latin": "Phoenicurus ochruros",
-      "ebirdCode": "blared1",
-      "timestamp": "2026-12-26T06:52:40+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12958463829",
       "species": "European Robin",
       "latin": "Erithacus rubecula",
       "ebirdCode": "eurrob1",
       "timestamp": "2026-12-26T06:33:30+00:00",
       "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12956852142",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-26T01:56:25+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -2865,34 +2040,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12948104226",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-25T15:00:26+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12946937588",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-25T13:51:48+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12946662870",
-      "species": "Bohemian Waxwing",
-      "latin": "Bombycilla garrulus",
-      "ebirdCode": "bohwax",
-      "timestamp": "2026-12-25T13:35:34+00:00",
-      "confidence": 0.9,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -2909,17 +2062,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12945262853",
-      "species": "Short-toed Treecreeper",
-      "latin": "Certhia brachydactyla",
-      "ebirdCode": "shttre1",
-      "timestamp": "2026-12-25T12:01:05+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12945260180",
       "species": "Great Tit",
       "latin": "Parus major",
@@ -2931,34 +2073,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12945216582",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-25T11:56:35+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12944921128",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
       "ebirdCode": "grywag",
       "timestamp": "2026-12-25T11:21:07+00:00",
       "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12944866417",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-25T11:14:45+00:00",
-      "confidence": 0.91,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -3003,17 +2123,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-25T10:10:38+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12944259181",
-      "species": "Ring-necked Pheasant",
-      "latin": "Phasianus colchicus",
-      "ebirdCode": "rinphe",
-      "timestamp": "2026-12-25T10:04:16+00:00",
-      "confidence": 0.88,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -3118,39 +2227,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12942752438",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-25T07:32:25+00:00",
-      "confidence": 0.97,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12942718916",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-25T07:29:02+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12942673624",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-25T07:24:41+00:00",
-      "confidence": 0.96,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12942221636",
       "species": "Redwing",
       "latin": "Turdus iliacus",
@@ -3168,39 +2244,6 @@
       "ebirdCode": "eurrob1",
       "timestamp": "2026-12-25T06:25:01+00:00",
       "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12941477532",
-      "species": "Lesser Spotted Woodpecker",
-      "latin": "Dryobates minor",
-      "ebirdCode": "leswoo1",
-      "timestamp": "2026-12-25T04:18:59+00:00",
-      "confidence": 0.97,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12940633497",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-25T01:36:09+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12934143395",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-24T16:04:57+00:00",
-      "confidence": 0.93,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -3267,17 +2310,6 @@
       "ebirdCode": "redwin",
       "timestamp": "2026-12-24T11:11:15+00:00",
       "confidence": 0.97,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12929974049",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-24T10:19:22+00:00",
-      "confidence": 0.93,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -3355,17 +2387,6 @@
       "ebirdCode": "gretit1",
       "timestamp": "2026-12-24T09:21:29+00:00",
       "confidence": 0.96,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12929478779",
-      "species": "Common Kingfisher",
-      "latin": "Alcedo atthis",
-      "ebirdCode": "comkin1",
-      "timestamp": "2026-12-24T09:18:55+00:00",
-      "confidence": 0.92,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -3459,28 +2480,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12928374714",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-24T07:17:31+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12928339709",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-24T07:13:00+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12927932289",
       "species": "European Robin",
       "latin": "Erithacus rubecula",
@@ -3509,17 +2508,6 @@
       "ebirdCode": "eurcoo",
       "timestamp": "2026-12-24T03:36:49+00:00",
       "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12925405468",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-23T22:47:29+00:00",
-      "confidence": 0.88,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -3564,17 +2552,6 @@
       "ebirdCode": "eurrob1",
       "timestamp": "2026-12-23T15:38:51+00:00",
       "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12918153477",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-23T14:32:05+00:00",
-      "confidence": 0.89,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -3629,17 +2606,6 @@
       "latin": "Sturnus vulgaris",
       "ebirdCode": "eursta",
       "timestamp": "2026-12-23T12:56:15+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12916659230",
-      "species": "Northern Lapwing",
-      "latin": "Vanellus vanellus",
-      "ebirdCode": "norlap",
-      "timestamp": "2026-12-23T12:55:28+00:00",
       "confidence": 0.86,
       "certainty": "almost_certain",
       "station": "New BirdPi",
@@ -3723,34 +2689,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12915215117",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-23T10:26:30+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12915175961",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-23T10:21:14+00:00",
       "confidence": 0.96,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12914896017",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-23T09:45:11+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -3976,34 +2920,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12911706252",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-23T02:05:54+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12907257904",
       "species": "Rock Pigeon",
       "latin": "Columba livia",
       "ebirdCode": "rocpig",
       "timestamp": "2026-12-22T19:07:36+00:00",
       "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12906253708",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-22T18:05:02+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -4020,45 +2942,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12904890475",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-22T16:38:36+00:00",
-      "confidence": 0.97,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12902957261",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-22T14:59:26+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12902859299",
       "species": "Carrion Crow",
       "latin": "Corvus corone",
       "ebirdCode": "carcro1",
       "timestamp": "2026-12-22T14:54:18+00:00",
       "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12902620788",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-22T14:41:43+00:00",
-      "confidence": 0.89,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -4213,17 +3102,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-22T12:05:39+00:00",
       "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12899668307",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-22T11:54:53+00:00",
-      "confidence": 0.89,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -4548,56 +3426,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12895175488",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-22T01:33:32+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12894982000",
       "species": "European Robin",
       "latin": "Erithacus rubecula",
       "ebirdCode": "eurrob1",
       "timestamp": "2026-12-22T00:56:45+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12894674862",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-22T00:07:42+00:00",
-      "confidence": 0.99,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12892783912",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-21T21:05:19+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12887868294",
-      "species": "Yellowhammer",
-      "latin": "Emberiza citrinella",
-      "ebirdCode": "yellow2",
-      "timestamp": "2026-12-21T15:49:01+00:00",
-      "confidence": 0.88,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -4686,17 +3520,6 @@
       "ebirdCode": "eurgol",
       "timestamp": "2026-12-21T09:56:38+00:00",
       "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12882674542",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-21T09:47:46+00:00",
-      "confidence": 0.93,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -4812,34 +3635,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12881524343",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-21T07:49:02+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12881499485",
       "species": "European Robin",
       "latin": "Erithacus rubecula",
       "ebirdCode": "eurrob1",
       "timestamp": "2026-12-21T07:46:45+00:00",
       "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12881481637",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-21T07:44:58+00:00",
-      "confidence": 0.86,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -4988,78 +3789,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12879544060",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-21T02:54:02+00:00",
-      "confidence": 0.95,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12878205530",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-20T23:16:05+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12878185284",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-20T23:13:42+00:00",
-      "confidence": 0.94,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12878087056",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-20T23:02:08+00:00",
-      "confidence": 0.95,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12877964517",
       "species": "Eurasian Jay",
       "latin": "Garrulus glandarius",
       "ebirdCode": "eurjay1",
       "timestamp": "2026-12-20T22:48:39+00:00",
       "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12875764871",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-20T20:04:03+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12874644008",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-20T18:52:01+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -5362,17 +4097,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12867446411",
-      "species": "Yellowhammer",
-      "latin": "Emberiza citrinella",
-      "ebirdCode": "yellow2",
-      "timestamp": "2026-12-20T12:20:56+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12867256746",
       "species": "Eurasian Magpie",
       "latin": "Pica pica",
@@ -5412,17 +4136,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-20T10:18:02+00:00",
       "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12866059365",
-      "species": "Red Crossbill",
-      "latin": "Loxia curvirostra",
-      "ebirdCode": "redcro",
-      "timestamp": "2026-12-20T09:53:06+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -5511,39 +4224,6 @@
       "ebirdCode": "gretit1",
       "timestamp": "2026-12-20T09:01:05+00:00",
       "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12865543866",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-20T08:57:37+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12865305800",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-20T08:33:12+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12865189492",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-20T08:21:39+00:00",
-      "confidence": 0.96,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -5791,34 +4471,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12861180806",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-19T22:48:22+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12859555622",
       "species": "Eurasian Nuthatch",
       "latin": "Sitta europaea",
       "ebirdCode": "eurnut2",
       "timestamp": "2026-12-19T20:44:30+00:00",
       "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12859277790",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-19T20:26:06+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -5934,17 +4592,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12854874558",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-19T15:50:13+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12854763838",
       "species": "Great Tit",
       "latin": "Parus major",
@@ -6055,17 +4702,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12850877931",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-19T12:08:11+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12850720517",
       "species": "European Goldfinch",
       "latin": "Carduelis carduelis",
@@ -6099,34 +4735,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12850413044",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-19T11:15:13+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12850389521",
       "species": "European Goldfinch",
       "latin": "Carduelis carduelis",
       "ebirdCode": "eurgol",
       "timestamp": "2026-12-19T11:11:51+00:00",
       "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12850217044",
-      "species": "Short-toed Treecreeper",
-      "latin": "Certhia brachydactyla",
-      "ebirdCode": "shttre1",
-      "timestamp": "2026-12-19T10:47:36+00:00",
-      "confidence": 0.9,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -6473,17 +5087,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12849559221",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-19T09:22:57+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12849415307",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
@@ -6550,17 +5153,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12848975436",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-19T08:15:48+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12848973639",
       "species": "House Sparrow",
       "latin": "Passer domesticus",
@@ -6616,17 +5208,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12848543642",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-19T07:29:25+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12848541351",
       "species": "European Robin",
       "latin": "Erithacus rubecula",
@@ -6666,17 +5247,6 @@
       "ebirdCode": "eurnut2",
       "timestamp": "2026-12-19T04:26:04+00:00",
       "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12846594754",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-19T01:44:48+00:00",
-      "confidence": 0.91,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -6732,17 +5302,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-18T14:28:58+00:00",
       "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12836599402",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-18T13:54:52+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -7001,56 +5560,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12832131499",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-18T07:06:27+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12831848680",
       "species": "Rock Pigeon",
       "latin": "Columba livia",
       "ebirdCode": "rocpig",
       "timestamp": "2026-12-18T06:27:09+00:00",
       "confidence": 0.95,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12831755561",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-18T06:11:38+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12829940384",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-18T00:26:44+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12829678798",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-17T23:48:08+00:00",
-      "confidence": 0.92,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -7161,28 +5676,6 @@
       "ebirdCode": "eurgol",
       "timestamp": "2026-12-17T13:29:59+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12818725288",
-      "species": "Short-eared Owl",
-      "latin": "Asio flammeus",
-      "ebirdCode": "sheowl",
-      "timestamp": "2026-12-17T12:10:24+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12818643602",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-17T12:03:40+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -7441,17 +5934,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12817404268",
-      "species": "Yellowhammer",
-      "latin": "Emberiza citrinella",
-      "ebirdCode": "yellow2",
-      "timestamp": "2026-12-17T09:35:26+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12817342084",
       "species": "House Sparrow",
       "latin": "Passer domesticus",
@@ -7661,17 +6143,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12814889836",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-17T03:46:46+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12813757856",
       "species": "Redwing",
       "latin": "Turdus iliacus",
@@ -7705,28 +6176,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12812666491",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-16T22:08:43+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12806689696",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-16T15:26:42+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12805721527",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
@@ -7755,17 +6204,6 @@
       "ebirdCode": "grywag",
       "timestamp": "2026-12-16T13:43:44+00:00",
       "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12803334003",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-16T11:51:41+00:00",
-      "confidence": 0.94,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -7892,17 +6330,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12802205799",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-16T09:19:45+00:00",
-      "confidence": 0.97,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12802115555",
       "species": "Redwing",
       "latin": "Turdus iliacus",
@@ -7942,17 +6369,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-16T08:54:45+00:00",
       "confidence": 0.94,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12801937962",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-16T08:48:46+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -8134,45 +6550,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12794159565",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-15T18:36:25+00:00",
-      "confidence": 0.95,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12793578807",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-15T18:01:38+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12790163918",
       "species": "Dunnock",
       "latin": "Prunella modularis",
       "ebirdCode": "dunnoc1",
       "timestamp": "2026-12-15T14:53:25+00:00",
       "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12787847204",
-      "species": "Common Buzzard",
-      "latin": "Buteo buteo",
-      "ebirdCode": "combuz1",
-      "timestamp": "2026-12-15T12:37:11+00:00",
-      "confidence": 0.86,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -8431,28 +6814,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12785843892",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-15T08:51:30+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12785769899",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-15T08:43:41+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12785533874",
       "species": "Great Tit",
       "latin": "Parus major",
@@ -8497,34 +6858,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12783693680",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-15T04:08:13+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12781733327",
       "species": "Redwing",
       "latin": "Turdus iliacus",
       "ebirdCode": "redwin",
       "timestamp": "2026-12-14T22:57:23+00:00",
       "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12781028204",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-14T21:51:31+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -8547,39 +6886,6 @@
       "ebirdCode": "eurgol",
       "timestamp": "2026-12-14T14:31:01+00:00",
       "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12774092043",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-14T14:24:38+00:00",
-      "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12773971674",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-14T14:16:54+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12773967807",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-14T14:16:34+00:00",
-      "confidence": 0.95,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -8618,17 +6924,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12773523425",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-14T13:47:12+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12773177588",
       "species": "Eurasian Magpie",
       "latin": "Pica pica",
@@ -8662,17 +6957,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12772866193",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-14T13:02:40+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12772647614",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
@@ -8690,17 +6974,6 @@
       "ebirdCode": "eurgol",
       "timestamp": "2026-12-14T12:46:28+00:00",
       "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12772411964",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-14T12:28:33+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -8735,17 +7008,6 @@
       "timestamp": "2026-12-14T11:45:01+00:00",
       "confidence": 0.93,
       "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12771932376",
-      "species": "Black-crowned Night-Heron",
-      "latin": "Nycticorax nycticorax",
-      "ebirdCode": "bcnher",
-      "timestamp": "2026-12-14T11:43:36+00:00",
-      "confidence": 0.89,
-      "certainty": "very_likely",
       "station": "New BirdPi",
       "stationId": "30850"
     },
@@ -8915,17 +7177,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12770991468",
-      "species": "Black Redstart",
-      "latin": "Phoenicurus ochruros",
-      "ebirdCode": "blared1",
-      "timestamp": "2026-12-14T09:41:11+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12770976134",
       "species": "Great Tit",
       "latin": "Parus major",
@@ -8943,17 +7194,6 @@
       "ebirdCode": "gretit1",
       "timestamp": "2026-12-14T09:38:56+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12770969523",
-      "species": "Black Redstart",
-      "latin": "Phoenicurus ochruros",
-      "ebirdCode": "blared1",
-      "timestamp": "2026-12-14T09:38:32+00:00",
-      "confidence": 0.95,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -9025,17 +7265,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12769805557",
-      "species": "Yellowhammer",
-      "latin": "Emberiza citrinella",
-      "ebirdCode": "yellow2",
-      "timestamp": "2026-12-14T07:35:44+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12767906816",
       "species": "Redwing",
       "latin": "Turdus iliacus",
@@ -9058,50 +7287,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12766917285",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-13T23:56:53+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12766558465",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-13T23:11:42+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12763513675",
-      "species": "Common Raven",
-      "latin": "Corvus corax",
-      "ebirdCode": "comrav",
-      "timestamp": "2026-12-13T19:21:54+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12761413735",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-13T17:09:18+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12758967887",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
@@ -9119,17 +7304,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-13T13:36:42+00:00",
       "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12756705119",
-      "species": "Black Redstart",
-      "latin": "Phoenicurus ochruros",
-      "ebirdCode": "blared1",
-      "timestamp": "2026-12-13T12:48:56+00:00",
-      "confidence": 0.99,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -9185,17 +7359,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-13T11:14:22+00:00",
       "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12755411628",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-13T10:58:43+00:00",
-      "confidence": 0.99,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -9421,61 +7584,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12754122738",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-13T08:23:18+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12753771111",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-13T07:46:07+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12753717535",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-13T07:40:36+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12753582525",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-13T07:26:05+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12752436127",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-13T04:21:50+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12751362156",
       "species": "Eurasian Nuthatch",
       "latin": "Sitta europaea",
@@ -9531,45 +7639,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12742671322",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-12T14:32:27+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12742617850",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-12T14:29:41+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12742558128",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
       "ebirdCode": "grywag",
       "timestamp": "2026-12-12T14:26:20+00:00",
       "confidence": 0.95,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12742420336",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-12T14:18:51+00:00",
-      "confidence": 0.92,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -9850,28 +7925,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12738419947",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-12T08:56:46+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12738410235",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-12T08:55:44+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12738311530",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
@@ -9900,17 +7953,6 @@
       "ebirdCode": "houspa",
       "timestamp": "2026-12-12T08:33:26+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12738056831",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-12T08:17:57+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -9993,17 +8035,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12737721384",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-12T07:43:58+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12737620900",
       "species": "Carrion Crow",
       "latin": "Corvus corone",
@@ -10044,17 +8075,6 @@
       "timestamp": "2026-12-12T06:09:20+00:00",
       "confidence": 0.98,
       "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12727590275",
-      "species": "Twite",
-      "latin": "Linaria flavirostris",
-      "ebirdCode": "twite1",
-      "timestamp": "2026-12-11T15:22:19+00:00",
-      "confidence": 0.97,
-      "certainty": "very_likely",
       "station": "New BirdPi",
       "stationId": "30850"
     },
@@ -10246,34 +8266,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12723500037",
-      "species": "Barn Swallow",
-      "latin": "Hirundo rustica",
-      "ebirdCode": "barswa",
-      "timestamp": "2026-12-11T10:26:11+00:00",
-      "confidence": 0.92,
-      "certainty": "very_likely",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12723298015",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-11T09:58:30+00:00",
       "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12723201688",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-11T09:46:06+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -10296,17 +8294,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-11T08:58:30+00:00",
       "confidence": 0.96,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12722736889",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-11T08:50:10+00:00",
-      "confidence": 0.88,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -10340,39 +8327,6 @@
       "ebirdCode": "eurmag1",
       "timestamp": "2026-12-11T08:46:25+00:00",
       "confidence": 0.94,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12721933037",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-11T07:22:40+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12717462398",
-      "species": "Hawfinch",
-      "latin": "Coccothraustes coccothraustes",
-      "ebirdCode": "hawfin",
-      "timestamp": "2026-12-10T21:04:14+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12715640158",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-10T19:00:30+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -10422,17 +8376,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12709743508",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-10T13:06:15+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12709103974",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
@@ -10466,17 +8409,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12708111520",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-10T10:26:41+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12707776815",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
@@ -10488,34 +8420,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12707691475",
-      "species": "Marsh Tit",
-      "latin": "Poecile palustris",
-      "ebirdCode": "martit2",
-      "timestamp": "2026-12-10T09:24:37+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12707686927",
       "species": "Goldcrest",
       "latin": "Regulus regulus",
       "ebirdCode": "goldcr1",
       "timestamp": "2026-12-10T09:24:03+00:00",
       "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12707669556",
-      "species": "Marsh Tit",
-      "latin": "Poecile palustris",
-      "ebirdCode": "martit2",
-      "timestamp": "2026-12-10T09:21:35+00:00",
-      "confidence": 0.9,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -10620,39 +8530,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12706833652",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-10T07:36:15+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12706555859",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-10T07:01:32+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12703476335",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-09T22:38:17+00:00",
-      "confidence": 0.98,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12697276748",
       "species": "White Wagtail",
       "latin": "Motacilla alba",
@@ -10681,17 +8558,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-09T14:51:12+00:00",
       "confidence": 0.98,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12694746693",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-09T13:36:12+00:00",
-      "confidence": 0.9,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -10774,17 +8640,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12691353997",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-09T08:01:38+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12691242961",
       "species": "European Goldfinch",
       "latin": "Carduelis carduelis",
@@ -10840,39 +8695,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12688288707",
-      "species": "Barn Owl",
-      "latin": "Tyto alba",
-      "ebirdCode": "brnowl",
-      "timestamp": "2026-12-08T23:28:10+00:00",
-      "confidence": 0.96,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12688022383",
-      "species": "Barn Owl",
-      "latin": "Tyto alba",
-      "ebirdCode": "brnowl",
-      "timestamp": "2026-12-08T22:58:30+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12687667922",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-08T22:24:25+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12681777583",
       "species": "Herring Gull",
       "latin": "Larus argentatus",
@@ -10906,17 +8728,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12678304327",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-08T12:40:55+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12677417141",
       "species": "Eurasian Magpie",
       "latin": "Pica pica",
@@ -10928,34 +8739,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12677394045",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-08T11:33:34+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12676018200",
       "species": "Gray Wagtail",
       "latin": "Motacilla cinerea",
       "ebirdCode": "grywag",
       "timestamp": "2026-12-08T08:33:24+00:00",
       "confidence": 0.98,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12675986749",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-08T08:29:53+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -11022,17 +8811,6 @@
       "ebirdCode": "redwin",
       "timestamp": "2026-12-07T20:07:51+00:00",
       "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12667085119",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-07T16:47:24+00:00",
-      "confidence": 0.86,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -11181,17 +8959,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12660868133",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-07T08:33:54+00:00",
-      "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12660617475",
       "species": "Long-tailed Tit",
       "latin": "Aegithalos caudatus",
@@ -11225,56 +8992,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12660228154",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-07T07:27:59+00:00",
-      "confidence": 0.95,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12660090312",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-07T07:13:47+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12660008915",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-07T07:05:01+00:00",
-      "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12656705620",
       "species": "Redwing",
       "latin": "Turdus iliacus",
       "ebirdCode": "redwin",
       "timestamp": "2026-12-06T22:39:17+00:00",
       "confidence": 0.95,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12655952470",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-06T21:29:35+00:00",
-      "confidence": 0.86,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -11297,17 +9020,6 @@
       "ebirdCode": "eurmag1",
       "timestamp": "2026-12-06T21:01:33+00:00",
       "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12650448170",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-06T15:28:31+00:00",
-      "confidence": 0.95,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -11379,17 +9091,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12646800878",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-06T11:52:06+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12646321341",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
@@ -11423,34 +9124,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12645640004",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-06T09:39:00+00:00",
-      "confidence": 0.94,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12645526136",
       "species": "Rock Pigeon",
       "latin": "Columba livia",
       "ebirdCode": "rocpig",
       "timestamp": "2026-12-06T09:26:08+00:00",
       "confidence": 0.93,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12645010115",
-      "species": "Great Bittern",
-      "latin": "Botaurus stellaris",
-      "ebirdCode": "grebit1",
-      "timestamp": "2026-12-06T08:31:46+00:00",
-      "confidence": 0.96,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -11533,50 +9212,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12644164927",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-06T07:12:22+00:00",
-      "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12643898032",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-06T06:44:44+00:00",
-      "confidence": 0.85,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12643894207",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-06T06:44:19+00:00",
-      "confidence": 0.91,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12643890254",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-06T06:44:01+00:00",
-      "confidence": 0.94,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12643594767",
       "species": "Redwing",
       "latin": "Turdus iliacus",
@@ -11632,45 +9267,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12639571951",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-05T21:29:45+00:00",
-      "confidence": 0.92,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12638483871",
-      "species": "Black-crowned Night-Heron",
-      "latin": "Nycticorax nycticorax",
-      "ebirdCode": "bcnher",
-      "timestamp": "2026-12-05T20:20:45+00:00",
-      "confidence": 0.86,
-      "certainty": "very_likely",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12637828628",
       "species": "Redwing",
       "latin": "Turdus iliacus",
       "ebirdCode": "redwin",
       "timestamp": "2026-12-05T19:39:55+00:00",
       "confidence": 0.9,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12636140674",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-05T17:58:15+00:00",
-      "confidence": 0.85,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -12138,50 +9740,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12627149742",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-05T07:50:23+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12627119296",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-05T07:47:31+00:00",
-      "confidence": 0.87,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12627049368",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-05T07:40:52+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12626892100",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-05T07:26:19+00:00",
-      "confidence": 0.95,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12626815372",
       "species": "Redwing",
       "latin": "Turdus iliacus",
@@ -12468,17 +10026,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12616563917",
-      "species": "Common Crane",
-      "latin": "Grus grus",
-      "ebirdCode": "comcra",
-      "timestamp": "2026-12-04T15:31:38+00:00",
-      "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12615625829",
       "species": "Rose-ringed Parakeet",
       "latin": "Psittacula krameri",
@@ -12496,17 +10043,6 @@
       "ebirdCode": "rorpar",
       "timestamp": "2026-12-04T14:37:23+00:00",
       "confidence": 0.99,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12615209595",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-04T14:17:04+00:00",
-      "confidence": 0.88,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -12776,17 +10312,6 @@
       "stationId": "30850"
     },
     {
-      "id": "12610654897",
-      "species": "Hooded Crow",
-      "latin": "Corvus cornix",
-      "ebirdCode": "hoocro1",
-      "timestamp": "2026-12-04T07:53:14+00:00",
-      "confidence": 0.88,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12610631651",
       "species": "White Wagtail",
       "latin": "Motacilla alba",
@@ -12952,34 +10477,12 @@
       "stationId": "30850"
     },
     {
-      "id": "12605730449",
-      "species": "Tawny Owl",
-      "latin": "Strix aluco",
-      "ebirdCode": "tawowl1",
-      "timestamp": "2026-12-03T21:10:11+00:00",
-      "confidence": 0.89,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
       "id": "12605166930",
       "species": "Great Black-backed Gull",
       "latin": "Larus marinus",
       "ebirdCode": "gbbgul",
       "timestamp": "2026-12-03T20:33:03+00:00",
       "confidence": 0.86,
-      "certainty": "almost_certain",
-      "station": "New BirdPi",
-      "stationId": "30850"
-    },
-    {
-      "id": "12604635687",
-      "species": "Long-eared Owl",
-      "latin": "Asio otus",
-      "ebirdCode": "loeowl",
-      "timestamp": "2026-12-03T19:58:05+00:00",
-      "confidence": 0.87,
       "certainty": "almost_certain",
       "station": "New BirdPi",
       "stationId": "30850"
@@ -13089,5 +10592,10 @@
     "edition": "London Bird Report 2024, corrected 18 May 2026",
     "checklistEntries": 373,
     "sourceUrl": "https://lnhs.org.uk/images/publications/LBR2024/LBR2024_Checklist_Guide_Breeding-Criteria_CORRECTED-2026-05-18.pdf"
+  },
+  "localPlausibility": {
+    "minimumHistoricalReports": 5,
+    "minimumYearsInAnyAdjacentMonth": 2,
+    "source": "Historical borough eBird reports"
   }
 }

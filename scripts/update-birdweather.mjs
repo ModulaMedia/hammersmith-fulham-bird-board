@@ -1,5 +1,5 @@
 import {publicRecorder} from './birdweather-public-station.mjs';
-import {BIRDWEATHER_MIN_CONFIDENCE,passesBirdWeatherScreen,filterBirdWeatherFeed} from '../dist/birdweather-confidence.mjs';
+import {BIRDWEATHER_MIN_CONFIDENCE,passesBirdWeatherScreen,filterBirdWeatherFeed,localAudioReviewReason} from '../dist/birdweather-confidence.mjs';
 const endpoint = 'https://app.birdweather.com/graphql';
 const boundaryUrl = 'https://www.planning.data.gov.uk/entity/8600296.geojson';
 const outputPath = new URL('../dist/data/birdweather.json', import.meta.url);
@@ -112,5 +112,10 @@ const feed = {
   confidenceThreshold, recordCount: records.length, truncated: hasNextPage, stations: [...stations.values()].sort((a,b)=>a.name.localeCompare(b.name)), records
 };
 const fs = await import('node:fs/promises');
-await fs.writeFile(outputPath, JSON.stringify(filterBirdWeatherFeed(feed), null, 2) + '\n');
-console.log(`Saved ${records.length} in-borough BirdWeather detections from the last 30 days (confidence ≥ ${confidenceThreshold}; truncated=${hasNextPage}).`);
+const published=filterBirdWeatherFeed(feed);
+const withheldRecords=records.flatMap(record=>{const reason=localAudioReviewReason(record);return reason?[{...record,reason}]:[];});
+const reviewPath=new URL('./data/birdweather-review.json',import.meta.url);
+await fs.writeFile(reviewPath,JSON.stringify({source:'BirdWeather',updatedAt:feed.updatedAt,periodHours:feed.periodHours,records:withheldRecords},null,2)+'\n');
+await fs.writeFile(outputPath, JSON.stringify(published, null, 2) + '\n');
+console.log(`Held ${withheldRecords.length} potential misidentifications for review outside the site feed.`);
+console.log(`Saved ${published.records.length} in-borough BirdWeather detections from the last 30 days (confidence ≥ ${confidenceThreshold}; truncated=${hasNextPage}).`);
