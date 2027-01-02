@@ -82,7 +82,7 @@ export async function renderHomeEditorial() {
     const history=await read('ebird-history.json'), lookup=createSpeciesLookup(history);
     let photos=new Map(),facts=new Map();
     try {photos=validateImages(await read('bird-images.json'),lookup);} catch {}
-    top.innerHTML=topTenMarkup(lookup,photos,history.dataDateRange);top.hidden=false;
+    if(top){top.innerHTML=topTenMarkup(lookup,photos,history.dataDateRange);top.hidden=false;}
     const leading=lookup.rows[0],rankPrimary=document.querySelector('#tile-ranks-primary');
     if(leading&&rankPrimary)rankPrimary.textContent=name(leading)+' leads the archive';
     try {facts=validateFacts(await read('bird-facts.json'),lookup);} catch {}
@@ -102,6 +102,6 @@ export async function renderHomeEditorial() {
       }else document.querySelector('#monthly-feature-unavailable').textContent='No monthly feature is available.';
 
     } catch {weekly.hidden=true;const msg=document.querySelector('#monthly-feature-unavailable');if(msg)msg.textContent='Monthly feature unavailable.';}
-  } catch { top.hidden=true; weekly.hidden=true; }
+  } catch { if(top)top.hidden=true; weekly.hidden=true; }
 }
 if(typeof document!=='undefined')renderHomeEditorial();

@@ -266,8 +266,7 @@ html:not(.tv-mode) .roost-map-link{display:inline-block;color:var(--field-pine);
       <section class="rankings-content" aria-label="Historical bird rankings">
         <p id="rankings-error" role="status">Loading historical bird rankings…</p>
         <div id="rankings-display" hidden>
-          <dl class="rankings-overview" id="rankings-overview"></dl>
-          <p>See which birds have been reported most often in the borough.</p>
+          <p class="ranking-intro">Discover the birds reported most often in Hammersmith &amp; Fulham.</p>
           <div id="rankings-views"></div>
           <div id="rankings-workspace" hidden>
             <fieldset class="rankings-controls" id="rankings-controls" disabled><legend class="archive-search-label">Filter this ranking</legend>
@@ -277,16 +276,17 @@ html:not(.tv-mode) .roost-map-link{display:inline-block;color:var(--field-pine);
               <label class="rankings-search-label">Search this list<input id="rankings-search" type="search" autocomplete="off"></label>
             </fieldset>
             <p id="rankings-explanation"></p><p class="rankings-caption" id="rankings-caption"></p>
+            <div id="rankings-cards"></div>
+            <details class="ranking-data-details"><summary>View as a table</summary>
             <div class="rankings-table-wrap" tabindex="0" role="region" aria-label="Scrollable bird rankings table">
               <table class="rankings-table" aria-describedby="rankings-caption rankings-explanation"><caption>Archive reporting ranks</caption><thead id="rankings-head"></thead><tbody id="rankings-rows"></tbody></table>
-            </div>
+            </div></details>
             <nav class="rankings-pagination" aria-label="Ranking table pages"><button type="button" id="rankings-previous">Previous</button><span id="rankings-page-status" role="status" aria-live="polite"></span><button type="button" id="rankings-next">Next</button></nav>
           </div>
-          <details><summary>How these figures are calculated</summary><p id="rankings-coverage"></p><p>These historical lists include hybrids. The number of reports does not tell us how many birds live locally or how rare a bird is.</p></details>
+          <details class="ranking-data-details"><summary>How these figures are calculated</summary><dl class="rankings-overview" id="rankings-overview"></dl><p id="rankings-coverage"></p><p>These historical lists include hybrids. The number of reports does not tell us how many birds live locally or how rare a bird is.</p></details>
           <p>For recent reports by location, open the <a href="#map" data-route="map">Bird map</a>.</p>
         </div>
       </section>
-      <details class="feature-extra"><summary>Top ten bird photographs</summary><section id="home-top-ten" class="home-editorial" hidden aria-label="Top ten bird photographs"></section></details>
     </section>
     <section class="board-accordion app-view" id="panel-hotspots" data-view="map" hidden tabindex="-1" aria-label="Bird map"><h2 class="view-heading">Bird map</h2><p class="accordion-intro">Choose a place on the map to see birds reported there. Bigger circles show more reports, not more individual birds. <a href="#sightings" data-route="sightings">Change the date range in Recent sightings</a>.</p><section class="hotspot-totals" id="hotspot-totals" aria-live="polite" aria-label="Monthly hotspot species boards"></section><details class="feature-extra"><summary>Explore the borough</summary>      <section id="home-places" class="home-editorial" aria-label="Explore the borough"><div class="editorial-section-heading"><div><h2>Explore the borough</h2></div><a href="#map" data-route="map">Bird map →</a></div><ul id="home-places-list" class="editorial-places"></ul></section>
 <a class="borough-map-link" href="#map" data-route="map" data-show-habitats>Explore the habitat map →</a></details></section>

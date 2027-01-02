@@ -690,3 +690,32 @@ html:not(.tv-mode) .hero .controls{gap:8px}
 html:not(.tv-mode) .hero .brand-logo{width:86px;height:86px;flex:none}
 @media(max-width:760px){html:not(.tv-mode) .hero .brand-logo{width:66px;height:66px}}
 @media(max-width:360px){html:not(.tv-mode) .hero .brand-logo{width:57px;height:57px}}
+
+/* Restore the illustrated local-archive cards as the main rankings experience. */
+html:not(.tv-mode) #panel-rankings .ranking-intro{margin:0 0 12px;font-size:.9rem}
+html:not(.tv-mode) #panel-rankings .rankings-view{border-radius:10px;overflow:hidden;background:var(--field-card)}
+html:not(.tv-mode) #panel-rankings .rankings-view>summary::after{color:var(--field-pine)}
+html:not(.tv-mode) #panel-rankings .rankings-view-body{padding:0 12px 12px}
+html:not(.tv-mode) #panel-rankings .rankings-controls{border-color:var(--field-line);margin:0 0 9px;gap:8px}
+html:not(.tv-mode) #panel-rankings .rankings-controls :is(input,select){color:var(--field-ink);background:var(--field-card);border:1px solid #b2bfb0;border-radius:6px;min-height:44px}
+html:not(.tv-mode) #panel-rankings #rankings-explanation{font-size:.8rem;margin:0 0 5px;color:var(--field-muted)}
+html:not(.tv-mode) #panel-rankings .rankings-caption{margin:0 0 9px}
+html:not(.tv-mode) #panel-rankings .ranking-photo-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 8px}
+html:not(.tv-mode) #panel-rankings .ranking-photo-card{border-radius:9px;border:1px solid var(--field-line);min-width:0;overflow:hidden}
+html:not(.tv-mode) #panel-rankings .ranking-card-button{display:flex;flex-direction:column;align-items:stretch;text-align:left;width:100%;height:100%;padding:0;border:0;background:var(--field-card);color:var(--field-pine);cursor:pointer;font:inherit;gap:0}
+html:not(.tv-mode) #panel-rankings .ranking-card-button:hover{background:var(--field-tint)}
+html:not(.tv-mode) #panel-rankings .ranking-card-button:focus-visible{outline:3px solid var(--field-ochre);outline-offset:-3px}
+html:not(.tv-mode) #panel-rankings .ranking-card-image{position:relative;display:block;height:clamp(100px,11vw,160px);background:var(--field-tint);overflow:hidden}
+html:not(.tv-mode) #panel-rankings .ranking-card-image>img{display:block;width:100%;height:100%;object-fit:contain}
+html:not(.tv-mode) #panel-rankings .ranking-card-image .editorial-rank{z-index:1;min-width:28px;height:28px;line-height:28px;box-shadow:0 1px 5px #14241930}
+html:not(.tv-mode) #panel-rankings .ranking-card-copy{display:flex;flex-direction:column;gap:3px;padding:10px 9px 12px;flex:1;min-width:0}
+html:not(.tv-mode) #panel-rankings .ranking-card-copy strong{font-weight:720;font-size:.94rem;line-height:1.25;overflow-wrap:anywhere;color:var(--field-pine)}
+html:not(.tv-mode) #panel-rankings .ranking-card-copy .editorial-count{font-size:.78rem;margin:0}
+html:not(.tv-mode) #panel-rankings .ranking-no-photo{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;color:var(--field-muted);font-size:.64rem;font-weight:550}
+html:not(.tv-mode) #panel-rankings .ranking-no-photo img{width:40px;height:40px;opacity:.7}
+html:not(.tv-mode) #panel-rankings .ranking-data-details{margin:8px 0;border-top:1px solid var(--field-line)}
+html:not(.tv-mode) #panel-rankings .ranking-data-details>summary{font-size:.8rem;color:var(--field-pine);font-weight:650;padding:9px 0;cursor:pointer}
+html:not(.tv-mode) #panel-rankings .rankings-table .rankings-name{color:var(--field-pine)}
+html:not(.tv-mode) #panel-rankings .rankings-pagination button{background:var(--field-card);border:1px solid var(--field-line);border-radius:6px;color:var(--field-pine);min-height:44px}
+@media(max-width:900px){html:not(.tv-mode) #panel-rankings .ranking-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html:not(.tv-mode) #panel-rankings .ranking-card-image{height:clamp(100px,19vw,160px)}}
+@media(max-width:620px){html:not(.tv-mode) #panel-rankings .ranking-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html:not(.tv-mode) #panel-rankings .ranking-card-image{height:clamp(88px,29vw,145px)}html:not(.tv-mode) #panel-rankings .rankings-view-body{padding:0 8px 10px}html:not(.tv-mode) #panel-rankings .ranking-card-copy{padding:8px 8px 10px}}

@@ -1,4 +1,5 @@
-import {displayName} from './bird-cards-data.mjs';
+import {displayName, createSpeciesLookup, validateImages} from './bird-cards-data.mjs';
+import {rankedCardsMarkup} from './ranking-cards.mjs';
 import {validateRankings, verifyRelease, selectRows, views} from './bird-rankings-data.mjs';
 
 const root = document.querySelector('#panel-rankings');
@@ -8,7 +9,7 @@ const publicViews=['borough','seasonal'];
 const labels = {borough:'All time', recent:'Recent Rankings', rising:'Rising Species', seasonal:'Monthly'};
 const number = n => n.toLocaleString('en-GB');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-let data, page = 0, activeView = 'borough';
+let data, photos = new Map(), page = 0, activeView = 'borough';
 const formatDate = value => new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(`${value}T00:00:00Z`));
 
 function render() {
@@ -16,7 +17,7 @@ function render() {
   const month = Number(control('month').value);
   control('month-label').hidden = view !== 'seasonal';
   const top = ['borough','seasonal'].includes(view) && control('limit').value !== 'all' ? Number(control('limit').value) : null;
-  const pageSize = top ?? 25;
+  const pageSize = Math.min(top ?? 25,25);
   const rows = selectRows(data, {view, month, top, search:control('search').value, sort:control('sort').value}).filter(r=>view!=='seasonal'||r.records>0);
   if(control('sort').value==='name')rows.sort((a,b)=>displayName(a.commonName,a.scientificName).localeCompare(displayName(b.commonName,b.scientificName),'en-GB'));
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1));
@@ -35,8 +36,10 @@ function render() {
     : ['Recent rank', 'Species or hybrid', '365-day records', 'All-time rank', 'Positions gained / lost', 'Last recorded'];
   control('head').innerHTML = `<tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join('')}</tr>`;
   const taxonLabel = rows.length === 1 ? 'entry' : 'entries';
-  control('caption').textContent = `${top === null ? labels[view] : `Top ${top} most reported`} · ${number(rows.length)} matching ${taxonLabel}. Scroll the table horizontally on small screens. Sorting changes the order, not each bird’s rank.`;
-  control('rows').innerHTML = rows.slice(page * pageSize, (page + 1) * pageSize).map(r => {
+  control('caption').textContent = `${top === null ? labels[view] : `Top ${top} most reported`} · ${number(rows.length)} matching ${taxonLabel}. Counts are reports, not individual birds.`;
+  const visibleRows=rows.slice(page * pageSize,(page + 1) * pageSize);
+  if(control('cards'))control('cards').innerHTML=rankedCardsMarkup(visibleRows,photos);
+  control('rows').innerHTML = visibleRows.map(r => {
     const taxon = `<span class="rankings-name">${escape(displayName(r.commonName,r.scientificName))}</span><span class="latin">${escape(r.scientificName)}</span>`;
     const time = value => `<time datetime="${escape(value)}">${escape(formatDate(value))}</time>`;
     const delta = r.rankChange === null ? 'No recent records' : r.rankChange > 0 ? `+${r.rankChange}` : String(r.rankChange);
@@ -61,6 +64,10 @@ async function load() {
     const [json, metadata, calendar] = await Promise.all(['bird-rankings.json', 'seasonality_metadata.json', 'species_migration_calendar.csv'].map(read));
     data = validateRankings(JSON.parse(json));
     await verifyRelease(data, metadata, calendar);
+    try {
+      const [history,images]=await Promise.all([read('ebird-history.json'),read('bird-images.json')]);
+      photos=validateImages(JSON.parse(images),createSpeciesLookup(JSON.parse(history)));
+    } catch { photos=new Map(); }
     const taxa = data.rankings.borough;
     const overview = [
       ['Species and hybrids recorded', number(data.coverage.taxonCount)],
