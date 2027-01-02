@@ -1,5 +1,6 @@
 import {formatReportDate,formatReportTimestamp} from './report-dates.mjs';
 import {escapeHTML as e} from './bird-cards-data.mjs';
+import {sanitisePersonalAreaRecord} from './borough-hotspots.mjs';
 const date=value=>typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10)===value;
 // Extract only public display fields. Never pass observation objects to the card.
 export function latestPublicReports(feeds,lookup){
@@ -18,6 +19,45 @@ export function latestPublicReports(feeds,lookup){
  }
  return byTaxon;
 }
+// Keep public places distinct from ward-level sightings. Only the already
+// anonymised date, ward and maximum reported count can reach a species card.
+export function latestLocalReports(feeds,lookup){
+ const result=latestPublicReports(feeds,lookup);
+ for(const feed of feeds){
+  if(feed?.source!=='eBird'||!Array.isArray(feed.records)||!Number.isFinite(Date.parse(feed.updatedAt)))continue;
+  for(const raw of feed.records){
+   const record=sanitisePersonalAreaRecord(raw);
+   if(!record||record.date>feed.updatedAt.slice(0,10))continue;
+   const item=lookup.resolve('',record.latin);
+   if(!item)continue;
+   const key=item.scientificName,previous=result.get(key);
+   if(previous&&previous.date>record.date)continue;
+   const current=previous?.date===record.date?previous:{date:record.date,locations:[],feedUpdatedAt:feed.updatedAt};
+   if(!current.locations.includes(record.hotspot))current.locations.push(record.hotspot);
+   current.locations.sort();
+   current.areaCounts ||= {};
+   const prior=current.areaCounts[record.hotspot];
+   current.areaCounts[record.hotspot]=Math.max(prior??-1,record.howMany??-1)<0?null:Math.max(prior??-1,record.howMany??-1);
+   current.feedUpdatedAt=[current.feedUpdatedAt,feed.updatedAt].sort()[0];
+   result.set(key,current);
+  }
+ }
+ return result;
+}
+function reportLocationsMarkup(latest,places=[]){
+ const mapIds=new Map(places.filter(p=>p.mapId).map(p=>[p.name,p.mapId]));
+ return (latest?.locations||[]).map(name=>{
+  if(Object.hasOwn(latest?.areaCounts||{},name)){
+   const count=latest.areaCounts[name];
+   return e(name)+(Number.isInteger(count)?' ('+count+' reported)':'');
+  }
+  return mapIds.has(name)?`<a href="./#${e(mapIds.get(name))}" data-hotspot-link="${e(mapIds.get(name))}">${e(name)}</a>`:e(name);
+ }).join('; ');
+}
+export function latestLocalReportMarkup(latest,places=[]){
+ if(!latest)return '<section class="bird-latest-local"><h3>Latest local sighting</h3><p>No recent local report available.</p></section>';
+ return `<section class="bird-latest-local" aria-labelledby="latest-local-report-title"><h3 id="latest-local-report-title">Latest local sighting</h3><p><strong><time datetime="${e(latest.date)}">${e(formatReportDate(latest.date))}</time></strong> · ${reportLocationsMarkup(latest,places)}</p></section>`;
+}
 export function reconcileCardRankings(data,lookup){
  if(data.rankings.borough.length!==lookup.rows.length)throw Error('Archive/rank mismatch');
  const result=new Map();
@@ -31,7 +71,6 @@ export function reconcileCardRankings(data,lookup){
 }
 export function contextMarkup(item,recent,latest,places=[]){
  if(!item)return '';
- const mapIds=new Map(places.filter(p=>p.mapId).map(p=>[p.name,p.mapId]));
- const locationLinks=latest?.locations.map(name=>mapIds.has(name)?`<a href="./#${e(mapIds.get(name))}" data-hotspot-link="${e(mapIds.get(name))}">${e(name)}</a>`:e(name)).join('; ');
- return `<details class="bird-reports"><summary>Borough reporting details</summary>${recent?`<p>First recorded in archive: <strong>${e(formatReportDate(recent.firstRecorded,{alwaysYear:true}))}</strong></p><p>Recent reporting rank: <strong>${recent.rank===null?'Unranked (no records)':recent.rank}</strong> · ${recent.records.toLocaleString('en-GB')} observation records</p><p>Archive window: ${e(formatReportDate(recent.start,{alwaysYear:true}))} – ${e(formatReportDate(recent.end,{alwaysYear:true}))} (365 days). Reporting position, not abundance or population trend.</p>`:'<p>Recent reporting rank unavailable: a matching validated archive release is required.</p>'}${latest?`<p>Latest report in our eBird feeds: <strong>${locationLinks}</strong> · <time datetime="${e(latest.date)}">${e(formatReportDate(latest.date))}</time></p><p>Feed snapshot updated ${e(formatReportTimestamp(latest.feedUpdatedAt))}. Public hotspots only; the feeds are incomplete and this is not necessarily the latest borough sighting.</p>`:'<p>No matching public-hotspot report is available in the loaded eBird feeds. This does not establish absence.</p>'}</details>`;
+ const locationLinks=reportLocationsMarkup(latest,places);
+ return `<details class="bird-reports"><summary>Borough reporting details</summary>${recent?`<p>First recorded in archive: <strong>${e(formatReportDate(recent.firstRecorded,{alwaysYear:true}))}</strong></p><p>Recent reporting rank: <strong>${recent.rank===null?'Unranked (no records)':recent.rank}</strong> · ${recent.records.toLocaleString('en-GB')} observation records</p><p>Archive window: ${e(formatReportDate(recent.start,{alwaysYear:true}))} – ${e(formatReportDate(recent.end,{alwaysYear:true}))} (365 days). Reporting position, not abundance or population trend.</p>`:'<p>Recent reporting rank unavailable: a matching validated archive release is required.</p>'}${latest?`<p>Latest report in our eBird feeds: <strong>${locationLinks}</strong> · <time datetime="${e(latest.date)}">${e(formatReportDate(latest.date))}</time></p><p>Feed snapshot updated ${e(formatReportTimestamp(latest.feedUpdatedAt))}. Public hotspots and anonymised ward-level reports; the feeds are incomplete and this is not necessarily the latest borough sighting.</p>`:'<p>No matching local report is available in the loaded eBird feeds. This does not establish absence.</p>'}</details>`;
 }

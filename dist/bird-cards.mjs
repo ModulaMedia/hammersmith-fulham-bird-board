@@ -1,7 +1,7 @@
 import {monthlyEvidenceMarkup} from './seasonal-records.mjs';
 import {validateFlightOutlines,flightMarkup} from './bird-flight.mjs';
 import {publicSpeciesPlaces,workbookNicknames,placesMarkup,namesMarkup} from './bird-places.mjs';
-import {latestPublicReports,reconcileCardRankings,contextMarkup} from './bird-card-context.mjs';
+import {latestLocalReports,latestLocalReportMarkup,reconcileCardRankings,contextMarkup} from './bird-card-context.mjs';
 import {validateRankings,verifyRelease} from './bird-rankings-data.mjs';
 import {validateFacts,factsMarkup} from './bird-facts.mjs';
 import {createSpeciesLookup, validateImages, cardMarkup} from './bird-cards-data.mjs';
@@ -13,13 +13,17 @@ document.body.append(dialog);
 const content=dialog.querySelector('.bird-card-content');
 let seasonalData, opener, lookup, photos=new Map(), facts=new Map(), recentRanks=new Map(), latestReports=new Map(), places=new Map(),nicknames=new Map(),outlines=new Map(), loading;
 function read(name) { return fetch(`./data/${name}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json();}); }
+let lastLocalLoad=0;
+async function loadLocalReports(){
+  try{const feed=await read('observations.json');latestReports=latestLocalReports([feed],lookup);places=publicSpeciesPlaces([feed],lookup);lastLocalLoad=Date.now();}catch{}
+}
 async function load() {
   lookup=createSpeciesLookup(await read('ebird-history.json'));try{nicknames=workbookNicknames(await read('bird-nicknames.json'),lookup);}catch{}
   try{outlines=validateFlightOutlines(await read('bird-flight-outlines.json'),lookup);}catch{outlines=new Map();}
   try {facts=validateFacts(await read('bird-facts.json'),lookup);} catch {facts=new Map();}
   try {photos=validateImages(await read('bird-images.json'),lookup);} catch {photos=new Map();}
   await Promise.allSettled([
-    (async()=>{const feeds=await Promise.allSettled(['observations.json'].map(read));const loaded=feeds.filter(r=>r.status==='fulfilled').map(r=>r.value);latestReports=latestPublicReports(loaded,lookup);places=publicSpeciesPlaces(loaded,lookup);})(),
+    loadLocalReports(),
     (async()=>{const text=async name=>{const r=await fetch(`./data/${name}`,{cache:'no-store'});if(!r.ok)throw Error('Missing release');return r.text();};const [raw,meta,calendar]=await Promise.all(['bird-rankings.json','seasonality_metadata.json','species_migration_calendar.csv'].map(text));const data=validateRankings(JSON.parse(raw));await verifyRelease(data,meta,calendar);recentRanks=reconcileCardRankings(data,lookup);seasonalData=data;})()
   ]);
 }
@@ -40,7 +44,7 @@ function decorate() {
 async function open(button) {
   opener=button;content.innerHTML='<h2 id="bird-card-title">Loading bird profile…</h2>';
   dialog.showModal();document.documentElement.classList.add('bird-card-open');dialog.querySelector('button').focus();
-  try {await (loading ||= load());if(!dialog.open)return;const item=lookup.resolve(button.dataset.birdSpecies);content.innerHTML=cardMarkup(item,photos.get(item?.scientificName));content.querySelector('.bird-card-photo')?.insertAdjacentHTML('afterend',placesMarkup(places.get(item?.scientificName)));content.querySelector('.bird-card-stats')?.insertAdjacentHTML('beforebegin',factsMarkup(facts.get(item?.scientificName)));content.querySelector('.bird-card-stats')?.insertAdjacentHTML('afterend',flightMarkup(outlines.get(item?.scientificName),item?.commonName)+contextMarkup(item,recentRanks.get(item?.scientificName),latestReports.get(item?.scientificName),places.get(item?.scientificName))+namesMarkup(nicknames.get(item?.scientificName)));if(seasonalData&&item)content.insertAdjacentHTML('beforeend','<details class="bird-reports card-seasonality"><summary>Birds by month</summary>'+monthlyEvidenceMarkup(seasonalData,item.scientificName)+'</details>');if(facts.get(item?.scientificName)?.referenceGuide)content.querySelector('.bird-guide-fallback')?.remove();const flightImage=content.querySelector('.bird-flight img');if(flightImage)flightImage.addEventListener('error',()=>content.querySelector('.bird-flight')?.remove());const img=content.querySelector('.bird-card-photo img');if(img)img.addEventListener('error',()=>{img.hidden=true;const message=content.querySelector('.bird-image-failure');if(message)message.hidden=false;});document.dispatchEvent(new CustomEvent('bird-card-rendered',{detail:{scientificName:item?.scientificName}}));}
+  try {await (loading ||= load());if(Date.now()-lastLocalLoad>60000)await loadLocalReports();if(!dialog.open)return;const item=lookup.resolve(button.dataset.birdSpecies);content.innerHTML=cardMarkup(item,photos.get(item?.scientificName));content.querySelector('.bird-card-photo')?.insertAdjacentHTML('afterend',latestLocalReportMarkup(latestReports.get(item?.scientificName),places.get(item?.scientificName))+placesMarkup(places.get(item?.scientificName)));content.querySelector('.bird-card-stats')?.insertAdjacentHTML('beforebegin',factsMarkup(facts.get(item?.scientificName)));content.querySelector('.bird-card-stats')?.insertAdjacentHTML('afterend',flightMarkup(outlines.get(item?.scientificName),item?.commonName)+contextMarkup(item,recentRanks.get(item?.scientificName),latestReports.get(item?.scientificName),places.get(item?.scientificName))+namesMarkup(nicknames.get(item?.scientificName)));if(seasonalData&&item)content.insertAdjacentHTML('beforeend','<details class="bird-reports card-seasonality"><summary>Birds by month</summary>'+monthlyEvidenceMarkup(seasonalData,item.scientificName)+'</details>');if(facts.get(item?.scientificName)?.referenceGuide)content.querySelector('.bird-guide-fallback')?.remove();const flightImage=content.querySelector('.bird-flight img');if(flightImage)flightImage.addEventListener('error',()=>content.querySelector('.bird-flight')?.remove());const img=content.querySelector('.bird-card-photo img');if(img)img.addEventListener('error',()=>{img.hidden=true;const message=content.querySelector('.bird-image-failure');if(message)message.hidden=false;});document.dispatchEvent(new CustomEvent('bird-card-rendered',{detail:{scientificName:item?.scientificName}}));}
   catch {loading=null;content.innerHTML='<h2 id="bird-card-title">Species information unavailable</h2><p>Close and try again later.</p>';}
 }
 document.addEventListener('click',event=>{const button=event.target.closest('[data-bird-species]');if(button)open(button);});

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createSpeciesLookup} from '../dist/bird-cards-data.mjs';
 import {validateRankings} from '../dist/bird-rankings-data.mjs';
-import {latestPublicReports,reconcileCardRankings,contextMarkup} from '../dist/bird-card-context.mjs';
+import {latestPublicReports,latestLocalReports,latestLocalReportMarkup,reconcileCardRankings,contextMarkup} from '../dist/bird-card-context.mjs';
 import {validateFacts,factsMarkup} from '../dist/bird-facts.mjs';
 const read=name=>JSON.parse(fs.readFileSync(new URL(`../dist/data/${name}`,import.meta.url)));
 const lookup=createSpeciesLookup(read('ebird-history.json'));
@@ -39,4 +39,13 @@ test('factfile keeps core information visible and measurements behind More detai
 });
 test('undated/unknown conservation status and unsafe references are rejected',()=>{
  for(const mutate of [p=>delete p.fields.conservation.assessment,p=>p.fields.conservation.value='Rare',p=>p.referenceGuide.url='javascript:alert(1)']){const d=read('bird-facts.json');mutate(d.profiles[0]);assert.throws(()=>validateFacts(d,lookup));}
+});
+
+test('latest local report accepts anonymous ward rows, never raw private locations or links',()=>{
+ const raw={...record,species:'Robin',speciesCode:'eurrob',date:'2026-10-27',reportType:'personal-area',hotspot:'Grove ward',howMany:2,hotspotId:'SECRET',checklistId:'SECRET',observer:'SECRET',locId:'SECRET',lng:-.23};
+ const local=latestLocalReports([feed([record,raw])],lookup).get(robin.scientificName);
+ assert.equal(local.date,'2026-10-27');assert.deepEqual(local.locations,['Grove ward']);assert.deepEqual(local.areaCounts,{'Grove ward':2});assert(!JSON.stringify(local).includes('SECRET'));
+ const html=latestLocalReportMarkup(local,[{name:'Grove ward',mapId:'hotspot-SECRET'}]);assert.match(html,/Grove ward \(2 reported\)/);assert.doesNotMatch(html,/href=|SECRET/);assert.match(html,/Latest local sighting/);
+ assert.equal(latestLocalReports([feed([{...raw,hotspot:'SECRET HOME'}])],lookup).size,0);
+ assert.deepEqual(latestPublicReports([feed([record,raw])],lookup).get(robin.scientificName).locations,['Public Park']);
 });
