@@ -24,6 +24,10 @@ await verifyRelease(validateRankings(await json('dist/data/bird-rankings.json'))
 const {createSpeciesLookup,validateImages}=await moduleAt('dist/bird-cards-data.mjs');
 const history=await json('dist/data/ebird-history.json');
 const lookup=createSpeciesLookup(history);
+const wardHistory=await json('dist/data/historical-ward-sightings.json');
+const {validateHistoricalWardSightings}=await moduleAt('dist/ward-sightings-data.mjs');
+assert.deepEqual(wardHistory.archiveDateRange,history.dataDateRange,'Ward history archive range differs from historical species totals');
+assert.equal(validateHistoricalWardSightings(wardHistory,lookup).length,wardHistory.recordCount);
 const {validateCommunityReporting}=await moduleAt('dist/community-reporting.mjs');
 const contributionSummary=validateCommunityReporting(await json('dist/data/community-reporting.json'));
 assert.deepEqual(contributionSummary.archiveDateRange,history.dataDateRange,'Community reporting archive range differs from historical species archive');

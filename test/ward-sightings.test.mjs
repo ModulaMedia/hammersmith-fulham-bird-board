@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createSpeciesLookup} from '../dist/bird-cards-data.mjs';
+import {validateHistoricalWardSightings,mergeWardSightings,filterWardSightings,wardSummaryMarkup} from '../dist/ward-sightings-data.mjs';
+const read=name=>JSON.parse(fs.readFileSync(new URL('../dist/data/'+name,import.meta.url)));
+const archive=read('historical-ward-sightings.json'),lookup=createSpeciesLookup(read('ebird-history.json')),historical=validateHistoricalWardSightings(archive,lookup);
+test('historical personal archive includes grouped records without any identifying fields',()=>{
+ assert.equal(archive.sourcePersonalReports,4988);
+ assert.equal(archive.acceptedSourceReports,4249);
+ assert.equal(historical.length,4062);
+ assert.equal(new Set(historical.map(r=>r.ward)).size,21);
+ assert.equal(new Set(historical.map(r=>r.latin)).size,103);
+ assert(historical.every(r=>Object.keys(r).sort().join(',')==='count,date,inArchive,latin,name,ward'));
+ const extra=structuredClone(archive);extra.records[0].push('private coordinate');assert.throws(()=>validateHistoricalWardSightings(extra,lookup));
+ const ward=structuredClone(archive);ward.records[0][2]='Personal garden';assert.throws(()=>validateHistoricalWardSightings(ward,lookup));
+ const meta=structuredClone(archive);meta.observerName='private';assert.throws(()=>validateHistoricalWardSightings(meta,lookup));
+});
+test('combines daily ward entries and latest feed without counting overlap twice',()=>{
+ const a=historical[0],raw={reportType:'personal-area',species:a.name,latin:a.latin,speciesCode:'test',date:a.date,hotspot:a.ward+' ward',howMany:100,observerName:'must not survive',lat:51.49,lng:-0.23};
+ const merged=mergeWardSightings(historical,{updatedAt:'2027-01-02T12:00:00Z',records:[raw]},lookup);
+ assert.equal(merged.length,historical.length);
+ assert.equal(merged.find(r=>r.date===a.date&&r.latin===a.latin&&r.ward===a.ward).count,100);
+ assert(!JSON.stringify(merged).includes('must not survive'));
+ const live=mergeWardSightings(historical,read('observations.json'),lookup);
+ assert(live.length>=historical.length);
+ assert(filterWardSightings(live,{search:'Coal Tit',ward:'Grove',year:'2027'}).some(r=>r.date==='2027-01-02'));
+ assert.match(wardSummaryMarkup(live,'Periparus ater'),/Grove ward/);
+ assert.doesNotMatch(wardSummaryMarkup(live,'Periparus ater'),/href=|data-hotspot-link/);
+});

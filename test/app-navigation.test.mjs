@@ -18,7 +18,7 @@ test('mobile navigation is fixed at the bottom with safe-area space; desktop is 
  assert.match(css,/\[data-view\]\[hidden\],#explore-subnav\[hidden\]\{display:none!important\}/);
 });
 function fixture(){
- const routes=['overview','sightings','map','birdweather','explore','seasonal','rankings','contributors','sources','monthly-bird','notables','scrubs-roost'];
+ const routes=['overview','sightings','map','birdweather','explore','seasonal','rankings','contributors','sources','monthly-bird','notables','scrubs-roost','ward-history'];
  const views=routes.map(route=>({dataset:{view:route},hidden:route!=='overview',focus(){this.focused=true}}));
  const link=route=>({dataset:{route},attrs:{},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},addEventListener(name,fn){this[name]=fn}});
  const main=routes.slice(0,5).map(link),explore=['explore','seasonal','rankings'].map(link),secondary=['contributors','sources'].map(link);
@@ -35,12 +35,12 @@ function fixture(){
 test('each route shows a single view, marks current navigation, fits map, and preserves old links',()=>{
  const e=fixture();const active=()=>e.views.filter(v=>!v.hidden).map(v=>v.dataset.view);
  assert.deepEqual(active(),['overview']);assert.equal(e.main[0].attrs['aria-current'],'page');
- for(const route of ['sightings','map','birdweather','explore','seasonal','rankings','contributors','sources','monthly-bird','notables','scrubs-roost']){
+ for(const route of ['sightings','map','birdweather','explore','seasonal','rankings','contributors','sources','monthly-bird','notables','scrubs-roost','ward-history']){
   vm.runInContext('showView('+JSON.stringify(route)+')',e.context);
   assert.deepEqual(active(),[route]);
   assert.equal(e.subnav.hidden,!['explore','seasonal','rankings'].includes(route));
   const expected=['seasonal','rankings'].includes(route)?'explore':['monthly-bird','notables','scrubs-roost'].includes(route)?'overview':route;
-  assert.equal(e.main.find(x=>x.attrs['aria-current'])?.dataset.route,['contributors','sources'].includes(route)?undefined:expected);
+  assert.equal(e.main.find(x=>x.attrs['aria-current'])?.dataset.route,['contributors','sources'].includes(route)?undefined:route==='ward-history'?'sightings':expected);
   assert.equal(e.secondary.find(x=>x.attrs['aria-current'])?.dataset.route,['contributors','sources'].includes(route)?route:undefined);
  }
  assert.equal(e.fitCalls.length,1);
