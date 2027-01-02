@@ -17,3 +17,17 @@ export function filterBirdWeatherFeed(feed) {
 }
 // Compatibility with cached HTML from the confidence-only release.
 export const filterBirdWeatherConfidence=filterBirdWeatherFeed;
+
+// Windows end at the actual feed refresh, not the time a cached page is opened.
+export function selectBirdWeatherPeriod(feed,hours=24) {
+  const duration=[24,168,720].includes(hours)?hours:24;
+  const end=Date.parse(feed?.updatedAt);
+  const start=end-duration*3600000;
+  const records=(feed?.records||[]).filter(r=>{
+    const t=Date.parse(r.timestamp);
+    return Number.isFinite(t)&&t>=start&&t<=end&&passesBirdWeatherScreen(r);
+  });
+  const oldest=Math.min(...records.map(r=>Date.parse(r.timestamp)));
+  const partial=!(Number(feed?.periodHours||24)>=duration)||Boolean(feed?.truncated&&oldest>start);
+  return {records,partial};
+}

@@ -78,7 +78,7 @@ html:not(.tv-mode) .sightings .actual{color:var(--field-muted);font-size:.8rem}
 html:not(.tv-mode) .birdweather-row .confidence,html:not(.tv-mode) .acoustic-flag{color:var(--field-ochre)}
 html:not(.tv-mode) .birdweather-note{background:#f8f0df;border-left:3px solid #a27b36;color:#573a18;font-size:.8rem;margin:12px 15px}
 html:not(.tv-mode) .birdweather-meta{color:var(--field-muted);font-size:.8rem;margin:10px 15px}
-html:not(.tv-mode) #sightings-period-controls{border:0;background:var(--field-card);margin:0;padding:18px}
+html:not(.tv-mode) #audio-period-controls,html:not(.tv-mode) #sightings-period-controls{border:0;background:var(--field-card);margin:0;padding:18px}
 html:not(.tv-mode) .sightings-periods button{border-color:var(--field-line);background:var(--field-card);color:var(--field-pine);font-weight:650}
 html:not(.tv-mode) .sightings-periods button[aria-pressed=true]{background:var(--field-pine);color:white;border-color:var(--field-pine)}
 html:not(.tv-mode) #panel-hotspots .hotspot-totals,html:not(.tv-mode) #panel-contributors .observer-summary{background:var(--field-card);color:var(--field-ink)}
@@ -585,3 +585,5 @@ html:not(.tv-mode) #panel-contributors .community-individuals{overflow-x:auto;ma
 html:not(.tv-mode) .refresh-button{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}html:not(.tv-mode) .refresh-button svg{flex:none}
 
 html:not(.tv-mode) .bird-latest-local{margin:14px 0 12px;padding:12px 14px;border-radius:8px;border:1px solid var(--field-line);background:var(--field-tint)}html:not(.tv-mode) .bird-latest-local h3{font-size:1rem;color:var(--field-pine);margin:0 0 4px}html:not(.tv-mode) .bird-latest-local p{font-size:.86rem;color:var(--field-ink);margin:0;line-height:1.45}html:not(.tv-mode) .bird-latest-local strong{color:var(--field-pine)}
+
+.tv-mode #audio-period-controls{display:none}
