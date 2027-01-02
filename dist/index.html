@@ -548,6 +548,44 @@ html:not(.tv-mode) .roost-map-link{display:inline-block;color:var(--field-pine);
       map.attributionControl?.addAttribution('© Natural England 2024 · OGL');
     }catch(error){if(map===hotspotMap&&habitatVisible)legend.querySelector('[data-habitat-status]').textContent='Habitat map unavailable. Turn the layer off and on to retry.'}
   }
+  let wardVisible=false,wardPeriod='all',wardLayer=null,wardRequest=0;
+  async function applyWardOverlay(){
+    const map=hotspotMap,button=document.querySelector('#ward-map-toggle'),legend=document.querySelector('#ward-map-legend'),period=document.querySelector('#ward-map-period');
+    if(!map||!button||!legend||!period)return;
+    const request=++wardRequest;
+    button.setAttribute('aria-pressed',String(wardVisible));button.textContent=wardVisible?'Hide ward sightings':'Show ward sightings';legend.hidden=!wardVisible;period.value=wardPeriod;
+    if(wardLayer){wardLayer.remove();wardLayer=null;}
+    map.attributionControl?.removeAttribution('ONS ward boundaries May 2026 · © Crown copyright · OGL');
+    if(!wardVisible)return;
+    const status=legend.querySelector('[data-ward-map-status]');status.textContent='Loading ward sightings…';
+    try{
+      const {buildWardLayer,wardPopup}=await import('./ward-map.mjs');
+      const activity=await buildWardLayer(localReports,wardPeriod);
+      if(map!==hotspotMap||request!==wardRequest||!wardVisible)return;
+      const pane=map.getPane('ward-activity')||map.createPane('ward-activity');pane.style.zIndex='365';
+      const layer=L.geoJSON(activity.features,{pane:'ward-activity',bubblingMouseEvents:false,style:feature=>{
+        const n=feature.properties.reports;
+        return {color:'#456a84',weight:1.4,fillColor:'#426a8b',fillOpacity:n?0.12+0.48*Math.sqrt(n/activity.maximum):0.035,dashArray:n?null:'3 3'};
+      },onEachFeature:(feature,polygon)=>{
+        const p=feature.properties,description=p.name+' ward · '+p.reports+' ward sightings';
+        polygon.bindTooltip(description,{sticky:true});polygon.bindPopup(wardPopup(p));
+        polygon.on('popupopen',event=>{
+          const link=event.popup.getElement()?.querySelector('[data-ward-name]');
+          link?.addEventListener('click',e=>{
+            if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+            e.preventDefault();e.stopPropagation();
+            const view=document.querySelector('#panel-ward-history');if(view)view.dataset.prefillWard=p.name;
+            if(location.hash!=='#ward-history')history.pushState(null,'','#ward-history');
+            showView('ward-history');
+          },{once:true});
+        });
+        polygon.on('add',()=>{const el=polygon.getElement();if(el){el.setAttribute('tabindex','0');el.setAttribute('role','button');el.setAttribute('aria-label',description);el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();polygon.openPopup();}});}});
+      }});
+      wardLayer=layer;layer.addTo(map);
+      map.attributionControl?.addAttribution('ONS ward boundaries May 2026 · © Crown copyright · OGL');
+      status.textContent=activity.total.toLocaleString('en-GB')+' ward sightings in this period';
+    }catch(error){if(map===hotspotMap&&request===wardRequest&&wardVisible)status.textContent='Ward sightings unavailable. Turn the layer off and on to retry.';}
+  }
   let hotspotBounds=[];
   const hotspotMarkers=new Map();
   function hotspotKind(location){
@@ -664,6 +702,8 @@ html:not(.tv-mode) .roost-map-link{display:inline-block;color:var(--field-pine);
     }
     fitHotspotMap();syncHotspotMarkers();
     const habitatButton=document.querySelector('#habitat-toggle');if(habitatButton){habitatButton.addEventListener('click',()=>{habitatVisible=!habitatVisible;applyHabitatOverlay()});applyHabitatOverlay();}
+    const wardButton=document.querySelector('#ward-map-toggle'),wardSelect=document.querySelector('#ward-map-period');
+    if(wardButton&&wardSelect){wardButton.addEventListener('click',()=>{wardVisible=!wardVisible;applyWardOverlay();});wardSelect.addEventListener('change',()=>{wardPeriod=wardSelect.value;applyWardOverlay();});applyWardOverlay();}
   }
   function renderHotspotTotals(year,month){
     const totals=new Map(),allSpecies=new Set();
@@ -679,9 +719,9 @@ html:not(.tv-mode) .roost-map-link{display:inline-block;color:var(--field-pine);
     const reporting=entries.filter(([,counts])=>counts.reports>0).length;
     const overview='<div class="hotspot-overview"><div class="hotspot-overview-item"><strong>'+entries.length+'</strong><span>Birdwatching locations</span></div><div class="hotspot-overview-item"><strong>'+reporting+'</strong><span>Locations with reports</span></div><div class="hotspot-overview-item"><strong>'+allSpecies.size+'</strong><span>Species reported</span></div><div class="hotspot-overview-item"><strong>'+records.length+'</strong><span>Species reports</span></div></div>';
     // Dispose before replacing the map's DOM; no stale Leaflet animation callbacks.
-    if(hotspotMap){hotspotMap.stop();hotspotMap.remove();hotspotMap=null;habitatLayer=null}
+    if(hotspotMap){hotspotMap.stop();hotspotMap.remove();hotspotMap=null;habitatLayer=null;wardLayer=null}
     hotspotMarkers.clear();hotspotBounds=[];
-    root.innerHTML='<h3>Birds reported by location · '+esc(actualPeriod.label)+'</h3><div class="hotspot-map-wrap"><h4 class="hotspot-map-title">Map layers <span>eBird · BirdWeather</span></h4><div class="habitat-controls"><button id="habitat-toggle" class="habitat-toggle" type="button" aria-pressed="false" aria-controls="habitat-legend">Show habitats</button><span>Sightings stay visible</span></div><div class="hotspot-map" id="hotspot-map" role="region" aria-label="Map of Hammersmith and Fulham birdwatching locations and BirdWeather listening stations"></div><div id="habitat-legend" class="habitat-legend" hidden><div class="habitat-key"></div><p>Solid colours are more reliably mapped; pale colours are less certain. Blank areas may still contain habitat.</p><details><summary>About the habitat map</summary><p>Habitats with low confidence and other land cover are omitted. This map does not confirm public access or bird presence.</p></details><p><a href="https://www.data.gov.uk/dataset/3a87c13c-1303-4452-9da4-5bb0ce84667f/living-england-2022-23" target="_blank" rel="noreferrer">Source: Natural England, Living England 2022–23 (OGL)</a> · <a href="#sources" data-route="sources">Method &amp; credits</a></p><p data-habitat-status role="status"></p></div><p class="hotspot-map-help">Green circles: recent eBird reports. Bigger circles mean more reports, not more individual birds. Grey: no reports in this period. Purple or brown dashed circles: general areas or places with restricted access. Amber: approximate location of a BirdWeather listening station. Tap a circle for details.</p></div>'+overview+(entries.length?'<div class="entity-board-list">'+entries.map(([,counts])=>`<details class="entity-board hotspot-list" name="hotspot-lists" id="${hotspotBoardId(counts.location)}"><summary><span class="entity-board-name">${esc(counts.location.name)}<small class="hotspot-kind">${esc(hotspotKind(counts.location).label)}</small></span><span class="entity-board-meta">${counts.species.size?counts.species.size+' species · '+counts.reports+' species reports':'No reports in selected period'}${counts.counted?` · ${counts.birds.toLocaleString('en-GB')} birds counted`:''}</span></summary><div class="entity-list-body">${counts.location.locId==='L1973820'?'<p class="hotspot-place-note">The meadow is a designated Local Nature Reserve within the wider Scrubs. Rough grassland, scrub and hedges make the Scrubs a varied urban birdwatching spot. The 2024/25 ecological survey recorded 76 bird species across the Scrubs, including Fieldfare, Redwing, Hobby and Red Kite. A later dawn roost count estimated 7,440 Ring-necked Parakeets on 4 November 2025.</p>':''}${counts.location.lastReported?'<p class="hotspot-last-date">Last eBird report: '+esc(hotspotDate(counts.location))+'</p>':''}${speciesListMarkup(counts.species)}</div></details>`).join('')+'</div>':'<div class="hotspot-empty">No birdwatching locations are available for this period.</div>');
+    root.innerHTML='<h3>Birds reported by location · '+esc(actualPeriod.label)+'</h3><div class="hotspot-map-wrap"><h4 class="hotspot-map-title">Map layers <span>eBird · BirdWeather</span></h4><div class="habitat-controls"><button id="habitat-toggle" class="habitat-toggle" type="button" aria-pressed="false" aria-controls="habitat-legend">Show habitats</button><button id="ward-map-toggle" class="habitat-toggle" type="button" aria-pressed="false" aria-controls="ward-map-legend">Show ward sightings</button></div><div id="ward-map-legend" class="ward-map-legend" hidden><label for="ward-map-period">Ward sightings <select id="ward-map-period"><option value="all">All recorded years</option><option value="30days">Last 30 days</option><option value="year">This year</option></select></label><p><span class="ward-shading-key" aria-hidden="true"></span> Darker shading = more reports, not more individual birds. Ward boundaries only, never exact personal locations.</p><p data-ward-map-status role="status"></p><a href="#ward-history" data-route="ward-history">Browse ward sightings →</a><details><summary>Map source</summary><p><a href="https://services1.arcgis.com/ESMARspQHYMw9BZ9/ArcGIS/rest/services/Wards_%28May_2026%29_Boundaries_UK_BGC/MapServer" target="_blank" rel="noreferrer">ONS May 2026 ward boundaries</a> (20m generalised), OGL v3.0; contains OS and ONS data © Crown copyright and database right 2026.</p></details></div><div class="hotspot-map" id="hotspot-map" role="region" aria-label="Map of Hammersmith and Fulham birdwatching locations and BirdWeather listening stations"></div><div id="habitat-legend" class="habitat-legend" hidden><div class="habitat-key"></div><p>Solid colours are more reliably mapped; pale colours are less certain. Blank areas may still contain habitat.</p><details><summary>About the habitat map</summary><p>Habitats with low confidence and other land cover are omitted. This map does not confirm public access or bird presence.</p></details><p><a href="https://www.data.gov.uk/dataset/3a87c13c-1303-4452-9da4-5bb0ce84667f/living-england-2022-23" target="_blank" rel="noreferrer">Source: Natural England, Living England 2022–23 (OGL)</a> · <a href="#sources" data-route="sources">Method &amp; credits</a></p><p data-habitat-status role="status"></p></div><p class="hotspot-map-help">Green circles: recent eBird reports. Bigger circles mean more reports, not more individual birds. Grey: no reports in this period. Purple or brown dashed circles: general areas or places with restricted access. Amber: approximate location of a BirdWeather listening station. Tap a circle for details.</p></div>'+overview+(entries.length?'<div class="entity-board-list">'+entries.map(([,counts])=>`<details class="entity-board hotspot-list" name="hotspot-lists" id="${hotspotBoardId(counts.location)}"><summary><span class="entity-board-name">${esc(counts.location.name)}<small class="hotspot-kind">${esc(hotspotKind(counts.location).label)}</small></span><span class="entity-board-meta">${counts.species.size?counts.species.size+' species · '+counts.reports+' species reports':'No reports in selected period'}${counts.counted?` · ${counts.birds.toLocaleString('en-GB')} birds counted`:''}</span></summary><div class="entity-list-body">${counts.location.locId==='L1973820'?'<p class="hotspot-place-note">The meadow is a designated Local Nature Reserve within the wider Scrubs. Rough grassland, scrub and hedges make the Scrubs a varied urban birdwatching spot. The 2024/25 ecological survey recorded 76 bird species across the Scrubs, including Fieldfare, Redwing, Hobby and Red Kite. A later dawn roost count estimated 7,440 Ring-necked Parakeets on 4 November 2025.</p>':''}${counts.location.lastReported?'<p class="hotspot-last-date">Last eBird report: '+esc(hotspotDate(counts.location))+'</p>':''}${speciesListMarkup(counts.species)}</div></details>`).join('')+'</div>':'<div class="hotspot-empty">No birdwatching locations are available for this period.</div>');
     if(openId){const board=document.getElementById(openId);if(board)board.open=true}
     setupEntityAccordions(root);renderHotspotMap(new Map(entries));
     if(typeof pendingHotspotLink!=='undefined')openPendingHotspot();
@@ -763,7 +803,7 @@ html:not(.tv-mode) .roost-map-link{display:inline-block;color:var(--field-pine);
     const anchor=event.target.closest?.('[data-hotspot-link],[data-route]');
     if(!anchor)return;
     if(anchor.dataset.hotspotLink){event.preventDefault();showLocation(anchor.dataset.hotspotLink);return;}
-    if(anchor.dataset.route){event.preventDefault();const route=anchor.dataset.route;pendingHotspotLink=null;selectedMapHotspot=null;syncHotspotMarkers();hotspotMap?.closePopup();
+    if(anchor.dataset.route){event.preventDefault();const route=anchor.dataset.route;if(route==='ward-history'&&anchor.dataset.wardName){const panel=document.querySelector('#panel-ward-history');if(panel)panel.dataset.prefillWard=anchor.dataset.wardName;}pendingHotspotLink=null;selectedMapHotspot=null;syncHotspotMarkers();hotspotMap?.closePopup();
       if(anchor.dataset.showHabitats!==undefined){habitatVisible=true;applyHabitatOverlay();}
       if(location.hash!=='#'+route)history.pushState(null,'','#'+route);
       showView(route);

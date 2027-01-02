@@ -2,7 +2,7 @@ import {loadHistoricalWardSightings,mergeWardSightings,wardSummaryMarkup} from '
 import {monthlyEvidenceMarkup} from './seasonal-records.mjs';
 import {validateFlightOutlines,flightMarkup} from './bird-flight.mjs';
 import {publicSpeciesPlaces,workbookNicknames,placesMarkup,namesMarkup} from './bird-places.mjs';
-import {latestLocalReports,latestLocalReportMarkup,reconcileCardRankings,contextMarkup} from './bird-card-context.mjs';
+import {latestLocalReportsWithWardHistory,latestLocalReportMarkup,reconcileCardRankings,contextMarkup} from './bird-card-context.mjs';
 import {validateRankings,verifyRelease} from './bird-rankings-data.mjs';
 import {validateFacts,factsMarkup} from './bird-facts.mjs';
 import {createSpeciesLookup, validateImages, cardMarkup} from './bird-cards-data.mjs';
@@ -18,8 +18,9 @@ let lastLocalLoad=0,allWardSightings=[];
 async function loadLocalReports(){
   const [feedResult,archiveResult]=await Promise.allSettled([read('observations.json'),loadHistoricalWardSightings(lookup)]);
   const feed=feedResult.status==='fulfilled'?feedResult.value:null;
-  if(feed){latestReports=latestLocalReports([feed],lookup);places=publicSpeciesPlaces([feed],lookup);lastLocalLoad=Date.now();}
+  if(feed){places=publicSpeciesPlaces([feed],lookup);lastLocalLoad=Date.now();}
   const archive=archiveResult.status==='fulfilled'?archiveResult.value.records:[];
+  latestReports=latestLocalReportsWithWardHistory(feed?[feed]:[],lookup,archive);
   allWardSightings=mergeWardSightings(archive,feed,lookup);
 }
 async function load() {

@@ -28,6 +28,7 @@ const wardHistory=await json('dist/data/historical-ward-sightings.json');
 const {validateHistoricalWardSightings}=await moduleAt('dist/ward-sightings-data.mjs');
 assert.deepEqual(wardHistory.archiveDateRange,history.dataDateRange,'Ward history archive range differs from historical species totals');
 assert.equal(validateHistoricalWardSightings(wardHistory,lookup).length,wardHistory.recordCount);
+assert.deepEqual(await json('dist/data/hf-wards.json'),await json('scripts/data/hf-wards.json'),'Public administrative ward boundaries differ from the validated clipping dataset');
 const {validateCommunityReporting}=await moduleAt('dist/community-reporting.mjs');
 const contributionSummary=validateCommunityReporting(await json('dist/data/community-reporting.json'));
 assert.deepEqual(contributionSummary.archiveDateRange,history.dataDateRange,'Community reporting archive range differs from historical species archive');

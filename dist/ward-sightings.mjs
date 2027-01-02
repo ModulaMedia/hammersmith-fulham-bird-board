@@ -6,6 +6,11 @@ if(panel){
  const search=panel.querySelector('#ward-search'),ward=panel.querySelector('#ward-filter'),year=panel.querySelector('#ward-year'),status=panel.querySelector('#ward-status'),list=panel.querySelector('#ward-rows'),prev=panel.querySelector('#ward-prev'),next=panel.querySelector('#ward-next'),pageInfo=panel.querySelector('#ward-page');
  let rows=[],lookup,page=0,loading,loaded=false;const size=25;
  const read=async name=>{const r=await fetch('./data/'+name,{cache:'no-store'});if(!r.ok)throw Error('Ward feed unavailable');return r.json()};
+ function applyPrefill(){
+  if(!loaded||!panel.dataset.prefillWard)return;
+  const chosen=panel.dataset.prefillWard;delete panel.dataset.prefillWard;
+  if([...ward.options].some(option=>option.value===chosen)){ward.value=chosen;year.value='';search.value='';page=0;render();}
+ }
  function render(){
   const filtered=filterWardSightings(rows,{search:search.value,ward:ward.value,year:year.value});
   const pages=Math.max(1,Math.ceil(filtered.length/size));page=Math.min(page,pages-1);
@@ -28,13 +33,13 @@ if(panel){
    const description=panel.querySelector('#ward-archive-method');
    description.textContent='Earlier records come from the validated eBird Basic Dataset archive to '+formatReportDate(history.data.archiveDateRange.last,{alwaysYear:true})+'. The live feed adds available personal-location reports. '+history.data.acceptedSourceReports.toLocaleString('en-GB')+' earlier observations were assigned to borough wards, then grouped by species, ward and date. Records outside the borough, with uncertain location or non-matching identities were withheld. The original archive counts already include its earlier observations; they have not been added twice. The feed is not a complete census and historical gaps may remain. Counts shown are the highest report for each group, not numbers of unique birds.';
    if(!live)description.textContent+=' Current feed unavailable.';
-   loaded=true;for(const el of [search,ward,year])el.disabled=false;render();
+   loaded=true;for(const el of [search,ward,year])el.disabled=false;render();applyPrefill();
   }catch{status.textContent='Ward sightings are unavailable. Refresh the guide to try again.';}
   finally{loading=false;}
  }
  for(const el of [search,ward,year])el.addEventListener(el===search?'input':'change',()=>{page=0;render()});
  prev.addEventListener('click',()=>{if(page>0){page--;render();list.scrollIntoView({block:'start'})}});
  next.addEventListener('click',()=>{page++;render();list.scrollIntoView({block:'start'})});
- new MutationObserver(()=>{if(!panel.hidden)void load()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(()=>{if(!panel.hidden){if(loaded)applyPrefill();else void load();}}).observe(panel,{attributes:true,attributeFilter:['hidden']});
  if(!panel.hidden)void load();
 }

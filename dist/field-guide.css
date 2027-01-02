@@ -662,3 +662,13 @@ html:not(.tv-mode) .ward-pagination button{padding:8px 10px;border:1px solid var
 html:not(.tv-mode) .ward-pagination button:disabled{opacity:.45}
 .ward-summary-list{padding-left:18px;font-size:.84rem;line-height:1.5}
 @media(max-width:650px){html:not(.tv-mode) .ward-controls{grid-template-columns:1fr 1fr}html:not(.tv-mode) .ward-controls label:first-child{grid-column:1/-1}}
+
+html:not(.tv-mode) .ward-map-legend{padding:10px 12px;margin:0 0 8px;background:#e8eff3;color:var(--field-ink);border:1px solid #bacbd5;border-radius:8px;font-size:.77rem}
+html:not(.tv-mode) .ward-map-legend[hidden]{display:none!important}
+html:not(.tv-mode) .ward-map-legend label{display:flex;gap:8px;align-items:center;color:var(--field-pine);font-weight:700;flex-wrap:wrap}
+html:not(.tv-mode) .ward-map-legend select{min-height:40px;font:inherit;color:var(--field-ink);background:var(--field-card);border:1px solid var(--field-line);border-radius:6px;padding:5px 8px;max-width:100%}
+html:not(.tv-mode) .ward-map-legend p{margin:6px 0;line-height:1.45}
+html:not(.tv-mode) .ward-shading-key{display:inline-block;width:34px;height:10px;background:linear-gradient(90deg,#e4eff6,#426a8b);border:1px solid #7894a7;vertical-align:middle;margin-right:4px}
+html:not(.tv-mode) .ward-map-legend a,html:not(.tv-mode) .ward-map-legend summary{color:var(--field-pine)}
+html:not(.tv-mode) .habitat-controls{flex-wrap:wrap}
+.bird-latest-local small{display:block;margin-top:3px;color:var(--field-muted);font-size:.77rem}
