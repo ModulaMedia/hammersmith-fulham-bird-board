@@ -12,7 +12,8 @@ on:
       - 'scripts/update-birdweather.mjs'
       - '.github/workflows/update-ebird.yml'
   schedule:
-    - cron: '23 5 * * *'
+    - cron: '0 10,17 * * *'
+      timezone: 'Europe/London'
   workflow_dispatch:
 
 permissions:
