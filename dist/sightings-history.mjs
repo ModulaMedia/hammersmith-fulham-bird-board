@@ -2,7 +2,7 @@ import {formatReportDate} from './report-dates.mjs';
 import {validObservationDate,monthlyTotals} from './sightings-months.mjs';
 import {rollingPeriod,periodRecords} from './sightings-periods.mjs';
 import {sanitizeBoroughFeed} from './borough-hotspots.mjs';
-export function setupSightingsHistory({feed,onSelect,available=true,now}) {
+export function setupSightingsHistory({feed,onSelect,available=true,now,initialPeriod='30days'}) {
   const buttons=[...document.querySelectorAll('[data-period]')],status=document.querySelector('#sightings-coverage'),label=document.querySelector('#sightings-month-label');
   let request=0;
   async function choose(id){
@@ -31,5 +31,5 @@ export function setupSightingsHistory({feed,onSelect,available=true,now}) {
     onSelect({period,feed:{...feed,records},totals,unavailable});
   }
   buttons.forEach(button=>button.addEventListener('click',()=>choose(button.dataset.period)));
-  choose('30days');
+  choose(['30days','week','today'].includes(initialPeriod)?initialPeriod:'30days');
 }
